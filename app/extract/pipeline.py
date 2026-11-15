@@ -68,9 +68,15 @@ def build_announcements(run_id_prefix: str = "extract", limit: int | None = None
         snaps = [
             dict(r)
             for r in conn.execute(
+                # 只处理尚未建立公告的快照。
+                # 原实现不排除已处理项，配 limit 使用时每次都从头取同一批，
+                # 导致分批跑永远在原地打转（实测批批 scanned=150、剩余数不变）。
                 """SELECT rs.*, sm.name_cn, sm.phone, sm.school_id
                    FROM raw_snapshots rs
                    JOIN school_master sm ON sm.school_id = rs.school_id
+                   WHERE rs.snapshot_id NOT IN (
+                       SELECT snapshot_id FROM announcements WHERE snapshot_id IS NOT NULL
+                   )
                    ORDER BY rs.snapshot_id"""
             )
         ]

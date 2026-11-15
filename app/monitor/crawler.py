@@ -361,7 +361,8 @@ def monitor_school(school: dict, run_id: str, max_pages: int = 3, force: bool = 
 
 
 def run_monitor(limit: int | None = None, run_id: str | None = None, force: bool = False,
-                skip_schools: set[int] | None = None) -> dict:
+                skip_schools: set[int] | None = None,
+                only_schools: set[int] | None = None) -> dict:
     run_id = run_id or "monitor_" + datetime.now().strftime("%Y%m%d_%H%M%S")
     with session() as conn:
         conn.execute(
@@ -369,6 +370,10 @@ def run_monitor(limit: int | None = None, run_id: str | None = None, force: bool
             (run_id, "monitor", now_iso(), "running"),
         )
     targets = get_targets(run_id)
+    if only_schools is not None:
+        # 并发扩容：每个线程只处理自己分到的学校。
+        # 不同线程抓的是不同站点，对任一站点仍是顺序访问，不违反频率守则。
+        targets = [t for t in targets if t["school_id"] in only_schools]
     if skip_schools:
         # 续跑/幂等：已成功抓过的学校本次跳过，不重复消耗对方站点配额
         before = len(targets)

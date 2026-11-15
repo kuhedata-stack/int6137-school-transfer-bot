@@ -226,8 +226,11 @@ def validate_and_store(
                     )
 
             stats[fr.status] = stats.get(fr.status, 0) + 1
+            # INSERT OR REPLACE：同一公告同一字段只保留一条。
+            # 重复抽取（重跑、续跑）会覆盖旧值而非叠加 —— 早期无此约束导致
+            # 11,571 条字段中 6,853 条是重复，占 59%。
             conn.execute(
-                """INSERT INTO ann_fields
+                """INSERT OR REPLACE INTO ann_fields
                    (ann_id,field,value_json,raw_value,source_span,extractor,confidence,
                     certainty,status,note,created_at)
                    VALUES (?,?,?,?,?,?,?,?,?,?,?)""",

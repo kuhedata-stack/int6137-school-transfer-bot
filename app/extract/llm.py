@@ -117,7 +117,9 @@ class LLMExtractor(BaseExtractor):
                         "Connection": "close",
                     },
                     json=body,
-                    timeout=90,
+                    # 90s 太长：单条挂起 × 3 次重试 = 270s，批量跑时整批卡死。
+                    # 30s 足够正常响应（实测平均 1.2s），超时即降级规则抽取。
+                    timeout=30,
                     verify=self.CA_PATH if os.path.exists(self.CA_PATH) else True,
                 )
                 r.raise_for_status()
