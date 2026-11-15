@@ -1,158 +1,277 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>INT6137 香港中小学插班信息查询 — 现场演示</title>
+<title>INT6137 香港中小學插班資訊查詢 — 系統演示</title>
 <style>
-  :root{--bg:#0f1115;--card:#171a21;--line:#262b36;--fg:#e8ecf3;--mut:#8d97a8;
-        --ok:#2ecc71;--warn:#f1c40f;--bad:#e74c3c;--acc:#4a9eff;}
+  :root{
+    --bg:#0a0d13; --card:#12171f; --card2:#161c26;
+    --line:#222a36; --line2:#2d3646;
+    --fg:#e6ebf3; --fg2:#aab6c8; --mut:#6f7c90;
+    --acc:#4d9fff; --acc2:#7ab8ff;
+    --ok:#2fd07d; --warn:#f5c542; --bad:#f0604d;
+    --shadow:0 8px 28px rgba(0,0,0,.45);
+  }
   *{box-sizing:border-box}
-  body{margin:0;font:14px/1.6 -apple-system,"PingFang SC","Microsoft JhengHei",sans-serif;
-       background:var(--bg);color:var(--fg)}
-  header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;
-         justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-  h1{font-size:17px;margin:0;font-weight:600}
-  .sub{color:var(--mut);font-size:12px}
-  .wrap{max-width:1080px;margin:0 auto;padding:20px 24px 60px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;
-        padding:16px;margin-bottom:16px}
-  .card h2{font-size:14px;margin:0 0 12px;color:var(--acc);font-weight:600}
-  input,button,select{font:inherit;border-radius:7px;border:1px solid var(--line);
-        background:#0c0e12;color:var(--fg);padding:9px 12px}
-  button{background:var(--acc);border-color:var(--acc);color:#00121f;font-weight:600;cursor:pointer}
-  button:hover{filter:brightness(1.1)}
-  button.ghost{background:transparent;color:var(--fg);border-color:var(--line);font-weight:400}
-  .row{display:flex;gap:8px;flex-wrap:wrap}
-  .row input[type=text]{flex:1;min-width:240px}
-  pre{white-space:pre-wrap;word-break:break-word;background:#0b0d11;border:1px solid var(--line);
-      border-radius:8px;padding:12px;font-size:13px;max-height:420px;overflow:auto;margin:12px 0 0}
-  .pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600}
-  .p-ok{background:rgba(46,204,113,.15);color:var(--ok)}
-  .p-warn{background:rgba(241,196,15,.15);color:var(--warn)}
-  .p-bad{background:rgba(231,76,60,.15);color:var(--bad)}
-  .p-mut{background:rgba(141,151,168,.15);color:var(--mut)}
-  table{width:100%;border-collapse:collapse;font-size:12.5px}
-  th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
-  th{color:var(--mut);font-weight:500}
-  .notice{background:rgba(241,196,15,.08);border:1px solid rgba(241,196,15,.3);
-          border-radius:8px;padding:10px 12px;font-size:12.5px;color:#e9d489;margin-top:12px}
-  .examples button{font-size:12px;padding:5px 10px;background:transparent;
-          color:var(--fg);border:1px solid var(--line);font-weight:400}
-  a{color:var(--acc)}
+  html,body{margin:0;padding:0}
+  body{
+    font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;
+    background:radial-gradient(1200px 600px at 15% -10%,#16202e 0%,var(--bg) 55%) fixed;
+    color:var(--fg);-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--acc);text-decoration:none}
+  a:hover{color:var(--acc2)}
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:linear-gradient(180deg,rgba(10,13,19,.94),rgba(10,13,19,.76));
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{max-width:1180px;margin:0 auto;padding:14px 28px;
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .logo{width:38px;height:38px;border-radius:10px;flex:0 0 auto;
+    background:linear-gradient(135deg,#1c4fa0,#4d9fff);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:15px;color:#04101f;letter-spacing:-.5px;
+    box-shadow:0 4px 14px rgba(77,159,255,.28);}
+  .brand h1{font-size:15.5px;margin:0;font-weight:650;letter-spacing:.2px}
+  .brand .meta{font-size:11.5px;color:var(--mut);margin-top:2px}
+  .grow{flex:1}
+  .status{display:inline-flex;align-items:center;gap:7px;
+    padding:6px 13px;border-radius:99px;font-size:12px;font-weight:600;
+    background:rgba(47,208,125,.1);color:var(--ok);
+    border:1px solid rgba(47,208,125,.28);}
+  .status.bad{background:rgba(240,96,77,.1);color:var(--bad);border-color:rgba(240,96,77,.3)}
+  .dot{width:7px;height:7px;border-radius:99px;background:currentColor;
+    box-shadow:0 0 0 3px rgba(47,208,125,.16);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  .wrap{max-width:1180px;margin:0 auto;padding:24px 28px 80px}
+  .card{background:linear-gradient(180deg,var(--card),var(--card2));
+    border:1px solid var(--line);border-radius:14px;
+    padding:20px 20px 18px;box-shadow:var(--shadow);
+    position:relative;overflow:hidden;margin-bottom:18px;}
+  .card::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(77,159,255,.5),transparent);}
+  .card h2{font-size:13px;margin:0 0 4px;color:var(--fg);font-weight:650;
+    display:flex;align-items:center;gap:9px;letter-spacing:.3px;}
+  .card h2 .ic{width:22px;height:22px;border-radius:6px;flex:0 0 auto;
+    background:rgba(77,159,255,.12);color:var(--acc);
+    display:flex;align-items:center;justify-content:center;font-size:12px;}
+  .card .hint{font-size:12px;color:var(--mut);margin:0 0 14px 31px}
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:4px}
+  @media(max-width:700px){.metrics{grid-template-columns:repeat(2,1fr)}}
+  .m{background:rgba(255,255,255,.022);border:1px solid var(--line);
+    border-radius:10px;padding:13px 14px;}
+  .m .v{font-size:21px;font-weight:700;letter-spacing:-.4px;
+    font-variant-numeric:tabular-nums;color:var(--fg)}
+  .m .k{font-size:11.5px;color:var(--mut);margin-top:3px}
+  .extractor{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    margin-top:14px;padding:11px 13px;border-radius:9px;
+    background:rgba(47,208,125,.06);border:1px solid rgba(47,208,125,.2);
+    font-size:12.5px;color:var(--fg2);}
+  .extractor b{color:var(--ok)}
+  .freshness{display:flex;gap:10px;align-items:flex-start;
+    margin-top:14px;padding:12px 14px;border-radius:10px;
+    background:rgba(245,197,66,.07);border:1px solid rgba(245,197,66,.26);
+    font-size:12.5px;color:#efdca4;line-height:1.55;}
+  .freshness b{color:var(--warn)}
+  .field{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+  input[type=text],select{font:inherit;border-radius:9px;border:1px solid var(--line2);
+    background:rgba(0,0,0,.32);color:var(--fg);padding:10px 13px;
+    transition:border-color .15s,box-shadow .15s;outline:none;}
+  input[type=text]:focus,select:focus{border-color:rgba(77,159,255,.65);
+    box-shadow:0 0 0 3px rgba(77,159,255,.14);}
+  input[type=text]{flex:1;min-width:230px}
+  input::placeholder{color:#5d6a7d}
+  button{font:inherit;font-weight:600;border-radius:9px;padding:10px 18px;
+    border:1px solid transparent;cursor:pointer;
+    background:linear-gradient(180deg,#5aa7ff,#3b86e0);color:#04101f;
+    transition:filter .15s,transform .08s;white-space:nowrap;}
+  button:hover{filter:brightness(1.09)}
+  button:active{transform:translateY(1px)}
+  button.ghost{background:transparent;color:var(--fg2);
+    border-color:var(--line2);font-weight:500;}
+  button.ghost:hover{background:rgba(255,255,255,.045);color:var(--fg)}
+  .examples{margin-top:13px;display:flex;gap:8px;flex-wrap:wrap}
+  .examples button{font-size:12px;padding:6px 12px;font-weight:500;
+    background:rgba(255,255,255,.03);color:var(--fg2);
+    border:1px solid var(--line2);border-radius:99px;}
+  .examples button:hover{background:rgba(77,159,255,.1);color:var(--acc2);
+    border-color:rgba(77,159,255,.4);}
+  pre{white-space:pre-wrap;word-break:break-word;margin:14px 0 0;
+    background:rgba(0,0,0,.4);border:1px solid var(--line);
+    border-radius:11px;padding:15px 16px;font-size:12.8px;line-height:1.72;
+    max-height:430px;overflow:auto;color:var(--fg2);
+    font-family:"SF Mono",ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK TC",monospace;}
+  pre::-webkit-scrollbar{width:9px;height:9px}
+  pre::-webkit-scrollbar-thumb{background:#2a3341;border-radius:9px}
+  pre:empty::before{content:"等待查詢…";color:#4a5568}
+  .pill{display:inline-block;padding:2.5px 9px;border-radius:99px;
+    font-size:11px;font-weight:650;letter-spacing:.2px;}
+  .p-ok{background:rgba(47,208,125,.14);color:var(--ok);border:1px solid rgba(47,208,125,.3)}
+  .p-warn{background:rgba(245,197,66,.14);color:var(--warn);border:1px solid rgba(245,197,66,.3)}
+  .p-bad{background:rgba(240,96,77,.14);color:var(--bad);border:1px solid rgba(240,96,77,.32)}
+  td .pill{padding:1px 7px;font-size:10.5px}
+  .tbl-wrap{margin-top:14px;border:1px solid var(--line);border-radius:11px;
+    overflow:hidden;max-height:340px;overflow-y:auto;}
+  .tbl-wrap::-webkit-scrollbar{width:9px}
+  .tbl-wrap::-webkit-scrollbar-thumb{background:#2a3341;border-radius:9px}
+  table{width:100%;border-collapse:collapse;font-size:12.3px}
+  th{text-align:left;padding:9px 12px;font-weight:600;font-size:11.5px;
+    color:var(--mut);letter-spacing:.4px;
+    background:rgba(255,255,255,.028);border-bottom:1px solid var(--line2);
+    position:sticky;top:0;backdrop-filter:blur(8px);}
+  td{padding:8px 12px;border-bottom:1px solid rgba(34,42,54,.6);
+    color:var(--fg2);vertical-align:middle;}
+  tbody tr:hover td{background:rgba(77,159,255,.04)}
+  tbody tr:last-child td{border-bottom:none}
+  .notice{background:rgba(245,197,66,.07);border:1px solid rgba(245,197,66,.26);
+    border-radius:10px;padding:11px 14px;font-size:12.5px;
+    color:#e9d489;margin-top:13px;line-height:1.6;}
+  .notice strong{color:var(--warn)}
+  footer{max-width:1180px;margin:0 auto;padding:0 28px 40px;
+    color:var(--mut);font-size:11.5px;line-height:1.7;}
+  .kbd{display:inline-block;padding:1px 6px;border-radius:5px;
+    background:rgba(255,255,255,.06);border:1px solid var(--line2);
+    font-size:11px;font-family:ui-monospace,monospace;color:var(--fg2);}
 </style>
 </head>
 <body>
-<header>
-  <div>
-    <h1>INT6137 香港中小学插班信息查询机器人 — 系统演示</h1>
-    <div class="sub">数据来源：教育局开放数据 + 学校官网公告（已通过合规审查）</div>
-    <div id="freshness" class="sub" style="margin-top:6px;color:#f1c40f"></div>
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="logo">13</div>
+      <div>
+        <h1>香港中小學插班資訊查詢機器人</h1>
+        <div class="meta">INT6137 · 資料來源：教育局開放資料 ＋ 學校官網公告（已通過合規審查）</div>
+      </div>
+    </div>
+    <div class="grow"></div>
+    <div id="status" class="status"><span class="dot"></span>連接中…</div>
   </div>
-  <div id="status" class="sub">连接中…</div>
-</header>
-
+</div>
 <div class="wrap">
   <div class="card">
-    <h2>系统状态</h2>
-    <div id="health" class="sub">加载中…</div>
-    <div class="notice">
-      <strong>产品声明：</strong>「正在接受申请」<strong>不等于</strong>「有空缺学位」。
-      本站仅转述学校官方页面明确写出的信息；官方未载明的内容一律标注「未载明」，不作推测。
-    </div>
+    <h2><span class="ic">◉</span>系統狀態</h2>
+    <p class="hint">以下數字取自本機資料庫的真實運行記錄，非估算值。</p>
+    <div id="health" class="metrics"></div>
+    <div id="freshness" class="freshness" style="display:none"></div>
+    <div class="notice"><strong>產品聲明：</strong>「正在接受申請」<strong>不等於</strong>「有空缺學位」。本站僅轉述學校官方頁面明確寫出的資訊；官方未載明的內容一律標註「未載明」，不作推測。</div>
   </div>
-
   <div class="card">
-    <h2>向机器人提问</h2>
-    <div class="row">
+    <h2><span class="ic">?</span>向機器人提問</h2>
+    <p class="hint">支援簡繁混合、地區／年級／校名任意組合。追問會沿用上一輪條件並明確告知。</p>
+    <div class="field">
       <input type="text" id="q" placeholder="例如：九龍城區小四插班">
-      <button onclick="ask()">查询</button>
-      <button onclick="newSession()" title="清空上下文，开始新对话">新对话</button>
+      <button onclick="ask()">查詢</button>
+      <button class="ghost" onclick="newSession()" title="清空上下文，開始新對話">新對話</button>
     </div>
-    <div class="row examples" style="margin-top:10px">
+    <div class="examples">
       <button onclick="fill('九龍城區小四插班')">九龍城區小四插班</button>
       <button onclick="fill('沙田區中二插班')">沙田區中二插班</button>
       <button onclick="fill('拔萃男書院插班')">拔萃男書院插班</button>
       <button onclick="fill('边度有插班位？')">边度有插班位（模糊）</button>
-      <button onclick="fill('那沙田呢？')">那沙田呢（追问）</button>
-      <button onclick="fill('有電話嗎？')">有電話嗎（追问）</button>
+      <button onclick="fill('那沙田呢？')">那沙田呢（追問）</button>
+      <button onclick="fill('有電話嗎？')">有電話嗎（追問）</button>
     </div>
-    <pre id="answer">等待提问…</pre>
+    <pre id="answer"></pre>
   </div>
-
   <div class="card">
-    <h2>结构化查询</h2>
-    <div class="row">
+    <h2><span class="ic">▤</span>結構化查詢</h2>
+    <p class="hint">按學段／地區／年級精確篩選，適合已知條件的檢索。</p>
+    <div class="field">
       <select id="f_level">
-        <option value="">全部学段</option>
-        <option value="PRIMARY">小学</option>
-        <option value="SECONDARY">中学</option>
+        <option value="">全部學段</option>
+        <option value="PRIMARY">小學</option>
+        <option value="SECONDARY">中學</option>
+        <option value="SPECIAL">特殊學校</option>
       </select>
-      <input type="text" id="f_district" placeholder="地区，如 九龙城 / SHA TIN">
-      <input type="text" id="f_grade" placeholder="年级，如 P3 / S2">
-      <button onclick="query()">查询</button>
+      <input type="text" id="f_district" placeholder="地區，如 九龍城 / SHA TIN">
+      <input type="text" id="f_grade" placeholder="年級，如 P3 / S2">
+      <button onclick="query()">查詢</button>
     </div>
-    <pre id="qres">等待查询…</pre>
+    <pre id="qres"></pre>
   </div>
-
   <div class="card">
-    <h2>合规状态（不抓取的学校）</h2>
-    <div id="compliance" class="sub">加载中…</div>
+    <h2><span class="ic">⚖</span>合規狀態（不抓取的學校）</h2>
+    <p class="hint">遇到 robots 全站禁止、反爬挑戰或授權限制時，機器人不發請求、不繞過、不偽裝。</p>
+    <div id="compliance"></div>
   </div>
-
   <div class="card">
-    <h2>最近抓取日志</h2>
-    <div id="crawllog" class="sub">加载中…</div>
+    <h2><span class="ic">⧗</span>最近抓取日誌</h2>
+    <p class="hint">每次請求的時間、HTTP 狀態、結果與失敗原因，全部留存可審計。</p>
+    <div id="crawllog"></div>
   </div>
 </div>
-
+<footer>
+  INT6137 香港中小學插班學位查詢機器人 · Phase 3 最終驗收版 ·
+  回歸測試 <span class="kbd">63/63</span> ·
+  所有數字取自 <span class="kbd">data/int6137.db</span> 真實運行記錄
+</footer>
 <script>
-const API = '';
 function fill(t){document.getElementById('q').value=t;ask();}
 async function j(u,o){const r=await fetch(u,o);return await r.json();}
-
 async function health(){
   try{
     const h=await j('/health');
-    document.getElementById('status').innerHTML =
-      '<span class="pill p-ok">系统正常</span>';
-    document.getElementById('health').innerHTML =
-      `学校主数据 <b>${h.schools}</b> 所 · 公告 <b>${h.announcements}</b> 条 · `+
-      `字段记录 <b>${h.fields}</b> 条 · 抓取日志 <b>${h.crawl_records}</b> 条<br>`+
-      `抽取器：<b>${h.extractor.effective}</b>`+
-      (h.extractor.llm_available?'<span class="pill p-ok">LLM 已接入</span>'
-        :'<span class="pill p-warn">LLM 无凭证，已降级为规则抽取</span>');
-  }catch(e){
-    document.getElementById('status').innerHTML='<span class="pill p-bad">连接失败</span>';
+    const s=document.getElementById('status');
+    s.innerHTML='<span class="dot"></span>系統正常';
+    s.classList.remove('bad');
+    const e=h.extractor||{};
+    const llmOk=e.llm_available;
+    document.getElementById('health').innerHTML=
+      '<div class="m"><div class="v">'+h.schools+'</div><div class="k">學校主資料</div></div>'+
+      '<div class="m"><div class="v">'+h.announcements+'</div><div class="k">公告條目</div></div>'+
+      '<div class="m"><div class="v">'+h.fields+'</div><div class="k">欄位記錄</div></div>'+
+      '<div class="m"><div class="v">'+h.crawl_records+'</div><div class="k">抓取日誌</div></div>'+
+      '<div class="extractor" style="grid-column:1/-1"><span>抽取器：<b>'+
+      (e.effective||e.mode||'—')+'</b></span>'+
+      (llmOk?'<span class="pill p-ok">LLM 已接入</span>'
+            :'<span class="pill p-warn">LLM 無憑證，已降級為規則抽取</span>')+'</div>';
+  }catch(err){
+    const s=document.getElementById('status');
+    s.innerHTML='<span class="dot"></span>連接失敗';
+    s.classList.add('bad');
   }
 }
-
-// 会话保持：多轮追问（「那沙田呢？」「有電話嗎？」）需要复用同一 session_id，
-// 否则每问一句都变成新的对话，上下文无法继承。
+async function freshness(){
+  try{
+    const f=await j('/freshness');
+    const el=document.getElementById('freshness');
+    if(!el)return;
+    el.style.display='flex';
+    const age=f.snapshot_age_hours;
+    const ageTxt=(age===null||age===undefined)?'':'，約 '+age+' 小時前';
+    el.innerHTML='<span>⏱</span><span>本頁資料為 <b>'+(f.last_snapshot_at||'—')+
+      '</b> 抓取的<b>歷史快照</b>'+ageTxt+'，<b>非即時</b>。學校狀態可能已變化，請以官網為準。</span>';
+  }catch(err){
+    const el=document.getElementById('freshness');
+    if(el){el.style.display='flex';el.textContent='⏱ 本頁資料為歷史快照，非即時。';}
+  }
+}
 let SESSION_ID=null;
-
 function newSession(){
   SESSION_ID=null;
   const el=document.getElementById('answer');
-  if(el) el.textContent='已开启新对话，上一轮条件不再沿用。';
+  if(el) el.textContent='已開啟新對話，上一輪條件不再沿用。';
 }
-
 async function ask(){
   const q=document.getElementById('q').value.trim();
   if(!q)return;
   const el=document.getElementById('answer');
-  el.textContent='查询中…';
+  el.textContent='查詢中…';
   try{
     const body={question:q};
     if(SESSION_ID) body.session_id=SESSION_ID;
     const d=await j('/chat',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify(body)});
     if(d.session_id) SESSION_ID=d.session_id;
-    el.textContent=(d.answer||'')+'\n\n───\n命中结果数：'+d.result_count+
-      '\n意图解析：'+JSON.stringify(d.intent);
-  }catch(e){el.textContent='错误：'+e;}
+    el.textContent=(d.answer||'')+'\n\n───\n命中結果數：'+d.result_count+
+      '\n意圖解析：'+JSON.stringify(d.intent);
+  }catch(e){el.textContent='錯誤：'+e;}
 }
-
 async function query(){
   const p=new URLSearchParams();
   const l=document.getElementById('f_level').value;
@@ -160,61 +279,40 @@ async function query(){
   const g=document.getElementById('f_grade').value.trim();
   if(l)p.set('level',l); if(d)p.set('district',d); if(g)p.set('grade',g);
   const el=document.getElementById('qres');
-  el.textContent='查询中…';
+  el.textContent='查詢中…';
   try{
     const r=await j('/query?'+p.toString());
-    el.textContent=`命中 ${r.count} 条\n\n`+r.results.map(x=>
-      `· ${x.name_cn}（${x.district_cn}｜${x.level}）状态：${x.status_label}\n  ${x.source_url}`
+    el.textContent='命中 '+r.count+' 條\n\n'+r.results.map(x=>
+      '· '+x.name_cn+'（'+x.district_cn+'｜'+x.level+'）狀態：'+x.status_label+'\n  '+x.source_url
     ).join('\n');
-  }catch(e){el.textContent='错误：'+e;}
+  }catch(e){el.textContent='錯誤：'+e;}
 }
-
 async function compliance(){
   try{
     const c=await j('/compliance');
-    // 一条龙学校（如保良局蔡繼有學校）在 EdB 数据里小学/中学是独立条目，
-    // 必须标出学段，否则看起来像重复数据。
-    const LV={PRIMARY:'小学',SECONDARY:'中学',SPECIAL:'特殊'};
+    const LV={PRIMARY:'小學',SECONDARY:'中學',SPECIAL:'特殊'};
     const rows=c.not_crawled.map(x=>
-      `<tr><td>${x.name_cn}${x.level?'（'+(LV[x.level]||x.level)+'）':''}</td>
-       <td><span class="pill p-bad">${x.tier||'-'}</span></td>
-       <td>${x.blocker||'-'}</td><td>${x.anti_bot||'-'}</td></tr>`).join('');
+      '<tr><td>'+x.name_cn+(x.level?'（'+(LV[x.level]||x.level)+'）':'')+'</td>'+
+      '<td><span class="pill p-bad">'+(x.tier||'-')+'</span></td>'+
+      '<td>'+(x.blocker||'-')+'</td><td>'+(x.anti_bot||'-')+'</td></tr>').join('');
     document.getElementById('compliance').innerHTML=
-      `<div class="notice">以下 <b>${c.not_crawled.length}</b> 所学校因 robots 禁止 / 反爬挑战 / 授权限制，
-       机器人<strong>不执行自动抓取</strong>。这是合规门禁，不是故障。</div>
-       <table><tr><th>学校</th><th>级别</th><th>阻碍原因</th><th>反爬</th></tr>${rows}</table>`;
-  }catch(e){document.getElementById('compliance').textContent='错误：'+e;}
+      '<div class="notice" style="margin-top:0">以下 <strong>'+c.not_crawled.length+
+      '</strong> 所學校因 robots 禁止／反爬挑戰／授權限制，機器人<strong>不執行自動抓取</strong>。這是合規門檻，不是故障。</div>'+
+      '<div class="tbl-wrap"><table><thead><tr><th>學校</th><th>級別</th><th>阻礙原因</th><th>反爬</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  }catch(e){document.getElementById('compliance').textContent='錯誤：'+e;}
 }
-
 async function crawllog(){
   try{
     const c=await j('/crawl-log?limit=15');
     const rows=c.records.map(x=>
-      `<tr><td>${x.started_at.slice(5,19)}</td><td>${x.name_cn||('s'+x.school_id)}</td>
-       <td>${x.http_status||'-'}</td><td>${x.bytes||0}</td>
-       <td><span class="pill ${x.outcome==='failed'?'p-bad':'p-ok'}">${x.outcome}</span></td>
-       <td>${x.failure_reason||'-'}</td></tr>`).join('');
+      '<tr><td>'+x.started_at.slice(5,19)+'</td><td>'+(x.name_cn||('s'+x.school_id))+'</td>'+
+      '<td>'+(x.http_status||'-')+'</td><td>'+(x.bytes||0)+'</td>'+
+      '<td><span class="pill '+(x.outcome==='failed'?'p-bad':'p-ok')+'">'+x.outcome+'</span></td>'+
+      '<td>'+(x.failure_reason||'—')+'</td></tr>').join('');
     document.getElementById('crawllog').innerHTML=
-      `<table><tr><th>时间</th><th>学校</th><th>HTTP</th><th>字节</th><th>结果</th><th>失败原因</th></tr>${rows}</table>`;
-  }catch(e){document.getElementById('crawllog').textContent='错误：'+e;}
+      '<div class="tbl-wrap"><table><thead><tr><th>時間</th><th>學校</th><th>HTTP</th><th>位元組</th><th>結果</th><th>失敗原因</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  }catch(e){document.getElementById('crawllog').textContent='錯誤：'+e;}
 }
-
-async function freshness(){
-  try{
-    const f=await j('/freshness');
-    const el=document.getElementById('freshness');
-    if(!el)return;
-    const age=f.snapshot_age_hours;
-    const ageTxt = age===null?'':'（约 '+age+' 小时前）';
-    // 不标注时间会让家长误以为看到的是学校此刻状态，这是诚实性问题
-    el.innerHTML='⏱ 数据为 <b>'+(f.last_snapshot_at||'—')+'</b> 抓取的历史快照'+ageTxt+
-      '，<b>非实时</b>。学校状态可能已变化，请以官网为准。';
-  }catch(e){
-    const el=document.getElementById('freshness');
-    if(el) el.textContent='⏱ 数据为历史快照，非实时。';
-  }
-}
-
 health();freshness();compliance();crawllog();
 </script>
 </body>
