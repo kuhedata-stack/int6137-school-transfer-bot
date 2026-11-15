@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INT6137 香港中小学插班信息查询 — 现场演示</title>
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--line:#262b36;--fg:#e8ecf3;--mut:#8d97a8;
+        --ok:#2ecc71;--warn:#f1c40f;--bad:#e74c3c;--acc:#4a9eff;}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.6 -apple-system,"PingFang SC","Microsoft JhengHei",sans-serif;
+       background:var(--bg);color:var(--fg)}
+  header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;
+         justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  h1{font-size:17px;margin:0;font-weight:600}
+  .sub{color:var(--mut);font-size:12px}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 24px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;
+        padding:16px;margin-bottom:16px}
+  .card h2{font-size:14px;margin:0 0 12px;color:var(--acc);font-weight:600}
+  input,button,select{font:inherit;border-radius:7px;border:1px solid var(--line);
+        background:#0c0e12;color:var(--fg);padding:9px 12px}
+  button{background:var(--acc);border-color:var(--acc);color:#00121f;font-weight:600;cursor:pointer}
+  button:hover{filter:brightness(1.1)}
+  button.ghost{background:transparent;color:var(--fg);border-color:var(--line);font-weight:400}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .row input[type=text]{flex:1;min-width:240px}
+  pre{white-space:pre-wrap;word-break:break-word;background:#0b0d11;border:1px solid var(--line);
+      border-radius:8px;padding:12px;font-size:13px;max-height:420px;overflow:auto;margin:12px 0 0}
+  .pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600}
+  .p-ok{background:rgba(46,204,113,.15);color:var(--ok)}
+  .p-warn{background:rgba(241,196,15,.15);color:var(--warn)}
+  .p-bad{background:rgba(231,76,60,.15);color:var(--bad)}
+  .p-mut{background:rgba(141,151,168,.15);color:var(--mut)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--mut);font-weight:500}
+  .notice{background:rgba(241,196,15,.08);border:1px solid rgba(241,196,15,.3);
+          border-radius:8px;padding:10px 12px;font-size:12.5px;color:#e9d489;margin-top:12px}
+  .examples button{font-size:12px;padding:5px 10px;background:transparent;
+          color:var(--fg);border:1px solid var(--line);font-weight:400}
+  a{color:var(--acc)}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>INT6137 香港中小学插班信息查询机器人 — MVP 演示</h1>
+    <div class="sub">数据来源：教育局开放数据 + 学校官网公告（已通过合规审查）</div>
+  </div>
+  <div id="status" class="sub">连接中…</div>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <h2>系统状态</h2>
+    <div id="health" class="sub">加载中…</div>
+    <div class="notice">
+      <strong>产品声明：</strong>「正在接受申请」<strong>不等于</strong>「有空缺学位」。
+      本站仅转述学校官方页面明确写出的信息；官方未载明的内容一律标注「未载明」，不作推测。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>向机器人提问</h2>
+    <div class="row">
+      <input type="text" id="q" placeholder="例如：九龙城小学有插班位吗？">
+      <button onclick="ask()">查询</button>
+    </div>
+    <div class="row examples" style="margin-top:10px">
+      <button onclick="fill('九龙城小学有插班位吗？')">九龙城小学有插班位吗</button>
+      <button onclick="fill('沙田区中学中二插班')">沙田区中学中二插班</button>
+      <button onclick="fill('拔萃男书院 P3 插班')">拔萃男书院 P3 插班</button>
+      <button onclick="fill('边度有插班位？')">边度有插班位（模糊）</button>
+    </div>
+    <pre id="answer">等待提问…</pre>
+  </div>
+
+  <div class="card">
+    <h2>结构化查询</h2>
+    <div class="row">
+      <select id="f_level">
+        <option value="">全部学段</option>
+        <option value="PRIMARY">小学</option>
+        <option value="SECONDARY">中学</option>
+      </select>
+      <input type="text" id="f_district" placeholder="地区，如 九龙城 / SHA TIN">
+      <input type="text" id="f_grade" placeholder="年级，如 P3 / S2">
+      <button onclick="query()">查询</button>
+    </div>
+    <pre id="qres">等待查询…</pre>
+  </div>
+
+  <div class="card">
+    <h2>合规状态（不抓取的学校）</h2>
+    <div id="compliance" class="sub">加载中…</div>
+  </div>
+
+  <div class="card">
+    <h2>最近抓取日志</h2>
+    <div id="crawllog" class="sub">加载中…</div>
+  </div>
+</div>
+
+<script>
+const API = '';
+function fill(t){document.getElementById('q').value=t;ask();}
+async function j(u,o){const r=await fetch(u,o);return await r.json();}
+
+async function health(){
+  try{
+    const h=await j('/health');
+    document.getElementById('status').innerHTML =
+      '<span class="pill p-ok">系统正常</span>';
+    document.getElementById('health').innerHTML =
+      `学校主数据 <b>${h.schools}</b> 所 · 公告 <b>${h.announcements}</b> 条 · `+
+      `字段记录 <b>${h.fields}</b> 条 · 抓取日志 <b>${h.crawl_records}</b> 条<br>`+
+      `抽取器：<b>${h.extractor.effective}</b>`+
+      (h.extractor.llm_available?'<span class="pill p-ok">LLM 已接入</span>'
+        :'<span class="pill p-warn">LLM 无凭证，已降级为规则抽取</span>');
+  }catch(e){
+    document.getElementById('status').innerHTML='<span class="pill p-bad">连接失败</span>';
+  }
+}
+
+async function ask(){
+  const q=document.getElementById('q').value.trim();
+  if(!q)return;
+  const el=document.getElementById('answer');
+  el.textContent='查询中…';
+  try{
+    const d=await j('/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({question:q})});
+    el.textContent=(d.answer||'')+'\n\n───\n命中结果数：'+d.result_count+
+      '\n意图解析：'+JSON.stringify(d.intent);
+  }catch(e){el.textContent='错误：'+e;}
+}
+
+async function query(){
+  const p=new URLSearchParams();
+  const l=document.getElementById('f_level').value;
+  const d=document.getElementById('f_district').value.trim();
+  const g=document.getElementById('f_grade').value.trim();
+  if(l)p.set('level',l); if(d)p.set('district',d); if(g)p.set('grade',g);
+  const el=document.getElementById('qres');
+  el.textContent='查询中…';
+  try{
+    const r=await j('/query?'+p.toString());
+    el.textContent=`命中 ${r.count} 条\n\n`+r.results.map(x=>
+      `· ${x.name_cn}（${x.district_cn}｜${x.level}）状态：${x.status_label}\n  ${x.source_url}`
+    ).join('\n');
+  }catch(e){el.textContent='错误：'+e;}
+}
+
+async function compliance(){
+  try{
+    const c=await j('/compliance');
+    const rows=c.not_crawled.map(x=>
+      `<tr><td>${x.name_cn}</td><td><span class="pill p-bad">${x.tier}</span></td>
+       <td>${x.blocker||'-'}</td><td>${x.anti_bot||'-'}</td></tr>`).join('');
+    document.getElementById('compliance').innerHTML=
+      `<div class="notice">以下 <b>${c.not_crawled.length}</b> 所学校因 robots 禁止 / 反爬挑战 / 授权限制，
+       机器人<strong>不执行自动抓取</strong>。这是合规门禁，不是故障。</div>
+       <table><tr><th>学校</th><th>级别</th><th>阻碍原因</th><th>反爬</th></tr>${rows}</table>`;
+  }catch(e){document.getElementById('compliance').textContent='错误：'+e;}
+}
+
+async function crawllog(){
+  try{
+    const c=await j('/crawl-log?limit=15');
+    const rows=c.records.map(x=>
+      `<tr><td>${x.started_at.slice(5,19)}</td><td>s${x.school_id}</td>
+       <td>${x.http_status||'-'}</td><td>${x.bytes||0}</td>
+       <td><span class="pill ${x.outcome==='failed'?'p-bad':'p-ok'}">${x.outcome}</span></td>
+       <td>${x.failure_reason||'-'}</td></tr>`).join('');
+    document.getElementById('crawllog').innerHTML=
+      `<table><tr><th>时间</th><th>学校</th><th>HTTP</th><th>字节</th><th>结果</th><th>失败原因</th></tr>${rows}</table>`;
+  }catch(e){document.getElementById('crawllog').textContent='错误：'+e;}
+}
+
+health();compliance();crawllog();
+</script>
+</body>
+</html>

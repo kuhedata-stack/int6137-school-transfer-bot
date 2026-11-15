@@ -1,0 +1,79 @@
+{
+  "run_id": "p1_b100_20261115T200518+0800",
+  "target": 101,
+  "tag": "b100",
+  "evaluation": {
+    "evaluated": 0,
+    "identity_active": 0,
+    "identity_quarantine": 0,
+    "crawl_allowed": 0,
+    "blocked": 0,
+    "block_reasons": {},
+    "identity_reasons": {},
+    "errors": [],
+    "blocked_schools": []
+  },
+  "monitor": {
+    "run_id": "p1_b100_20261115T200518+0800",
+    "targets": 2,
+    "schools_ok": 2,
+    "schools_failed": 0,
+    "pages_fetched": 3,
+    "errors": 2,
+    "blocked_not_crawled": [
+      "瑪利曼小學",
+      "保良局蔡繼有學校",
+      "保良局蔡繼有學校",
+      "保良局董玉娣中學",
+      "嘉諾撒聖心學校",
+      "中華傳道會呂明才小學"
+    ],
+    "error_samples": [
+      "https://www.plkwcc.edu.hk/f1admission-chi:TIMEOUT",
+      "https://drive.google.com/file/d/1owoy1sGWkmOBJLB3x95rEYyvvmqcZrTm/view?usp=drive_link:TIMEOUT"
+    ]
+  },
+  "quality": {
+    "run_id": "p1_b100_20261115T200518+0800",
+    "schools_in_batch": 2,
+    "announcements": 0,
+    "pdf_only": 0,
+    "second_hop": 0,
+    "dup_announcements": 0,
+    "historical_year_mixed": 0,
+    "domain_mismatch": 0,
+    "field_stats": {},
+    "extractor_stats": {},
+    "status_distribution": {},
+    "crawl": {
+      "total": 5,
+      "ok": 3,
+      "failed": 2,
+      "avg_ms": 22962.8,
+      "p50_ms": 3144,
+      "p95_ms": 64551
+    },
+    "failures": [
+      {
+        "school_id": 1668,
+        "url": "https://www.plkwcc.edu.hk/f1admission-chi",
+        "http_status": null,
+        "outcome": "failed",
+        "failure_reason": "TIMEOUT",
+        "elapsed_ms": 45103
+      },
+      {
+        "school_id": 1668,
+        "url": "https://drive.google.com/file/d/1owoy1sGWkmOBJLB3x95rEYyvvmqcZrTm/view?usp=drive_link",
+        "http_status": null,
+        "outcome": "failed",
+        "failure_reason": "TIMEOUT",
+        "elapsed_ms": 64551
+      }
+    ],
+    "outcome_dist": {
+      "failed": 2,
+      "ok_new": 3
+    }
+  }
+}

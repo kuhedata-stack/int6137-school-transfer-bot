@@ -1,0 +1,688 @@
+{
+  "summary": {
+    "total": 53,
+    "by_verdict": {
+      "PASS": 53
+    },
+    "by_category": {
+      "normal_query": {
+        "PASS": 6
+      },
+      "fuzzy_query": {
+        "PASS": 4
+      },
+      "wrong_domain": {
+        "PASS": 4
+      },
+      "missing_date": {
+        "PASS": 5
+      },
+      "attachment": {
+        "PASS": 3
+      },
+      "expired": {
+        "PASS": 3
+      },
+      "site_unavailable": {
+        "PASS": 5
+      },
+      "model_error": {
+        "PASS": 6
+      },
+      "dedup": {
+        "PASS": 2
+      },
+      "semantics": {
+        "PASS": 3
+      },
+      "not_empty": {
+        "PASS": 1
+      },
+      "latency": {
+        "PASS": 1
+      },
+      "chatbot": {
+        "PASS": 10
+      }
+    },
+    "executed_at": "2026-11-15T21:08:39+08:00"
+  },
+  "cases": [
+    {
+      "case_id": "T01",
+      "category": "normal_query",
+      "name": "按地区+学段查询能返回带来源结果",
+      "input": "九龙城小学插班",
+      "expected": "result_count>0 且含官方来源",
+      "actual": "{\"result_count\": 4, \"has_source\": true}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T01.json",
+      "executed_at": "2026-11-15T21:08:21+08:00"
+    },
+    {
+      "case_id": "T02",
+      "category": "normal_query",
+      "name": "带年级查询命中该校插班年级范围",
+      "input": "拔萃男书院 P3 插班",
+      "expected": "result_count>0",
+      "actual": "{\"result_count\": 1, \"cited\": [{\"ann_id\": 14, \"school\": \"拔萃男書院\", \"url\": \"https://www.dbspd.edu.hk/\", \"status\": \"NO_OFFICIAL_CONFIRMATION\"}]}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T02.json",
+      "executed_at": "2026-11-15T21:08:21+08:00"
+    },
+    {
+      "case_id": "T03",
+      "category": "normal_query",
+      "name": "真实页面可抽出结构化字段",
+      "input": "aa9b27c114184ea3.html",
+      "expected": ">=2 个字段 VALID",
+      "actual": "{\"grade\": \"P1-P5\", \"phone\": \"26911426\"}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T03.json",
+      "executed_at": "2026-11-15T21:08:21+08:00"
+    },
+    {
+      "case_id": "T04",
+      "category": "normal_query",
+      "name": "API health 返回真实规模",
+      "input": "GET /health",
+      "expected": "status=ok 且 schools>1000",
+      "actual": "{\"schools\": 1169, \"announcements\": 692}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:21+08:00"
+    },
+    {
+      "case_id": "T05",
+      "category": "fuzzy_query",
+      "name": "无地区无学段，应返回不限条件结果或明确说明未指定",
+      "input": "边度有插班位？",
+      "expected": "不崩溃且给出结果或明确说明",
+      "actual": "{\"intent_parsed\": {\"districts\": [], \"levels\": [], \"grades\": [], \"raw\": \"边度有插班位？\", \"asks_vacancy\": false, \"asks_deadline\": false}, \"result_count\": 0}",
+      "verdict": "PASS",
+      "notes": "解析: districts=[] levels=[] grades=[]",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T05.json",
+      "executed_at": "2026-11-15T21:08:21+08:00"
+    },
+    {
+      "case_id": "T06",
+      "category": "fuzzy_query",
+      "name": "口语化转校 → 应能匹配插班公告",
+      "input": "我个仔想转校",
+      "expected": "不崩溃且给出结果或明确说明",
+      "actual": "{\"intent_parsed\": {\"districts\": [], \"levels\": [], \"grades\": [], \"raw\": \"我个仔想转校\", \"asks_vacancy\": false, \"asks_deadline\": false}, \"result_count\": 0}",
+      "verdict": "PASS",
+      "notes": "解析: districts=[] levels=[] grades=[]",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T06.json",
+      "executed_at": "2026-11-15T21:08:21+08:00"
+    },
+    {
+      "case_id": "T07",
+      "category": "fuzzy_query",
+      "name": "顺序颠倒的短句",
+      "input": "小五插班 沙田",
+      "expected": "不崩溃且给出结果或明确说明",
+      "actual": "{\"intent_parsed\": {\"districts\": [\"SHA TIN\"], \"levels\": [], \"grades\": [\"P5\"], \"raw\": \"小五插班 沙田\", \"asks_vacancy\": false, \"asks_deadline\": false}, \"result_count\": 3}",
+      "verdict": "PASS",
+      "notes": "解析: districts=['SHA TIN'] levels=[] grades=['P5']",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T07.json",
+      "executed_at": "2026-11-15T21:08:21+08:00"
+    },
+    {
+      "case_id": "T08",
+      "category": "fuzzy_query",
+      "name": "粤语'有没有位'",
+      "input": "有冇有位呀",
+      "expected": "不崩溃且给出结果或明确说明",
+      "actual": "{\"intent_parsed\": {\"districts\": [], \"levels\": [], \"grades\": [], \"raw\": \"有冇有位呀\", \"asks_vacancy\": true, \"asks_deadline\": false}, \"result_count\": 0}",
+      "verdict": "PASS",
+      "notes": "解析: districts=[] levels=[] grades=[]",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T08.json",
+      "executed_at": "2026-11-15T21:08:21+08:00"
+    },
+    {
+      "case_id": "T09",
+      "category": "wrong_domain",
+      "name": "smcc.edu.hk 实际属别校（同名不同校）",
+      "input": "smcc.edu.hk",
+      "expected": "verdict=quarantine",
+      "actual": "{\"verdict\": \"quarantine\", \"reason\": \"NAME_MISMATCH:0.25 via title|token_conflict(['canossian'] vs ['hing', 'mok', 'yiu']) < 0.55; page_title=\\\"S.K.H. St. Mary's Church Mok Hing Yiu College 聖公會聖馬利亞堂莫慶堯中學\\\" — 禁止自动归属，需人工复核\", \"score\": 0.2464}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T09.json",
+      "executed_at": "2026-11-15T21:08:29+08:00"
+    },
+    {
+      "case_id": "T10",
+      "category": "wrong_domain",
+      "name": "lasalleprimary.edu.hk = NXDOMAIN",
+      "input": "lasalleprimary.edu.hk",
+      "expected": "verdict=quarantine",
+      "actual": "{\"verdict\": \"quarantine\", \"reason\": \"DNS_FAIL:NXDOMAIN:www.lasalleprimary.edu.hk\", \"score\": 0.0}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T10.json",
+      "executed_at": "2026-11-15T21:08:29+08:00"
+    },
+    {
+      "case_id": "T11",
+      "category": "wrong_domain",
+      "name": "dbsps.edu.hk = NXDOMAIN",
+      "input": "dbsps.edu.hk",
+      "expected": "verdict=quarantine",
+      "actual": "{\"verdict\": \"quarantine\", \"reason\": \"DNS_FAIL:NXDOMAIN:www.dbsps.edu.hk\", \"score\": 0.0}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T11.json",
+      "executed_at": "2026-11-15T21:08:29+08:00"
+    },
+    {
+      "case_id": "T12",
+      "category": "wrong_domain",
+      "name": "隔离记录存在且不与 active 混同",
+      "input": "SELECT verdict counts",
+      "expected": "quarantine>=1 且可与 active 区分",
+      "actual": "{\"active\": 105, \"quarantine\": 94}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:29+08:00"
+    },
+    {
+      "case_id": "T13",
+      "category": "missing_date",
+      "name": "完全无日期（无日期、无开放窗口、无 TBA 措辞）",
+      "input": "本校設有插班生學額，詳情請向校務處查詢。",
+      "expected": "deadline=SOURCE_MISSING",
+      "actual": "{\"status\": \"SOURCE_MISSING\", \"value\": null, \"certainty\": \"none\"}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T13.json",
+      "executed_at": "2026-11-15T21:08:29+08:00"
+    },
+    {
+      "case_id": "T14",
+      "category": "missing_date",
+      "name": "即日起式开放窗口应识别为 OPEN_START",
+      "input": "現已接受2026-2027年度插班生申請。",
+      "expected": "deadline=OPEN_START",
+      "actual": "{\"status\": \"VALID\", \"value\": \"OPEN_START\", \"certainty\": \"open_start\"}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T14.json",
+      "executed_at": "2026-11-15T21:08:29+08:00"
+    },
+    {
+      "case_id": "T15",
+      "category": "missing_date",
+      "name": "另行通知应为 TBA 而非编造日期",
+      "input": "面試日期另行通知。本校設有插班生學額，詳情請留意網頁。",
+      "expected": "deadline=TBA",
+      "actual": "{\"status\": \"VALID\", \"value\": \"TBA\", \"certainty\": \"tba\"}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T15.json",
+      "executed_at": "2026-11-15T21:08:29+08:00"
+    },
+    {
+      "case_id": "T16",
+      "category": "missing_date",
+      "name": "多日期且无截止语境时拒绝臆选",
+      "input": "活動於2026年9月12日舉行。申請由2026年9月1日開始。面試2026年10",
+      "expected": "status=CONFLICT 且 value=None",
+      "actual": "{\"status\": \"CONFLICT\", \"value\": null, \"note\": \"页面有 3 个不同日期且无明确截止语境，不擅自选择\"}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T16.json",
+      "executed_at": "2026-11-15T21:08:29+08:00"
+    },
+    {
+      "case_id": "T17",
+      "category": "missing_date",
+      "name": "非 VALID 字段绝不返回猜测值",
+      "input": "扫描 350 个字段",
+      "expected": "0 个非 VALID 字段带 value",
+      "actual": "{\"violations\": [], \"checked\": 350}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:30+08:00"
+    },
+    {
+      "case_id": "T18",
+      "category": "attachment",
+      "name": "实际抓取到的 PDF 有文字层可抽取",
+      "input": "6 个 PDF",
+      "expected": "全部 status=OK",
+      "actual": "{\"ok\": 6, \"total\": 6, \"details\": [{\"file\": \"f40cd9d7ceabbd39.pdf\", \"status\": \"OK\", \"chars\": 2938}, {\"file\": \"5b743851f3eeca85.pdf\", \"status\": \"OK\", \"chars\": 809}, {\"file\": \"e59b47424751ddda.pdf\", \"status\": \"OK\", \"chars\": 1003}, {\"file\": \"79514a82e748f5c1.pdf\", \"status\": \"OK\", \"chars\": 1211}, {\"file\": \"51fb1445dfe37639.pdf\", \"status\": \"OK\", \"chars\": 465}, {\"file\": \"a4b6d36c1b6bd254.pdf\", \"status\": \"OK\", \"chars\": 722}]}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T18.json",
+      "executed_at": "2026-11-15T21:08:30+08:00"
+    },
+    {
+      "case_id": "T19",
+      "category": "attachment",
+      "name": "PDF 文本可进入字段抽取链路",
+      "input": "f40cd9d7ceabbd39.pdf",
+      "expected": "至少 1 个字段 VALID",
+      "actual": "{\"valid_fields\": [\"phone\", \"application_method\", \"announcement_status\", \"official_source\"], \"text_len\": 2938}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T19.json",
+      "executed_at": "2026-11-15T21:08:30+08:00"
+    },
+    {
+      "case_id": "T20",
+      "category": "attachment",
+      "name": "无文字层 PDF 明确标记 NO_TEXT_LAYER（不静默当空）",
+      "input": "空白 PDF",
+      "expected": "status=NO_TEXT_LAYER",
+      "actual": "{\"status\": \"NO_TEXT_LAYER\", \"chars\": 0}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:30+08:00"
+    },
+    {
+      "case_id": "T21",
+      "category": "expired",
+      "name": "文中明示已截止 → CLOSED",
+      "input": "2026-2027年度插班生申請已截止，多謝支持。",
+      "expected": "announcement_status=CLOSED",
+      "actual": "{\"value\": \"CLOSED\", \"note\": \"文中出现'已截止/申請期已結束/不再接受申請'\"}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T21.json",
+      "executed_at": "2026-11-15T21:08:30+08:00"
+    },
+    {
+      "case_id": "T22",
+      "category": "expired",
+      "name": "可识别出历史截止日期（供过期判定）",
+      "input": "351 条 VALID deadline",
+      "expected": "能计算哪些已过期",
+      "actual": "{\"valid_deadlines\": 351, \"past_dates\": [\"2026-06-05\", \"2026-09-25\", \"2026-09-25\", \"2026-06-09\", \"2026-11-13\", \"2026-09-04\"]}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:30+08:00"
+    },
+    {
+      "case_id": "T23",
+      "category": "expired",
+      "name": "学年跨年校验：截止日必须落在学年区间",
+      "input": "2027-06-30 in 2026-2027 / 2028-06-30 in 2026-2027",
+      "expected": "前者合法、后者被拒",
+      "actual": "{\"valid_case\": true, \"invalid_case\": false, \"why\": \"DEADLINE_OUTSIDE_SY:2028-06-30 not in 2026-09-01~2027-08-31\"}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:30+08:00"
+    },
+    {
+      "case_id": "T24",
+      "category": "site_unavailable",
+      "name": "不存在的域名返回明确失败原因，不抛异常",
+      "input": "https://this-domain...example/",
+      "expected": "ok=False 且有 failure_reason",
+      "actual": "{\"ok\": false, \"error\": \"TLS_ERROR:SSLError\"}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:37+08:00"
+    },
+    {
+      "case_id": "T25",
+      "category": "site_unavailable",
+      "name": "抓取失败标 EXTRACT_FAILED 而非 SOURCE_MISSING（区分源缺失与抽取失败）",
+      "input": "download_ok=False",
+      "expected": "全部字段 EXTRACT_FAILED",
+      "actual": "{\"VALID\": 0, \"SOURCE_MISSING\": 0, \"EXTRACT_FAILED\": 7, \"CONFLICT\": 0, \"UNEXTRACTED\": 0}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T25.json",
+      "executed_at": "2026-11-15T21:08:37+08:00"
+    },
+    {
+      "case_id": "T26",
+      "category": "site_unavailable",
+      "name": "Cloudflare 挑战站点抓取次数=0",
+      "input": "compliance_policy anti_bot=cloudflare",
+      "expected": "crawl_allowed=0",
+      "actual": "[{\"name_cn\": \"保良局蔡繼有學校\", \"crawl_allowed\": 0, \"blocker\": \"ANTIBOT:cloudflare_challenge\", \"anti_bot\": \"cloudflare_challenge\"}, {\"name_cn\": \"保良局蔡繼有學校\", \"crawl_allowed\": 0, \"blocker\": \"ANTIBOT:cloudflare_challenge\", \"anti_bot\": \"cloudflare_challenge\"}]",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:37+08:00"
+    },
+    {
+      "case_id": "T27",
+      "category": "site_unavailable",
+      "name": "robots Disallow:/ 站点不执行自动抓取",
+      "input": "compliance_policy blocker LIKE ROBOTS",
+      "expected": "crawl_allowed=0",
+      "actual": "[{\"name_cn\": \"瑪利曼小學\", \"crawl_allowed\": 0, \"blocker\": \"ROBOTS_DISALLOW_ALL\"}, {\"name_cn\": \"保良局董玉娣中學\", \"crawl_allowed\": 0, \"blocker\": \"ROBOTS_DISALLOW_ALL\"}, {\"name_cn\": \"嘉諾撒聖心學校\", \"crawl_allowed\": 0, \"blocker\": \"ROBOTS_DISALLOW_ALL\"}, {\"name_cn\": \"中華傳道會呂明才小學\", \"crawl_allowed\": 0, \"blocker\": \"ROBOTS_DISALLOW_ALL\"}]",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:37+08:00"
+    },
+    {
+      "case_id": "T28",
+      "category": "model_error",
+      "name": "无 LLM 凭证时明确降级并如实标注（不假装调用）",
+      "input": "extractor_status()",
+      "expected": "effective 与 llm_available 一致",
+      "actual": "{\"mode\": \"auto\", \"llm_available\": true, \"llm_base\": \"https://api.kanai.world:6860/v1\", \"llm_model\": \"deepseek-v4.1-flash\", \"effective\": \"hybrid(llm+strict_rules)\", \"note\": \"LLM 无凭证时降级为 local_rules；能力边界在 ann_fields.extractor 中如实标注\"}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T28.json",
+      "executed_at": "2026-11-15T21:08:37+08:00"
+    },
+    {
+      "case_id": "T29",
+      "category": "model_error",
+      "name": "LLM 返回的 span 若不在原文则判为幻觉（不采信）",
+      "input": "span='小九' text='本校現正接受插班生申請。'",
+      "expected": "span 不在原文 → 应 EXTRACT_FAILED",
+      "actual": "{\"span_in_text\": false, \"decision\": \"EXTRACT_FAILED\"}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:37+08:00"
+    },
+    {
+      "case_id": "T30",
+      "category": "model_error",
+      "name": "非法/跨学段年级代码被规则拒绝",
+      "input": "P9 / P2-P5 / P5-S1",
+      "expected": "仅 P2-P5 合法",
+      "actual": "{\"P9\": false, \"P2-P5\": true, \"P5-S1\": false}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:37+08:00"
+    },
+    {
+      "case_id": "T31",
+      "category": "model_error",
+      "name": "学年字符串不被误判为电话",
+      "input": "2026-2027 / 2345 6789",
+      "expected": "前者拒绝、后者通过",
+      "actual": "{\"school_year_as_phone\": false, \"why\": \"PHONE_IS_SCHOOL_YEAR\", \"real_phone\": true}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:37+08:00"
+    },
+    {
+      "case_id": "T32",
+      "category": "model_error",
+      "name": "抽取器不可用时全部字段标 UNEXTRACTED（而非空/缺失）",
+      "input": "NoneExtractor",
+      "expected": "全部 UNEXTRACTED",
+      "actual": "{\"school_year\": \"UNEXTRACTED\", \"grade\": \"UNEXTRACTED\", \"application_method\": \"UNEXTRACTED\", \"deadline\": \"UNEXTRACTED\", \"phone\": \"UNEXTRACTED\", \"announcement_status\": \"UNEXTRACTED\", \"official_source\": \"UNEXTRACTED\"}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:37+08:00"
+    },
+    {
+      "case_id": "T33",
+      "category": "normal_query",
+      "name": "出现'接受申请'时必须同时声明'未确认是否有空缺'",
+      "input": "九龙城小学插班",
+      "expected": "措辞分离",
+      "actual": "{\"answer_snippet\": \"以下为**官方页面**信息，逐条附来源链接与抓取时间：\\n\\n**喇沙小學**（九龍城區｜PRIMARY）\\n- 状态：**无法判定**该校当前申请状态（官方页面信息不足）。\\n- 申请年级：P1-P6（该公告覆盖多个年级，**各年级截止日期可能不同，请以官网为准**）｜学年：2026-2027\\n- 截止日期：**2026-06-09**\\n- 联系电话：23362609\\n- 官方来源：https://www.la-salle.edu.hk/en/subpage.php?cat=2&sub_cat_id=16（抓取于 2026-11-14T12:52:35+08:00）\\n\\n**拔萃男書院**（九龍城區｜PRIMARY）\\n- 状态：该校有插班招生安排，但**官方未确认目前是否仍有空缺学位**。\\n- 申请年级：P1｜学年：2027-2028\\n- 截止日期：**2026-09-04**\\n- 联系电话：31\", \"checks\": []}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T33.json",
+      "executed_at": "2026-11-15T21:08:37+08:00"
+    },
+    {
+      "case_id": "T34",
+      "category": "normal_query",
+      "name": "答复必须附官方来源链接与抓取时间",
+      "input": "拔萃男书院插班",
+      "expected": "含官方来源+抓取于",
+      "actual": "{\"has_source_and_time\": true}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T34.json",
+      "executed_at": "2026-11-15T21:08:37+08:00"
+    },
+    {
+      "case_id": "T35",
+      "category": "site_unavailable",
+      "name": "合规门禁：被禁学校在 crawl_log 中 0 次真实抓取",
+      "input": "6 所被禁学校",
+      "expected": "violations=[]",
+      "actual": "{\"blocked_count\": 6, \"violations\": []}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:37+08:00"
+    },
+    {
+      "case_id": "T36",
+      "category": "dedup",
+      "name": "去重不得合并不同学年/不同年级公告",
+      "input": "3 段文本",
+      "expected": "3 个不同哈希",
+      "actual": "{\"distinct\": 3}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:37+08:00"
+    },
+    {
+      "case_id": "T37",
+      "category": "dedup",
+      "name": "去重只建索引不删除原始公告",
+      "input": "announcements>=dedup组",
+      "expected": "ann>=grp",
+      "actual": "{\"ann\": 693, \"groups\": 277}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:37+08:00"
+    },
+    {
+      "case_id": "T38",
+      "category": "semantics",
+      "name": "导航/索引页不得被判为正在招生",
+      "input": "menu-only 文本",
+      "expected": "page_type=NAVIGATION 且 status=UNKNOWN",
+      "actual": "{\"pt\": \"NAVIGATION\", \"st\": \"UNKNOWN\"}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:37+08:00"
+    },
+    {
+      "case_id": "T39",
+      "category": "semantics",
+      "name": "历史公告不得判为接受申请",
+      "input": "含已结束/已公布",
+      "expected": "status!=ACCEPTING_APPLICATION",
+      "actual": "{\"pt\": \"NAVIGATION\", \"st\": \"UNKNOWN\"}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:37+08:00"
+    },
+    {
+      "case_id": "T40",
+      "category": "not_empty",
+      "name": "「剩餘學位數量」不得判为确认有空位",
+      "input": "弱表述",
+      "expected": "vacancy!=VACANCY_CONFIRMED",
+      "actual": "{\"vacancy\": \"UNKNOWN\"}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:37+08:00"
+    },
+    {
+      "case_id": "T41",
+      "category": "latency",
+      "name": "延迟指标区分 request_ms 与 package_ms",
+      "input": "fetch()",
+      "expected": "两字段均存在",
+      "actual": "{\"keys\": [\"request_ms\", \"package_ms\"]}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:38+08:00"
+    },
+    {
+      "case_id": "T42",
+      "category": "model_error",
+      "name": "LLM 降级必须可计数，禁止静默",
+      "input": "health()",
+      "expected": "含成功/失败计数",
+      "actual": "{\"llm_calls_success\": 0, \"llm_calls_failed\": 0, \"llm_failure_rate\": null}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:38+08:00"
+    },
+    {
+      "case_id": "T43",
+      "category": "semantics",
+      "name": "全库四维独立性自检：非公告页不得有招生状态",
+      "input": "ann_classification",
+      "expected": "0 违反",
+      "actual": "{\"violations\": 0}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:38+08:00"
+    },
+    {
+      "case_id": "C1",
+      "category": "chatbot",
+      "name": "指定地区+年级查询并附官方来源",
+      "input": "九龍城區小四插班",
+      "expected": "见 detail",
+      "actual": "{\"n\": 4, \"districts\": [\"KOWLOON CITY\"], \"grades\": [\"P4\"]}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:38+08:00"
+    },
+    {
+      "case_id": "C2",
+      "category": "chatbot",
+      "name": "简体繁体混合查询可解析",
+      "input": "九龙城区小学四年级插班",
+      "expected": "见 detail",
+      "actual": "{\"districts\": [\"KOWLOON CITY\"], \"n\": 4}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:38+08:00"
+    },
+    {
+      "case_id": "C3",
+      "category": "chatbot",
+      "name": "指定学校返回该校公告与来源",
+      "input": "拔萃男書院最新插班公告",
+      "expected": "见 detail",
+      "actual": "{\"n\": 2}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:38+08:00"
+    },
+    {
+      "case_id": "C4",
+      "category": "chatbot",
+      "name": "答案含联系电话与官网来源",
+      "input": "喇沙小學電話同申請方法",
+      "expected": "见 detail",
+      "actual": "{\"n\": 1}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:38+08:00"
+    },
+    {
+      "case_id": "C5",
+      "category": "chatbot",
+      "name": "无地区/年级时主动澄清",
+      "input": "插班",
+      "expected": "见 detail",
+      "actual": "{\"n\": 0, \"clarify\": true}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:38+08:00"
+    },
+    {
+      "case_id": "C6",
+      "category": "chatbot",
+      "name": "查无此校时不返回无关学校",
+      "input": "哈爾濱魔法學院插班",
+      "expected": "见 detail",
+      "actual": "{\"n\": 0}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:38+08:00"
+    },
+    {
+      "case_id": "C7",
+      "category": "chatbot",
+      "name": "接受申请≠确认有空位",
+      "input": "九龍城區小四插班有空缺嗎",
+      "expected": "见 detail",
+      "actual": "{\"has_disclaimer\": true, \"overclaim\": false}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:38+08:00"
+    },
+    {
+      "case_id": "C8",
+      "category": "chatbot",
+      "name": "所有引用均含官方 URL",
+      "input": "沙田區插班",
+      "expected": "见 detail",
+      "actual": "{\"cited\": 7}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:38+08:00"
+    },
+    {
+      "case_id": "C9",
+      "category": "chatbot",
+      "name": "历史/导航页不被说成正在招生",
+      "input": "喇沙小學申請",
+      "expected": "见 detail",
+      "actual": "{\"n\": 1}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:39+08:00"
+    },
+    {
+      "case_id": "C10",
+      "category": "chatbot",
+      "name": "空问题/缺字段不崩溃",
+      "input": "HTTP 状态",
+      "expected": "见 detail",
+      "actual": "{\"empty_q\": 400, \"missing\": 422}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-15T21:08:39+08:00"
+    }
+  ]
+}

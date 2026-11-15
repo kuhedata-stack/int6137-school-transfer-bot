@@ -1,0 +1,130 @@
+{
+  "total_labels": 45,
+  "page_type": {
+    "denominator": 45,
+    "correct": 41,
+    "accuracy": 0.9111,
+    "confusion": [
+      {
+        "gt": "NAVIGATION",
+        "pred": "FAQ",
+        "n": 2
+      },
+      {
+        "gt": "NAVIGATION",
+        "pred": "ADMISSION_ANNOUNCEMENT",
+        "n": 1
+      },
+      {
+        "gt": "ADMISSION_ANNOUNCEMENT",
+        "pred": "NAVIGATION",
+        "n": 1
+      }
+    ],
+    "mismatches": [
+      {
+        "ann_id": 75,
+        "gt": "NAVIGATION",
+        "pred": "ADMISSION_ANNOUNCEMENT",
+        "note": "喇沙小学首页，About Us 菜单（人工复核后修正）"
+      },
+      {
+        "ann_id": 1794,
+        "gt": "NAVIGATION",
+        "pred": "FAQ",
+        "note": "升中资讯标题，正文为菜单，非 FAQ"
+      },
+      {
+        "ann_id": 2375,
+        "gt": "NAVIGATION",
+        "pred": "FAQ",
+        "note": "与 ann1794 同页"
+      },
+      {
+        "ann_id": 1741,
+        "gt": "ADMISSION_ANNOUNCEMENT",
+        "pred": "NAVIGATION",
+        "note": "同页含'中一自行收生（已截止）'与'插班申请（全年接受申请）'两项状态并存"
+      }
+    ]
+  },
+  "application_status": {
+    "denominator": 45,
+    "correct": 43,
+    "accuracy": 0.9556,
+    "confusion": [
+      {
+        "gt": "UNKNOWN",
+        "pred": "NOT_STATED",
+        "n": 1
+      },
+      {
+        "gt": "NOT_STATED",
+        "pred": "UNKNOWN",
+        "n": 1
+      }
+    ],
+    "mismatches": [
+      {
+        "ann_id": 75,
+        "gt": "UNKNOWN",
+        "pred": "NOT_STATED",
+        "note": "喇沙小学首页，About Us 菜单（人工复核后修正）"
+      },
+      {
+        "ann_id": 1741,
+        "gt": "NOT_STATED",
+        "pred": "UNKNOWN",
+        "note": "同页含'中一自行收生（已截止）'与'插班申请（全年接受申请）'两项状态并存"
+      }
+    ]
+  },
+  "vacancy_status": {
+    "denominator": 45,
+    "correct": 43,
+    "accuracy": 0.9556,
+    "confusion": [
+      {
+        "gt": "UNKNOWN",
+        "pred": "NO_VACANCY_INFO",
+        "n": 1
+      },
+      {
+        "gt": "NO_VACANCY_INFO",
+        "pred": "UNKNOWN",
+        "n": 1
+      }
+    ],
+    "mismatches": [
+      {
+        "ann_id": 75,
+        "gt": "UNKNOWN",
+        "pred": "NO_VACANCY_INFO",
+        "note": "喇沙小学首页，About Us 菜单（人工复核后修正）"
+      },
+      {
+        "ann_id": 1741,
+        "gt": "NO_VACANCY_INFO",
+        "pred": "UNKNOWN",
+        "note": "同页含'中一自行收生（已截止）'与'插班申请（全年接受申请）'两项状态并存"
+      }
+    ]
+  },
+  "redlines": {
+    "history_false_positive": {
+      "count": 0,
+      "of": 0,
+      "rate": null
+    },
+    "unknown_overreach": {
+      "count": 0,
+      "of": 32,
+      "rate": 0.0
+    },
+    "vacancy_overclaim": {
+      "count": 0,
+      "of": 45,
+      "rate": 0.0
+    }
+  }
+}

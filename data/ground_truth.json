@@ -1,0 +1,114 @@
+{
+  "_note": "人工核对的标准答案（ground truth）。基于原文逐字阅读确定，不依赖任何抽取器输出。null 表示【官方原文确实没有】。'conflict' 表示原文存在互斥多值。",
+  "_created": "2026-11-14",
+  "samples": {
+    "3": {
+      "school": "英皇書院同學會小學第二校",
+      "school_year": null,
+      "grade": null,
+      "deadline": null,
+      "phone": "25477575",
+      "announcement_status": null,
+      "reasoning": "小一入学文件目录页。原文仅『递交小一自行分配学位申请须知 (2027年9月入学)』——只提入学年月，未写 YYYY-YYYY 学年格式；年级页为小一流程页，无插班年级；无截止日。电话 2547 7575（校务处）/ 2547 7987（教员室）/ 2547 3555（传真）。"
+    },
+    "6": {
+      "school": "英皇書院同學會小學",
+      "school_year": null,
+      "grade": "P1",
+      "deadline": "2026-09-25",
+      "phone": "25477468",
+      "announcement_status": "ACCEPTING_APPLICATION",
+      "reasoning": "标题为『有关2027-2028年度小一自行分配学位申请事宜』。学年写作 2027-2028（入学学年），但这是小一统一派位，非插班。年级 P1（小一）。申请日期：电子平台 2026年9月17日至25日晚上11时59分；纸本 2026年9月21日至25日。截止日取最晚的 2026-09-25。原文含『2547 7468』（带空格），归一化后为 25477468。"
+    },
+    "7": {
+      "school": "英皇書院同學會小學",
+      "school_year": "2026-2027",
+      "grade": "P1-P5",
+      "deadline": "2026-11-20",
+      "phone": "25477468",
+      "announcement_status": "ACCEPTING_APPLICATION",
+      "reasoning": "插班生申请专页。原文『2026-2027年度小一至小五插班生，将于9月1日接受申请。有意申请者，请把表格及费用（HKD 70）于11月20日前交到本校。』→ 学年 2026-2027、年级 P1-P5、截止 11月20日（2026年，因9月1日开始接受申请）。注意：只写『接受申请』，未说一定有学位。电话 2547 7468。"
+    },
+    "15": {
+      "school": "拔萃男書院附屬小學",
+      "school_year": "2027-2028",
+      "grade": "P1",
+      "deadline": null,
+      "phone": null,
+      "announcement_status": "NO_OFFICIAL_CONFIRMATION",
+      "reasoning": "Latest News 页。原文『The results of the First Round Interview of G1 Admissions 2027-2028 have been announced on Monday, 9 November 2026』。学年 2027-2028，年级 P1（G1）。这是面试结果公布，非申请截止，页面无截止日期。无电话。"
+    },
+    "2": {
+      "school": "英皇書院同學會小學第二校",
+      "school_year": "2025-2026",
+      "grade": "P2-P5",
+      "deadline": null,
+      "phone": "25477575",
+      "announcement_status": "NO_OFFICIAL_CONFIRMATION",
+      "reasoning": "标题『有关招收2026-2027年度下学期二至五年级插班生事宜』，但正文『2025至2026年度下学期成绩表副本』。学年主指 2026-2027（入学学年），年级 P2-P5。原文『学校将根据现有学位空缺来决定甄选名额』——提到『学位空缺』但未确认当前是否有空缺，故 NO_OFFICIAL_CONFIRMATION 更稳妥。无可读截止日期（需邮寄，日期在页面后段但未见明确截止日）。"
+    },
+    "5": {
+      "school": "英皇書院同學會小學",
+      "school_year": "2027-2028",
+      "grade": "P1",
+      "deadline": "2026-09-25",
+      "phone": null,
+      "announcement_status": "ACCEPTING_APPLICATION",
+      "reasoning": "申请程序页，小一入学程序（2027年9月入学）。派发申请表 2026年9月1日至9月25日。年级 P1。学年按『2027年9月入学』推为 2027-2028。截止日 2026-09-25。"
+    },
+    "14": {
+      "school": "拔萃男書院附屬小學",
+      "school_year": null,
+      "grade": "P1",
+      "deadline": null,
+      "phone": null,
+      "announcement_status": "NO_OFFICIAL_CONFIRMATION",
+      "reasoning": "Recent News 列表页，内容为面试安排通告，无学年/无截止日。年级 G1=P1（提及 Grade One Admission Interviews）。"
+    },
+    "17": {
+      "school": "拔萃男書院附屬小學",
+      "school_year": null,
+      "grade": "P1",
+      "deadline": null,
+      "phone": null,
+      "announcement_status": "NO_OFFICIAL_CONFIRMATION",
+      "reasoning": "G.1 Admission 小一入学资讯介绍页。年级 P1。学年未以『YYYY-YYYY』格式明示（页面为学校介绍）。无截止日。"
+    },
+    "45": {
+      "school": "中華基金中學",
+      "school_year": null,
+      "grade": "S1",
+      "deadline": null,
+      "phone": null,
+      "announcement_status": "NO_OFFICIAL_CONFIRMATION",
+      "reasoning": "PDF『中一入学申请常见问题』。年级 S1（中一）。全文为 FAQ，无申请截止日期。出现『2020/21学年』但那是历史叙述，不是本次招生学年，故 school_year 应为 null（关键测试点：不得把历史学年当本年）。"
+    },
+    "13": {
+      "school": "聖保羅男女中學附屬小學",
+      "school_year": "2027-2028",
+      "grade": "S1",
+      "deadline": "2026-11-13",
+      "phone": null,
+      "announcement_status": null,
+      "reasoning": "F1 本地收生页。原文『Application for 2027/28』→学年 2027-2028；『Online registration starts on 26 October 2026 (9:00am). Deadline for submission is 13 November 2026 (4:00pm).』→截止 2026-11-13。年级 S1（中一/F1）。【修正记录】初版误标 deadline=null，回查原文更正。"
+    },
+    "9": {
+      "school": "喇沙小學",
+      "school_year": "2026-2027",
+      "grade": "P1-P6",
+      "deadline": "2026-04-22",
+      "phone": null,
+      "announcement_status": "ACCEPTING_APPLICATION",
+      "reasoning": "原文含两段：『1. Admission to Primary 1』与『2. Admission to Primary 2-6』，另有『13-22 April 2026』为 P2-6 插班申请期。页面整体覆盖 P1-P6（含小一入学与插班两轨）。【修正记录】初版记作 P2-P6（只看插班段），后按'页面所载范围'口径改为 P1-P6；此字段存在口径歧义，已在报告中标注为判定分歧类。"
+    },
+    "62": {
+      "school": "英皇書院同學會小學第二校",
+      "school_year": null,
+      "grade": null,
+      "deadline": null,
+      "phone": "25477575",
+      "announcement_status": null,
+      "reasoning": "小一入学文件目录页。原文仅『递交小一自行分配学位申请须知 (2027年9月入学)』——只提入学年月，未写 YYYY-YYYY 学年格式；年级页为小一流程页，无插班年级；无截止日。电话 2547 7575（校务处）/ 2547 7987（教员室）/ 2547 3555（传真）。（与 ann3 同页内容）"
+    }
+  }
+}

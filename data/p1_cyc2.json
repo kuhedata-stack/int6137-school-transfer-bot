@@ -1,0 +1,46 @@
+{
+  "run_id": "p1_cyc2_20261115T204730+0800",
+  "target": 20,
+  "tag": "cyc2",
+  "evaluation": {
+    "evaluated": 0,
+    "identity_active": 0,
+    "identity_quarantine": 0,
+    "crawl_allowed": 0,
+    "blocked": 0,
+    "block_reasons": {},
+    "identity_reasons": {},
+    "errors": [],
+    "blocked_schools": []
+  },
+  "monitor": {
+    "run_id": "p1_cyc2_20261115T204730+0800",
+    "targets": 0,
+    "schools_ok": 0,
+    "schools_failed": 0,
+    "pages_fetched": 0,
+    "errors": 0,
+    "blocked_not_crawled": [
+      "瑪利曼小學",
+      "保良局蔡繼有學校",
+      "保良局蔡繼有學校",
+      "保良局董玉娣中學",
+      "嘉諾撒聖心學校",
+      "中華傳道會呂明才小學"
+    ],
+    "error_samples": []
+  },
+  "quality": {
+    "run_id": "p1_cyc2_20261115T204730+0800",
+    "schools_in_batch": 0,
+    "announcements": 0,
+    "pdf_only": 0,
+    "second_hop": 0,
+    "dup_announcements": 0,
+    "historical_year_mixed": 0,
+    "domain_mismatch": 0,
+    "field_stats": {},
+    "extractor_stats": {},
+    "status_distribution": {}
+  }
+}

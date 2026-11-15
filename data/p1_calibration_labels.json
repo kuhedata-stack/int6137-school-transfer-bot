@@ -1,0 +1,407 @@
+[
+ {
+  "ann_id": 76,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "SPCC 小学部首页，只有校庆/菜单，无当期招生表述"
+ },
+ {
+  "ann_id": 1750,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "香港华仁首页 Vision/Mission 菜单"
+ },
+ {
+  "ann_id": 2355,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "入学与升中栏目索引页，仅链接列表"
+ },
+ {
+  "ann_id": 2518,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "香港华仁首页重复抓取"
+ },
+ {
+  "ann_id": 2356,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "小一入学栏目索引页"
+ },
+ {
+  "ann_id": 2408,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "标题为小一自行分配学位申请事宜，但正文几乎全是菜单"
+ },
+ {
+  "ann_id": 2483,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "公布及注册须知标题，正文为菜单"
+ },
+ {
+  "ann_id": 70,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "英皇同学会小学首页"
+ },
+ {
+  "ann_id": 2490,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "小一入学文件索引页"
+ },
+ {
+  "ann_id": 1714,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "与 ann2355 同页重复"
+ },
+ {
+  "ann_id": 2491,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "与 ann70 同页重复"
+ },
+ {
+  "ann_id": 2396,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "小六自行分配学位索引页，正文为校庆菜单"
+ },
+ {
+  "ann_id": 2503,
+  "gt_page_type": "ADMISSION_ANNOUNCEMENT",
+  "gt_application_status": "NOT_STATED",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "NO_VACANCY_INFO",
+  "reviewed_by": "human",
+  "note": "DBS 小一入学资讯页，有说明但未明示截止或接受"
+ },
+ {
+  "ann_id": 2387,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "内容为多条链接标题清单，非公告本体（人工复核后修正）"
+ },
+ {
+  "ann_id": 2517,
+  "gt_page_type": "ADMISSION_ANNOUNCEMENT",
+  "gt_application_status": "NOT_STATED",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "NO_VACANCY_INFO",
+  "reviewed_by": "human",
+  "note": "佛教黄凤翎 E_Admission 页"
+ },
+ {
+  "ann_id": 2499,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "SPCC Admissions 介绍页，正文为通识科等栏目文本，非当期公告（人工复核后修正）"
+ },
+ {
+  "ann_id": 2449,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "与 ann2387 同页（人工复核后修正）"
+ },
+ {
+  "ann_id": 2529,
+  "gt_page_type": "ADMISSION_ANNOUNCEMENT",
+  "gt_application_status": "NOT_STATED",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "NO_VACANCY_INFO",
+  "reviewed_by": "human",
+  "note": "仁爱堂陈黄淑芳入学页"
+ },
+ {
+  "ann_id": 2405,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": "2027-2028",
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "确认为链接标题清单，非公告本体（人工复核后修正）"
+ },
+ {
+  "ann_id": 1738,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "正文仅菜单，无公告实体（人工复核后修正）"
+ },
+ {
+  "ann_id": 5,
+  "gt_page_type": "ADMISSION_ANNOUNCEMENT",
+  "gt_application_status": "NOT_STATED",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "NO_VACANCY_INFO",
+  "reviewed_by": "human",
+  "note": "申请程序页"
+ },
+ {
+  "ann_id": 75,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "喇沙小学首页，About Us 菜单（人工复核后修正）"
+ },
+ {
+  "ann_id": 92,
+  "gt_page_type": "ADMISSION_ANNOUNCEMENT",
+  "gt_application_status": "ACCEPTING_APPLICATION",
+  "gt_academic_year": "2027-2028",
+  "gt_vacancy_status": "NO_VACANCY_INFO",
+  "reviewed_by": "human",
+  "note": "中华基金 2027/28 中一收生程序，明示收生"
+ },
+ {
+  "ann_id": 1774,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "插班生栏目标题，正文为菜单清单（人工复核后修正）"
+ },
+ {
+  "ann_id": 45,
+  "gt_page_type": "FAQ",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "中一入学申请常见问题，纯问答，不含当期时效"
+ },
+ {
+  "ann_id": 1794,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "升中资讯标题，正文为菜单，非 FAQ"
+ },
+ {
+  "ann_id": 2375,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "与 ann1794 同页"
+ },
+ {
+  "ann_id": 94,
+  "gt_page_type": "FAQ",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "与 ann45 同页 FAQ"
+ },
+ {
+  "ann_id": 1695,
+  "gt_page_type": "FAQ",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "与 ann45 同页 FAQ"
+ },
+ {
+  "ann_id": 2377,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "圣公会李兆强首页"
+ },
+ {
+  "ann_id": 2389,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "全完第一首页菜单"
+ },
+ {
+  "ann_id": 2379,
+  "gt_page_type": "ADMISSION_ANNOUNCEMENT",
+  "gt_application_status": "NOT_STATED",
+  "gt_academic_year": "2027-2028",
+  "gt_vacancy_status": "NO_VACANCY_INFO",
+  "reviewed_by": "human",
+  "note": "真实公告：申请2027至2028年度小一自行分配学位报名须知，含交表日期"
+ },
+ {
+  "ann_id": 1798,
+  "gt_page_type": "ADMISSION_ANNOUNCEMENT",
+  "gt_application_status": "NOT_STATED",
+  "gt_academic_year": "2027-2028",
+  "gt_vacancy_status": "NO_VACANCY_INFO",
+  "reviewed_by": "human",
+  "note": "与 ann2379 同页"
+ },
+ {
+  "ann_id": 2451,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "全完第一首页重复"
+ },
+ {
+  "ann_id": 2507,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "李贤尧首页"
+ },
+ {
+  "ann_id": 1739,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "与 ann2507 同页"
+ },
+ {
+  "ann_id": 2388,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "全完第一首页重复"
+ },
+ {
+  "ann_id": 1796,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "圣公会李兆强首页重复"
+ },
+ {
+  "ann_id": 2450,
+  "gt_page_type": "NAVIGATION",
+  "gt_application_status": "UNKNOWN",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "UNKNOWN",
+  "reviewed_by": "human",
+  "note": "全完第一首页重复"
+ },
+ {
+  "ann_id": 2,
+  "gt_page_type": "ADMISSION_ANNOUNCEMENT",
+  "gt_application_status": "ACCEPTING_APPLICATION",
+  "gt_academic_year": "2026-2027",
+  "gt_vacancy_status": "NO_VACANCY_INFO",
+  "reviewed_by": "human",
+  "note": "真实插班生及小一候补生须知，含截止日期2026年6月5日，明示开始接受申请（人工复核纠错）"
+ },
+ {
+  "ann_id": 1745,
+  "gt_page_type": "ADMISSION_ANNOUNCEMENT",
+  "gt_application_status": "CLOSED",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "NO_VACANCY_INFO",
+  "reviewed_by": "human",
+  "note": "插班生入学申请须知，正文含截止语（人工复核纠错）"
+ },
+ {
+  "ann_id": 2513,
+  "gt_page_type": "ADMISSION_ANNOUNCEMENT",
+  "gt_application_status": "CLOSED",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "NO_VACANCY_INFO",
+  "reviewed_by": "human",
+  "note": "与 ann1745 同页（人工复核纠错）"
+ },
+ {
+  "ann_id": 43,
+  "gt_page_type": "ADMISSION_ANNOUNCEMENT",
+  "gt_application_status": "ACCEPTING_APPLICATION",
+  "gt_academic_year": "2027-2028",
+  "gt_vacancy_status": "NO_VACANCY_INFO",
+  "reviewed_by": "human",
+  "note": "中华基金 2027/28 中一收生程序，明示所有小六学生均可申请"
+ },
+ {
+  "ann_id": 1741,
+  "gt_page_type": "ADMISSION_ANNOUNCEMENT",
+  "gt_application_status": "NOT_STATED",
+  "gt_academic_year": null,
+  "gt_vacancy_status": "NO_VACANCY_INFO",
+  "reviewed_by": "human",
+  "note": "同页含'中一自行收生（已截止）'与'插班申请（全年接受申请）'两项状态并存"
+ },
+ {
+  "ann_id": 61,
+  "gt_page_type": "ADMISSION_ANNOUNCEMENT",
+  "gt_application_status": "ACCEPTING_APPLICATION",
+  "gt_academic_year": "2026-2027",
+  "gt_vacancy_status": "NO_VACANCY_INFO",
+  "reviewed_by": "human",
+  "note": "与ann2同页，插班生须知含开始接受申请语"
+ }
+]

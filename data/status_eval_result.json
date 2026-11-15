@@ -1,0 +1,54 @@
+{
+  "N": 80,
+  "correct": 53,
+  "accuracy": 0.6625,
+  "unknown_overreach": 7,
+  "vacancy_overclaim": 0,
+  "by_page_type": {
+    "IRRELEVANT": {
+      "n": 21,
+      "correct": 16,
+      "accuracy": 0.7619
+    },
+    "ADMISSION_ANNOUNCEMENT": {
+      "n": 7,
+      "correct": 4,
+      "accuracy": 0.5714
+    },
+    "ADMISSION": {
+      "n": 19,
+      "correct": 11,
+      "accuracy": 0.5789
+    },
+    "NAVIGATION": {
+      "n": 28,
+      "correct": 20,
+      "accuracy": 0.7143
+    },
+    "HISTORICAL_ANNOUNCEMENT": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "FAQ": {
+      "n": 4,
+      "correct": 2,
+      "accuracy": 0.5
+    }
+  },
+  "confusion": {
+    "UNKNOWN->UNKNOWN": 38,
+    "ACCEPTING_APPLICATION->CLOSED": 1,
+    "ACCEPTING_APPLICATION->NO_OFFICIAL_CONFIRMATION": 5,
+    "ACCEPTING_APPLICATION->ACCEPTING_APPLICATION": 6,
+    "ACCEPTING_APPLICATION->UNKNOWN": 4,
+    "UNKNOWN->NO_OFFICIAL_CONFIRMATION": 6,
+    "CLOSED->NO_OFFICIAL_CONFIRMATION": 1,
+    "UNKNOWN->ACCEPTING_APPLICATION": 7,
+    "NO_OFFICIAL_CONFIRMATION->NO_OFFICIAL_CONFIRMATION": 5,
+    "CLOSED->CLOSED": 4,
+    "UNKNOWN->CLOSED": 2,
+    "NO_OFFICIAL_CONFIRMATION->CLOSED": 1
+  },
+  "extractor": "hybrid(llm+strict_rules)"
+}

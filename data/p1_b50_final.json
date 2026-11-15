@@ -1,0 +1,66 @@
+{
+  "run_prefix": "p1_b50",
+  "schools": 50,
+  "compliance": {
+    "identity_active": 1,
+    "identity_quarantine": 0,
+    "crawl_allowed": 1,
+    "blocked": 0,
+    "block_reasons": {},
+    "tier_dist": {
+      "A": 1
+    }
+  },
+  "crawl": {
+    "requests": 134,
+    "ok": 134,
+    "failed": 0,
+    "success_rate": 1.0,
+    "p50_ms": 1332,
+    "p95_ms": 1030172,
+    "max_ms": 1896076,
+    "outcomes": {
+      "ok_new": 134
+    },
+    "failures": []
+  },
+  "shape": {
+    "announcements": 381,
+    "pdf_only_schools": 0,
+    "second_hop_announcements": 19,
+    "dup_titles": 112,
+    "domain_mismatch_in_crawl": 0,
+    "multi_year_in_one_ann": 0
+  },
+  "field_status": {
+    "EXTRACT_FAILED": 6,
+    "SOURCE_MISSING": 640,
+    "VALID": 2021
+  },
+  "field_quality": {
+    "total_fields": 2667,
+    "valid": 2021,
+    "source_missing": 640,
+    "extract_failed": 6,
+    "conflict": 0,
+    "valid_rate": 0.7578,
+    "extract_failed_rate": 0.0022,
+    "extractors": {
+      "edb_master": 73,
+      "hybrid(llm+strict_rules)": 277,
+      "llm_gateway": 1930,
+      "local_rules": 387
+    }
+  },
+  "safety": {
+    "vacancy_confirmed_count": 0,
+    "unknown_count": 277,
+    "accepting_count": 24
+  },
+  "status_dist": {
+    "ACCEPTING_APPLICATION": 24,
+    "CLOSED": 15,
+    "NO_OFFICIAL_CONFIRMATION": 65,
+    "UNKNOWN": 277
+  }
+}

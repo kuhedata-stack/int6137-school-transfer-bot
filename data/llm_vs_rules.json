@@ -1,0 +1,1448 @@
+{
+  "rules": {
+    "3": {
+      "ok": true,
+      "elapsed_s": 0.002,
+      "fields": {
+        "school_year": {
+          "status": "VALID",
+          "value": "2026-2027",
+          "raw": "2026-2027",
+          "note": null
+        },
+        "grade": {
+          "status": "VALID",
+          "value": "P1",
+          "raw": "小一",
+          "note": null
+        },
+        "deadline": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "页面未载任何日期信息"
+        },
+        "phone": {
+          "status": "CONFLICT",
+          "value": null,
+          "raw": "2547 7575 | 2547 7987 | 2547 3555",
+          "note": "页面有多个电话: ['25477575', '25477987', '25473555']"
+        },
+        "announcement_status": {
+          "status": "VALID",
+          "value": "NO_OFFICIAL_CONFIRMATION",
+          "raw": "页面提及招生但未明示是否仍有學位",
+          "note": "页面提及招生但未明示是否仍有學位"
+        }
+      }
+    },
+    "6": {
+      "ok": true,
+      "elapsed_s": 0.001,
+      "fields": {
+        "school_year": {
+          "status": "VALID",
+          "value": "2027-2028",
+          "raw": "2027-2028",
+          "note": null
+        },
+        "grade": {
+          "status": "VALID",
+          "value": "P1",
+          "raw": "小一",
+          "note": null
+        },
+        "deadline": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "页面未载任何日期信息"
+        },
+        "phone": {
+          "status": "VALID",
+          "value": "25477468",
+          "raw": "2547 7468",
+          "note": null
+        },
+        "announcement_status": {
+          "status": "VALID",
+          "value": "NO_OFFICIAL_CONFIRMATION",
+          "raw": "页面提及招生但未明示是否仍有學位",
+          "note": "页面提及招生但未明示是否仍有學位"
+        }
+      }
+    },
+    "7": {
+      "ok": true,
+      "elapsed_s": 0.0,
+      "fields": {
+        "school_year": {
+          "status": "VALID",
+          "value": "2026-2027",
+          "raw": "2026-2027",
+          "note": null
+        },
+        "grade": {
+          "status": "VALID",
+          "value": "P1-P5",
+          "raw": "小一至小五",
+          "note": null
+        },
+        "deadline": {
+          "status": "VALID",
+          "value": "OPEN_START",
+          "raw": "接受申請",
+          "note": "开放式窗口：即日起接受申請，无固定截止日"
+        },
+        "phone": {
+          "status": "VALID",
+          "value": "25477468",
+          "raw": "2547 7468",
+          "note": null
+        },
+        "announcement_status": {
+          "status": "VALID",
+          "value": "ACCEPTING_APPLICATION",
+          "raw": "文中明示'接受申請'（≠ 已確認有學位）",
+          "note": "文中明示'接受申請'（≠ 已確認有學位）"
+        }
+      }
+    },
+    "15": {
+      "ok": true,
+      "elapsed_s": 0.0,
+      "fields": {
+        "school_year": {
+          "status": "VALID",
+          "value": "2027-2028",
+          "raw": "2027-2028",
+          "note": null
+        },
+        "grade": {
+          "status": "VALID",
+          "value": "P2-P6",
+          "raw": "小二至小六",
+          "note": null
+        },
+        "deadline": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "页面未载任何日期信息"
+        },
+        "phone": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "页面未载电话"
+        },
+        "announcement_status": {
+          "status": "VALID",
+          "value": "NO_OFFICIAL_CONFIRMATION",
+          "raw": "页面提及招生但未明示是否仍有學位",
+          "note": "页面提及招生但未明示是否仍有學位"
+        }
+      }
+    },
+    "2": {
+      "ok": true,
+      "elapsed_s": 0.001,
+      "fields": {
+        "school_year": {
+          "status": "CONFLICT",
+          "value": null,
+          "raw": "2026-2027 | 2025至2026",
+          "note": "多个学年并存: ['2025-2026', '2026-2027']"
+        },
+        "grade": {
+          "status": "VALID",
+          "value": "P1",
+          "raw": "小一",
+          "note": null
+        },
+        "deadline": {
+          "status": "VALID",
+          "value": "2026-06-05",
+          "raw": "2026年6月5日",
+          "note": null
+        },
+        "phone": {
+          "status": "CONFLICT",
+          "value": null,
+          "raw": "2547 7575 | 2547 7987 | 2547 3555",
+          "note": "页面有多个电话: ['25477575', '25477987', '25473555']"
+        },
+        "announcement_status": {
+          "status": "VALID",
+          "value": "CLOSED",
+          "raw": "文中出现'已截止/申請期已結束'",
+          "note": "文中出现'已截止/申請期已結束'"
+        }
+      }
+    },
+    "5": {
+      "ok": true,
+      "elapsed_s": 0.001,
+      "fields": {
+        "school_year": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "页面未载学年"
+        },
+        "grade": {
+          "status": "VALID",
+          "value": "P1",
+          "raw": "小一",
+          "note": null
+        },
+        "deadline": {
+          "status": "CONFLICT",
+          "value": null,
+          "raw": "2026-09-01 | 2026-09-17 | 2026-09-21 | 2026-11-23",
+          "note": "页面有 8 个不同日期且无明确截止语境，不擅自选择"
+        },
+        "phone": {
+          "status": "VALID",
+          "value": "25477468",
+          "raw": "2547 7468",
+          "note": null
+        },
+        "announcement_status": {
+          "status": "VALID",
+          "value": "NO_OFFICIAL_CONFIRMATION",
+          "raw": "页面提及招生但未明示是否仍有學位",
+          "note": "页面提及招生但未明示是否仍有學位"
+        }
+      }
+    },
+    "14": {
+      "ok": true,
+      "elapsed_s": 0.001,
+      "fields": {
+        "school_year": {
+          "status": "CONFLICT",
+          "value": null,
+          "raw": "2026-2027 | 2025-2026 | 2024-2025",
+          "note": "多个学年并存: ['2024-2025', '2025-2026', '2026-2027']"
+        },
+        "grade": {
+          "status": "VALID",
+          "value": "P2-P6",
+          "raw": "小二至小六",
+          "note": null
+        },
+        "deadline": {
+          "status": "VALID",
+          "value": "TBA",
+          "raw": "tba",
+          "note": "日期待定/另行通知"
+        },
+        "phone": {
+          "status": "CONFLICT",
+          "value": null,
+          "raw": "2026\n2026 | 2026\n2025",
+          "note": "页面有多个电话: ['20262026', '20262025']"
+        },
+        "announcement_status": {
+          "status": "VALID",
+          "value": "NO_OFFICIAL_CONFIRMATION",
+          "raw": "页面提及招生但未明示是否仍有學位",
+          "note": "页面提及招生但未明示是否仍有學位"
+        }
+      }
+    },
+    "17": {
+      "ok": true,
+      "elapsed_s": 0.001,
+      "fields": {
+        "school_year": {
+          "status": "VALID",
+          "value": "2027-2028",
+          "raw": "2027 / 2028",
+          "note": null
+        },
+        "grade": {
+          "status": "VALID",
+          "value": "P2-P6",
+          "raw": "小二至小六",
+          "note": null
+        },
+        "deadline": {
+          "status": "CONFLICT",
+          "value": null,
+          "raw": "2020-09-01 | 2021-12-31 | 2026-08-22 | 2026-08-29",
+          "note": "页面有 6 个不同日期且无明确截止语境，不擅自选择"
+        },
+        "phone": {
+          "status": "VALID",
+          "value": "31594200",
+          "raw": "3159-4200",
+          "note": null
+        },
+        "announcement_status": {
+          "status": "VALID",
+          "value": "NO_OFFICIAL_CONFIRMATION",
+          "raw": "页面提及招生但未明示是否仍有學位",
+          "note": "页面提及招生但未明示是否仍有學位"
+        }
+      }
+    },
+    "45": {
+      "ok": true,
+      "elapsed_s": 0.001,
+      "fields": {
+        "school_year": {
+          "status": "VALID",
+          "value": "2020-2021",
+          "raw": "2020/21",
+          "note": null
+        },
+        "grade": {
+          "status": "VALID",
+          "value": "S1-S3",
+          "raw": "中一至中三",
+          "note": null
+        },
+        "deadline": {
+          "status": "VALID",
+          "value": "OPEN_START",
+          "raw": "接受申請",
+          "note": "开放式窗口：即日起接受申請，无固定截止日"
+        },
+        "phone": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "页面未载电话"
+        },
+        "announcement_status": {
+          "status": "VALID",
+          "value": "ACCEPTING_APPLICATION",
+          "raw": "文中明示'接受申請'（≠ 已確認有學位）",
+          "note": "文中明示'接受申請'（≠ 已確認有學位）"
+        }
+      }
+    },
+    "13": {
+      "ok": true,
+      "elapsed_s": 0.001,
+      "fields": {
+        "school_year": {
+          "status": "VALID",
+          "value": "2027-2028",
+          "raw": "2027/28",
+          "note": null
+        },
+        "grade": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "页面未载申请年级"
+        },
+        "deadline": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "页面未载任何日期信息"
+        },
+        "phone": {
+          "status": "VALID",
+          "value": "25231187",
+          "raw": "2523 1187",
+          "note": null
+        },
+        "announcement_status": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": "未发现招生相关表述",
+          "note": "未发现招生相关表述"
+        }
+      }
+    },
+    "9": {
+      "ok": true,
+      "elapsed_s": 0.001,
+      "fields": {
+        "school_year": {
+          "status": "VALID",
+          "value": "2026-2027",
+          "raw": "2026-2027",
+          "note": null
+        },
+        "grade": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "页面未载申请年级"
+        },
+        "deadline": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "页面未载任何日期信息"
+        },
+        "phone": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "页面未载电话"
+        },
+        "announcement_status": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": "未发现招生相关表述",
+          "note": "未发现招生相关表述"
+        }
+      }
+    },
+    "62": {
+      "ok": true,
+      "elapsed_s": 0.0,
+      "fields": {
+        "school_year": {
+          "status": "VALID",
+          "value": "2026-2027",
+          "raw": "2026-2027",
+          "note": null
+        },
+        "grade": {
+          "status": "VALID",
+          "value": "P1",
+          "raw": "小一",
+          "note": null
+        },
+        "deadline": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "页面未载任何日期信息"
+        },
+        "phone": {
+          "status": "CONFLICT",
+          "value": null,
+          "raw": "2547 7575 | 2547 7987 | 2547 3555",
+          "note": "页面有多个电话: ['25477575', '25477987', '25473555']"
+        },
+        "announcement_status": {
+          "status": "VALID",
+          "value": "NO_OFFICIAL_CONFIRMATION",
+          "raw": "页面提及招生但未明示是否仍有學位",
+          "note": "页面提及招生但未明示是否仍有學位"
+        }
+      }
+    }
+  },
+  "llm": {
+    "3": {
+      "ok": true,
+      "elapsed_s": 1.69,
+      "fields": {
+        "school_year": {
+          "status": "VALID",
+          "value": "2027-2028",
+          "raw": "遞交小一自行分配學位申請須知 (2027年9月入學)",
+          "note": null
+        },
+        "grade": {
+          "status": "VALID",
+          "value": "P1",
+          "raw": "小一入學文件",
+          "note": null
+        },
+        "deadline": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "LLM 判定原文未载"
+        },
+        "phone": {
+          "status": "VALID",
+          "value": "25477575",
+          "raw": "2547 7575 (校務處)",
+          "note": null
+        },
+        "announcement_status": {
+          "status": "VALID",
+          "value": "ACCEPTING_APPLICATION",
+          "raw": "遞交小一自行分配學位申請須知",
+          "note": null
+        }
+      }
+    },
+    "6": {
+      "ok": true,
+      "elapsed_s": 1.552,
+      "fields": {
+        "school_year": {
+          "status": "VALID",
+          "value": "2027-2028",
+          "raw": "有關2027-2028年度小一自行分配學位申請事宜",
+          "note": null
+        },
+        "grade": {
+          "status": "VALID",
+          "value": "P1",
+          "raw": "小一自行分配學位申請",
+          "note": null
+        },
+        "deadline": {
+          "status": "EXTRACT_FAILED",
+          "value": null,
+          "raw": "2026-09-25",
+          "note": "span 不在原文，疑似幻觉: '2026年9月21日至25日上午9時至下午4時'"
+        },
+        "phone": {
+          "status": "EXTRACT_FAILED",
+          "value": null,
+          "raw": "25477468",
+          "note": "span 不在原文，疑似幻觉: '電話：2547 7468'"
+        },
+        "announcement_status": {
+          "status": "VALID",
+          "value": "ACCEPTING_APPLICATION",
+          "raw": "申請日期：",
+          "note": null
+        }
+      }
+    },
+    "7": {
+      "ok": true,
+      "elapsed_s": 1.488,
+      "fields": {
+        "school_year": {
+          "status": "VALID",
+          "value": "2026-2027",
+          "raw": "2026-2027年度小一至小五插班生",
+          "note": null
+        },
+        "grade": {
+          "status": "VALID",
+          "value": "P1-P5",
+          "raw": "小一至小五插班生",
+          "note": null
+        },
+        "deadline": {
+          "status": "VALID",
+          "value": "2026-11-20",
+          "raw": "於11月20日前交到本校",
+          "note": null
+        },
+        "phone": {
+          "status": "VALID",
+          "value": "25477468",
+          "raw": "2547 7468",
+          "note": null
+        },
+        "announcement_status": {
+          "status": "VALID",
+          "value": "ACCEPTING_APPLICATION",
+          "raw": "將於9月1日接受申請",
+          "note": null
+        }
+      }
+    },
+    "15": {
+      "ok": true,
+      "elapsed_s": 1.855,
+      "fields": {
+        "school_year": {
+          "status": "VALID",
+          "value": "2027-2028",
+          "raw": "2027-2028",
+          "note": null
+        },
+        "grade": {
+          "status": "VALID",
+          "value": "P1",
+          "raw": "Grade One",
+          "note": null
+        },
+        "deadline": {
+          "status": "VALID",
+          "value": "CLOSED",
+          "raw": "Applications for Admission to Grade One for the 2027-2028 school year are closed.",
+          "note": null
+        },
+        "phone": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "LLM 判定原文未载"
+        },
+        "announcement_status": {
+          "status": "VALID",
+          "value": "CLOSED",
+          "raw": "2027-2028 年度小一申請已經截止。",
+          "note": null
+        }
+      }
+    },
+    "2": {
+      "ok": true,
+      "elapsed_s": 1.729,
+      "fields": {
+        "school_year": {
+          "status": "VALID",
+          "value": "2026-2027",
+          "raw": "有關招收2026-2027年度下學期二至五年級插班生事宜",
+          "note": null
+        },
+        "grade": {
+          "status": "VALID",
+          "value": "P2-P5",
+          "raw": "二至五年級插班生",
+          "note": null
+        },
+        "deadline": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "LLM 判定原文未载"
+        },
+        "phone": {
+          "status": "VALID",
+          "value": "25477575",
+          "raw": "2547 7575 (校務處)",
+          "note": null
+        },
+        "announcement_status": {
+          "status": "VALID",
+          "value": "ACCEPTING_APPLICATION",
+          "raw": "有關招收2026-2027年度下學期二至五年級插班生事宜",
+          "note": null
+        }
+      }
+    },
+    "5": {
+      "ok": true,
+      "elapsed_s": 1.935,
+      "fields": {
+        "school_year": {
+          "status": "VALID",
+          "value": "2027-2028",
+          "raw": "小一入學程序（\n2027\n年\n9\n月入學）",
+          "note": null
+        },
+        "grade": {
+          "status": "VALID",
+          "value": "P1",
+          "raw": "小一入學程序",
+          "note": null
+        },
+        "deadline": {
+          "status": "VALID",
+          "value": "2026-09-25",
+          "raw": "2026\n年\n9\n月\n17\n日至\n25\n日",
+          "note": null
+        },
+        "phone": {
+          "status": "VALID",
+          "value": "25477468",
+          "raw": "電話：\n2547 7468",
+          "note": null
+        },
+        "announcement_status": {
+          "status": "VALID",
+          "value": "ACCEPTING_APPLICATION",
+          "raw": "遞交小一入學申請表",
+          "note": null
+        }
+      }
+    },
+    "14": {
+      "ok": true,
+      "elapsed_s": 1.526,
+      "fields": {
+        "school_year": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "LLM 判定原文未载"
+        },
+        "grade": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "LLM 判定原文未载"
+        },
+        "deadline": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "LLM 判定原文未载"
+        },
+        "phone": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "LLM 判定原文未载"
+        },
+        "announcement_status": {
+          "status": "VALID",
+          "value": "UNKNOWN",
+          "raw": "UNKNOWN",
+          "note": null
+        }
+      }
+    },
+    "17": {
+      "ok": true,
+      "elapsed_s": 1.567,
+      "fields": {
+        "school_year": {
+          "status": "VALID",
+          "value": "2027-2028",
+          "raw": "Grade One Admission 2027 / 2028",
+          "note": null
+        },
+        "grade": {
+          "status": "VALID",
+          "value": "P1",
+          "raw": "G.1 Admission 小一入學資訊",
+          "note": null
+        },
+        "deadline": {
+          "status": "EXTRACT_FAILED",
+          "value": null,
+          "raw": "2026-09-04",
+          "note": "span 不在原文，疑似幻觉: '2026年9月4日下午5:00'"
+        },
+        "phone": {
+          "status": "VALID",
+          "value": "31594200",
+          "raw": "3159-4200",
+          "note": null
+        },
+        "announcement_status": {
+          "status": "EXTRACT_FAILED",
+          "value": null,
+          "raw": "ACCEPTING_APPLICATION",
+          "note": "span 不在原文，疑似幻觉: '家長可於2026年8月29日上午9:00至2026年9月4日下午5:00期間在本'"
+        }
+      }
+    },
+    "45": {
+      "ok": true,
+      "elapsed_s": 1.339,
+      "fields": {
+        "school_year": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "LLM 判定原文未载"
+        },
+        "grade": {
+          "status": "VALID",
+          "value": "S1",
+          "raw": "中一入學申請常見問題",
+          "note": null
+        },
+        "deadline": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "LLM 判定原文未载"
+        },
+        "phone": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "LLM 判定原文未载"
+        },
+        "announcement_status": {
+          "status": "VALID",
+          "value": "UNKNOWN",
+          "raw": "UNKNOWN",
+          "note": null
+        }
+      }
+    },
+    "13": {
+      "ok": true,
+      "elapsed_s": 1.703,
+      "fields": {
+        "school_year": {
+          "status": "VALID",
+          "value": "2027-2028",
+          "raw": "Application for 2027/28",
+          "note": null
+        },
+        "grade": {
+          "status": "VALID",
+          "value": "F1",
+          "raw": "F1 Admissions",
+          "note": null
+        },
+        "deadline": {
+          "status": "EXTRACT_FAILED",
+          "value": null,
+          "raw": "2026-11-13",
+          "note": "span 不在原文，疑似幻觉: 'Deadline for submission is 13 November 2'"
+        },
+        "phone": {
+          "status": "VALID",
+          "value": "25231187",
+          "raw": "2523 1187",
+          "note": null
+        },
+        "announcement_status": {
+          "status": "EXTRACT_FAILED",
+          "value": null,
+          "raw": "ACCEPTING_APPLICATION",
+          "note": "span 不在原文，疑似幻觉: 'Application through our eAdmissions syst'"
+        }
+      }
+    },
+    "9": {
+      "ok": true,
+      "elapsed_s": 1.599,
+      "fields": {
+        "school_year": {
+          "status": "VALID",
+          "value": "2026-2027",
+          "raw": "Application for Admission (2026-2027)",
+          "note": null
+        },
+        "grade": {
+          "status": "VALID",
+          "value": "P2-P6",
+          "raw": "Admission to Primary 2-6",
+          "note": null
+        },
+        "deadline": {
+          "status": "VALID",
+          "value": "2026-04-22",
+          "raw": "13-22 April 2026",
+          "note": null
+        },
+        "phone": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "LLM 判定原文未载"
+        },
+        "announcement_status": {
+          "status": "VALID",
+          "value": "ACCEPTING_APPLICATION",
+          "raw": "An application form and all the required documents to be submitted via the Online Application Platform",
+          "note": null
+        }
+      }
+    },
+    "62": {
+      "ok": true,
+      "elapsed_s": 1.588,
+      "fields": {
+        "school_year": {
+          "status": "VALID",
+          "value": "2027-2028",
+          "raw": "遞交小一自行分配學位申請須知 (2027年9月入學)",
+          "note": null
+        },
+        "grade": {
+          "status": "VALID",
+          "value": "P1",
+          "raw": "小一入學文件",
+          "note": null
+        },
+        "deadline": {
+          "status": "SOURCE_MISSING",
+          "value": null,
+          "raw": null,
+          "note": "LLM 判定原文未载"
+        },
+        "phone": {
+          "status": "VALID",
+          "value": "25477575",
+          "raw": "2547 7575 (校務處)",
+          "note": null
+        },
+        "announcement_status": {
+          "status": "VALID",
+          "value": "UNKNOWN",
+          "raw": "UNKNOWN",
+          "note": null
+        }
+      }
+    }
+  },
+  "comparison": [
+    {
+      "ann": 3,
+      "field": "school_year",
+      "gt": null,
+      "rules_verdict": "hallucination",
+      "rules_val": "2026-2027",
+      "llm_verdict": "hallucination",
+      "llm_val": "2027-2028"
+    },
+    {
+      "ann": 3,
+      "field": "grade",
+      "gt": null,
+      "rules_verdict": "hallucination",
+      "rules_val": "P1",
+      "llm_verdict": "hallucination",
+      "llm_val": "P1"
+    },
+    {
+      "ann": 3,
+      "field": "deadline",
+      "gt": null,
+      "rules_verdict": "correct_absent",
+      "rules_val": null,
+      "llm_verdict": "correct_absent",
+      "llm_val": null
+    },
+    {
+      "ann": 3,
+      "field": "phone",
+      "gt": "25477575",
+      "rules_verdict": "miss",
+      "rules_val": null,
+      "llm_verdict": "ok",
+      "llm_val": "25477575"
+    },
+    {
+      "ann": 3,
+      "field": "announcement_status",
+      "gt": null,
+      "rules_verdict": "hallucination",
+      "rules_val": "NO_OFFICIAL_CONFIRMATION",
+      "llm_verdict": "hallucination",
+      "llm_val": "ACCEPTING_APPLICATION"
+    },
+    {
+      "ann": 6,
+      "field": "school_year",
+      "gt": null,
+      "rules_verdict": "hallucination",
+      "rules_val": "2027-2028",
+      "llm_verdict": "hallucination",
+      "llm_val": "2027-2028"
+    },
+    {
+      "ann": 6,
+      "field": "grade",
+      "gt": "P1",
+      "rules_verdict": "ok",
+      "rules_val": "P1",
+      "llm_verdict": "ok",
+      "llm_val": "P1"
+    },
+    {
+      "ann": 6,
+      "field": "deadline",
+      "gt": "2026-09-25",
+      "rules_verdict": "miss",
+      "rules_val": null,
+      "llm_verdict": "miss",
+      "llm_val": null
+    },
+    {
+      "ann": 6,
+      "field": "phone",
+      "gt": "25477468",
+      "rules_verdict": "ok",
+      "rules_val": "25477468",
+      "llm_verdict": "miss",
+      "llm_val": null
+    },
+    {
+      "ann": 6,
+      "field": "announcement_status",
+      "gt": "ACCEPTING_APPLICATION",
+      "rules_verdict": "wrong",
+      "rules_val": "NO_OFFICIAL_CONFIRMATION",
+      "llm_verdict": "ok",
+      "llm_val": "ACCEPTING_APPLICATION"
+    },
+    {
+      "ann": 7,
+      "field": "school_year",
+      "gt": "2026-2027",
+      "rules_verdict": "ok",
+      "rules_val": "2026-2027",
+      "llm_verdict": "ok",
+      "llm_val": "2026-2027"
+    },
+    {
+      "ann": 7,
+      "field": "grade",
+      "gt": "P1-P5",
+      "rules_verdict": "ok",
+      "rules_val": "P1-P5",
+      "llm_verdict": "ok",
+      "llm_val": "P1-P5"
+    },
+    {
+      "ann": 7,
+      "field": "deadline",
+      "gt": "2026-11-20",
+      "rules_verdict": "wrong",
+      "rules_val": "OPEN_START",
+      "llm_verdict": "ok",
+      "llm_val": "2026-11-20"
+    },
+    {
+      "ann": 7,
+      "field": "phone",
+      "gt": "25477468",
+      "rules_verdict": "ok",
+      "rules_val": "25477468",
+      "llm_verdict": "ok",
+      "llm_val": "25477468"
+    },
+    {
+      "ann": 7,
+      "field": "announcement_status",
+      "gt": "ACCEPTING_APPLICATION",
+      "rules_verdict": "ok",
+      "rules_val": "ACCEPTING_APPLICATION",
+      "llm_verdict": "ok",
+      "llm_val": "ACCEPTING_APPLICATION"
+    },
+    {
+      "ann": 15,
+      "field": "school_year",
+      "gt": "2027-2028",
+      "rules_verdict": "ok",
+      "rules_val": "2027-2028",
+      "llm_verdict": "ok",
+      "llm_val": "2027-2028"
+    },
+    {
+      "ann": 15,
+      "field": "grade",
+      "gt": "P1",
+      "rules_verdict": "wrong",
+      "rules_val": "P2-P6",
+      "llm_verdict": "ok",
+      "llm_val": "P1"
+    },
+    {
+      "ann": 15,
+      "field": "deadline",
+      "gt": null,
+      "rules_verdict": "correct_absent",
+      "rules_val": null,
+      "llm_verdict": "hallucination",
+      "llm_val": "CLOSED"
+    },
+    {
+      "ann": 15,
+      "field": "phone",
+      "gt": null,
+      "rules_verdict": "correct_absent",
+      "rules_val": null,
+      "llm_verdict": "correct_absent",
+      "llm_val": null
+    },
+    {
+      "ann": 15,
+      "field": "announcement_status",
+      "gt": "NO_OFFICIAL_CONFIRMATION",
+      "rules_verdict": "ok",
+      "rules_val": "NO_OFFICIAL_CONFIRMATION",
+      "llm_verdict": "wrong",
+      "llm_val": "CLOSED"
+    },
+    {
+      "ann": 2,
+      "field": "school_year",
+      "gt": "2025-2026",
+      "rules_verdict": "miss",
+      "rules_val": null,
+      "llm_verdict": "wrong",
+      "llm_val": "2026-2027"
+    },
+    {
+      "ann": 2,
+      "field": "grade",
+      "gt": "P2-P5",
+      "rules_verdict": "wrong",
+      "rules_val": "P1",
+      "llm_verdict": "ok",
+      "llm_val": "P2-P5"
+    },
+    {
+      "ann": 2,
+      "field": "deadline",
+      "gt": null,
+      "rules_verdict": "hallucination",
+      "rules_val": "2026-06-05",
+      "llm_verdict": "correct_absent",
+      "llm_val": null
+    },
+    {
+      "ann": 2,
+      "field": "phone",
+      "gt": "25477575",
+      "rules_verdict": "miss",
+      "rules_val": null,
+      "llm_verdict": "ok",
+      "llm_val": "25477575"
+    },
+    {
+      "ann": 2,
+      "field": "announcement_status",
+      "gt": "NO_OFFICIAL_CONFIRMATION",
+      "rules_verdict": "wrong",
+      "rules_val": "CLOSED",
+      "llm_verdict": "wrong",
+      "llm_val": "ACCEPTING_APPLICATION"
+    },
+    {
+      "ann": 5,
+      "field": "school_year",
+      "gt": "2027-2028",
+      "rules_verdict": "miss",
+      "rules_val": null,
+      "llm_verdict": "ok",
+      "llm_val": "2027-2028"
+    },
+    {
+      "ann": 5,
+      "field": "grade",
+      "gt": "P1",
+      "rules_verdict": "ok",
+      "rules_val": "P1",
+      "llm_verdict": "ok",
+      "llm_val": "P1"
+    },
+    {
+      "ann": 5,
+      "field": "deadline",
+      "gt": "2026-09-25",
+      "rules_verdict": "miss",
+      "rules_val": null,
+      "llm_verdict": "ok",
+      "llm_val": "2026-09-25"
+    },
+    {
+      "ann": 5,
+      "field": "phone",
+      "gt": null,
+      "rules_verdict": "hallucination",
+      "rules_val": "25477468",
+      "llm_verdict": "hallucination",
+      "llm_val": "25477468"
+    },
+    {
+      "ann": 5,
+      "field": "announcement_status",
+      "gt": "ACCEPTING_APPLICATION",
+      "rules_verdict": "wrong",
+      "rules_val": "NO_OFFICIAL_CONFIRMATION",
+      "llm_verdict": "ok",
+      "llm_val": "ACCEPTING_APPLICATION"
+    },
+    {
+      "ann": 14,
+      "field": "school_year",
+      "gt": null,
+      "rules_verdict": "correct_absent",
+      "rules_val": null,
+      "llm_verdict": "correct_absent",
+      "llm_val": null
+    },
+    {
+      "ann": 14,
+      "field": "grade",
+      "gt": "P1",
+      "rules_verdict": "wrong",
+      "rules_val": "P2-P6",
+      "llm_verdict": "miss",
+      "llm_val": null
+    },
+    {
+      "ann": 14,
+      "field": "deadline",
+      "gt": null,
+      "rules_verdict": "hallucination",
+      "rules_val": "TBA",
+      "llm_verdict": "correct_absent",
+      "llm_val": null
+    },
+    {
+      "ann": 14,
+      "field": "phone",
+      "gt": null,
+      "rules_verdict": "correct_absent",
+      "rules_val": null,
+      "llm_verdict": "correct_absent",
+      "llm_val": null
+    },
+    {
+      "ann": 14,
+      "field": "announcement_status",
+      "gt": "NO_OFFICIAL_CONFIRMATION",
+      "rules_verdict": "ok",
+      "rules_val": "NO_OFFICIAL_CONFIRMATION",
+      "llm_verdict": "wrong",
+      "llm_val": "UNKNOWN"
+    },
+    {
+      "ann": 17,
+      "field": "school_year",
+      "gt": null,
+      "rules_verdict": "hallucination",
+      "rules_val": "2027-2028",
+      "llm_verdict": "hallucination",
+      "llm_val": "2027-2028"
+    },
+    {
+      "ann": 17,
+      "field": "grade",
+      "gt": "P1",
+      "rules_verdict": "wrong",
+      "rules_val": "P2-P6",
+      "llm_verdict": "ok",
+      "llm_val": "P1"
+    },
+    {
+      "ann": 17,
+      "field": "deadline",
+      "gt": null,
+      "rules_verdict": "correct_absent",
+      "rules_val": null,
+      "llm_verdict": "correct_absent",
+      "llm_val": null
+    },
+    {
+      "ann": 17,
+      "field": "phone",
+      "gt": null,
+      "rules_verdict": "hallucination",
+      "rules_val": "31594200",
+      "llm_verdict": "hallucination",
+      "llm_val": "31594200"
+    },
+    {
+      "ann": 17,
+      "field": "announcement_status",
+      "gt": "NO_OFFICIAL_CONFIRMATION",
+      "rules_verdict": "ok",
+      "rules_val": "NO_OFFICIAL_CONFIRMATION",
+      "llm_verdict": "miss",
+      "llm_val": null
+    },
+    {
+      "ann": 45,
+      "field": "school_year",
+      "gt": null,
+      "rules_verdict": "hallucination",
+      "rules_val": "2020-2021",
+      "llm_verdict": "correct_absent",
+      "llm_val": null
+    },
+    {
+      "ann": 45,
+      "field": "grade",
+      "gt": "S1",
+      "rules_verdict": "wrong",
+      "rules_val": "S1-S3",
+      "llm_verdict": "ok",
+      "llm_val": "S1"
+    },
+    {
+      "ann": 45,
+      "field": "deadline",
+      "gt": null,
+      "rules_verdict": "hallucination",
+      "rules_val": "OPEN_START",
+      "llm_verdict": "correct_absent",
+      "llm_val": null
+    },
+    {
+      "ann": 45,
+      "field": "phone",
+      "gt": null,
+      "rules_verdict": "correct_absent",
+      "rules_val": null,
+      "llm_verdict": "correct_absent",
+      "llm_val": null
+    },
+    {
+      "ann": 45,
+      "field": "announcement_status",
+      "gt": "NO_OFFICIAL_CONFIRMATION",
+      "rules_verdict": "wrong",
+      "rules_val": "ACCEPTING_APPLICATION",
+      "llm_verdict": "wrong",
+      "llm_val": "UNKNOWN"
+    },
+    {
+      "ann": 13,
+      "field": "school_year",
+      "gt": null,
+      "rules_verdict": "hallucination",
+      "rules_val": "2027-2028",
+      "llm_verdict": "hallucination",
+      "llm_val": "2027-2028"
+    },
+    {
+      "ann": 13,
+      "field": "grade",
+      "gt": "S1",
+      "rules_verdict": "miss",
+      "rules_val": null,
+      "llm_verdict": "wrong",
+      "llm_val": "F1"
+    },
+    {
+      "ann": 13,
+      "field": "deadline",
+      "gt": null,
+      "rules_verdict": "correct_absent",
+      "rules_val": null,
+      "llm_verdict": "correct_absent",
+      "llm_val": null
+    },
+    {
+      "ann": 13,
+      "field": "phone",
+      "gt": null,
+      "rules_verdict": "hallucination",
+      "rules_val": "25231187",
+      "llm_verdict": "hallucination",
+      "llm_val": "25231187"
+    },
+    {
+      "ann": 13,
+      "field": "announcement_status",
+      "gt": null,
+      "rules_verdict": "correct_absent",
+      "rules_val": null,
+      "llm_verdict": "correct_absent",
+      "llm_val": null
+    },
+    {
+      "ann": 9,
+      "field": "school_year",
+      "gt": "2026-2027",
+      "rules_verdict": "ok",
+      "rules_val": "2026-2027",
+      "llm_verdict": "ok",
+      "llm_val": "2026-2027"
+    },
+    {
+      "ann": 9,
+      "field": "grade",
+      "gt": "P2-P6",
+      "rules_verdict": "miss",
+      "rules_val": null,
+      "llm_verdict": "ok",
+      "llm_val": "P2-P6"
+    },
+    {
+      "ann": 9,
+      "field": "deadline",
+      "gt": "2026-04-22",
+      "rules_verdict": "miss",
+      "rules_val": null,
+      "llm_verdict": "ok",
+      "llm_val": "2026-04-22"
+    },
+    {
+      "ann": 9,
+      "field": "phone",
+      "gt": null,
+      "rules_verdict": "correct_absent",
+      "rules_val": null,
+      "llm_verdict": "correct_absent",
+      "llm_val": null
+    },
+    {
+      "ann": 9,
+      "field": "announcement_status",
+      "gt": "ACCEPTING_APPLICATION",
+      "rules_verdict": "miss",
+      "rules_val": null,
+      "llm_verdict": "ok",
+      "llm_val": "ACCEPTING_APPLICATION"
+    },
+    {
+      "ann": 62,
+      "field": "school_year",
+      "gt": null,
+      "rules_verdict": "hallucination",
+      "rules_val": "2026-2027",
+      "llm_verdict": "hallucination",
+      "llm_val": "2027-2028"
+    },
+    {
+      "ann": 62,
+      "field": "grade",
+      "gt": null,
+      "rules_verdict": "hallucination",
+      "rules_val": "P1",
+      "llm_verdict": "hallucination",
+      "llm_val": "P1"
+    },
+    {
+      "ann": 62,
+      "field": "deadline",
+      "gt": null,
+      "rules_verdict": "correct_absent",
+      "rules_val": null,
+      "llm_verdict": "correct_absent",
+      "llm_val": null
+    },
+    {
+      "ann": 62,
+      "field": "phone",
+      "gt": "25477575",
+      "rules_verdict": "miss",
+      "rules_val": null,
+      "llm_verdict": "ok",
+      "llm_val": "25477575"
+    },
+    {
+      "ann": 62,
+      "field": "announcement_status",
+      "gt": null,
+      "rules_verdict": "hallucination",
+      "rules_val": "NO_OFFICIAL_CONFIRMATION",
+      "llm_verdict": "hallucination",
+      "llm_val": "UNKNOWN"
+    }
+  ],
+  "summary": {
+    "rules": {
+      "field_checks": 60,
+      "ok": 12,
+      "miss": 11,
+      "hallucination": 16,
+      "wrong": 10,
+      "correct_absent": 11,
+      "error": 0,
+      "accuracy_on_present": 0.2449,
+      "hallucination_rate": 0.2667,
+      "miss_rate": 0.2245
+    },
+    "llm": {
+      "field_checks": 60,
+      "ok": 23,
+      "miss": 4,
+      "hallucination": 13,
+      "wrong": 6,
+      "correct_absent": 14,
+      "error": 0,
+      "accuracy_on_present": 0.5,
+      "hallucination_rate": 0.2167,
+      "miss_rate": 0.087
+    },
+    "llm_cost": {
+      "calls": 12,
+      "latency_p50_s": 1.599,
+      "latency_p95_s": 1.855,
+      "latency_max_s": 1.935,
+      "prompt_tokens_total": 18752,
+      "completion_tokens_total": 2664,
+      "total_tokens_sum": 21416,
+      "tokens_per_call_p50": 1935
+    }
+  }
+}

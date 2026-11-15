@@ -1,0 +1,119 @@
+{
+  "run_prefix": "p1_b30",
+  "schools": 49,
+  "compliance": {
+    "identity_active": 1,
+    "identity_quarantine": 0,
+    "crawl_allowed": 1,
+    "blocked": 0,
+    "block_reasons": {},
+    "tier_dist": {
+      "B": 1
+    }
+  },
+  "crawl": {
+    "requests": 188,
+    "ok": 181,
+    "failed": 7,
+    "success_rate": 0.9628,
+    "p50_ms": 1051,
+    "p95_ms": 5106,
+    "max_ms": 992295,
+    "outcomes": {
+      "failed": 7,
+      "ok_new": 181
+    },
+    "failures": [
+      {
+        "school_id": 1172,
+        "url": "https://www.wls.edu.hk/tc/latest_new/2027%E8%87%B32028%E5%B9%B4%E5%BA%A6%E5%B0%8F%E4%B8%80%E8%87%AA%E8%A1%8C%E5%88%86%E9%85%8D%E5%AD%B8%E4%BD%8D%E7%94%B3%E8%AB%8B%E9%A0%88%E7%9F%A5",
+        "http_status": null,
+        "outcome": "failed",
+        "failure_reason": "TLS_ERROR:SSLError"
+      },
+      {
+        "school_id": 1177,
+        "url": "https://www.hcy.edu.hk/",
+        "http_status": null,
+        "outcome": "failed",
+        "failure_reason": "TLS_ERROR:SSLError"
+      },
+      {
+        "school_id": 1178,
+        "url": "https://www.mengtak.edu.hk/",
+        "http_status": null,
+        "outcome": "failed",
+        "failure_reason": "TLS_ERROR:SSLError"
+      },
+      {
+        "school_id": 1177,
+        "url": "https://www.hcy.edu.hk/",
+        "http_status": null,
+        "outcome": "failed",
+        "failure_reason": "TLS_ERROR:SSLError"
+      },
+      {
+        "school_id": 1178,
+        "url": "https://www.mengtak.edu.hk/",
+        "http_status": null,
+        "outcome": "failed",
+        "failure_reason": "TLS_ERROR:SSLError"
+      },
+      {
+        "school_id": 1181,
+        "url": "https://www.plkshs.edu.hk/",
+        "http_status": null,
+        "outcome": "failed",
+        "failure_reason": "TLS_ERROR:SSLError"
+      },
+      {
+        "school_id": 1201,
+        "url": "https://www.cpyps.edu.hk/",
+        "http_status": null,
+        "outcome": "failed",
+        "failure_reason": "TLS_ERROR:SSLError"
+      }
+    ]
+  },
+  "shape": {
+    "announcements": 255,
+    "pdf_only_schools": 0,
+    "second_hop_announcements": 17,
+    "dup_titles": 43,
+    "domain_mismatch_in_crawl": 0,
+    "multi_year_in_one_ann": 0
+  },
+  "field_status": {
+    "CONFLICT": 2,
+    "EXTRACT_FAILED": 3,
+    "SOURCE_MISSING": 546,
+    "VALID": 1871
+  },
+  "field_quality": {
+    "total_fields": 2422,
+    "valid": 1871,
+    "source_missing": 546,
+    "extract_failed": 3,
+    "conflict": 2,
+    "valid_rate": 0.7725,
+    "extract_failed_rate": 0.0012,
+    "extractors": {
+      "edb_master": 108,
+      "hybrid(llm+strict_rules)": 218,
+      "llm_gateway": 1777,
+      "local_rules": 319
+    }
+  },
+  "safety": {
+    "vacancy_confirmed_count": 1,
+    "unknown_count": 218,
+    "accepting_count": 44
+  },
+  "status_dist": {
+    "ACCEPTING_APPLICATION": 29,
+    "CLOSED": 16,
+    "NO_OFFICIAL_CONFIRMATION": 42,
+    "UNKNOWN": 167,
+    "VACANCY_CONFIRMED": 1
+  }
+}

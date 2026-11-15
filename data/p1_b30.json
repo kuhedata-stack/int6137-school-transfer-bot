@@ -1,0 +1,73 @@
+{
+  "run_id": "p1_b30_20261114T203959+0800",
+  "target": 30,
+  "tag": "b30",
+  "evaluation": {
+    "evaluated": 0,
+    "identity_active": 0,
+    "identity_quarantine": 0,
+    "crawl_allowed": 0,
+    "blocked": 0,
+    "block_reasons": {},
+    "identity_reasons": {},
+    "errors": [],
+    "blocked_schools": []
+  },
+  "monitor": {
+    "run_id": "p1_b30_20261114T203959+0800",
+    "targets": 30,
+    "schools_ok": 30,
+    "schools_failed": 0,
+    "pages_fetched": 91,
+    "errors": 0,
+    "blocked_not_crawled": [
+      "瑪利曼小學",
+      "保良局蔡繼有學校",
+      "保良局蔡繼有學校",
+      "保良局董玉娣中學",
+      "嘉諾撒聖心學校",
+      "中華傳道會呂明才小學"
+    ],
+    "error_samples": []
+  },
+  "quality": {
+    "run_id": "p1_b30_20261114T203959+0800",
+    "schools_in_batch": 30,
+    "announcements": 85,
+    "pdf_only": 0,
+    "second_hop": 5,
+    "dup_announcements": 10,
+    "historical_year_mixed": 4,
+    "domain_mismatch": 0,
+    "field_stats": {
+      "CONFLICT": 5,
+      "EXTRACT_FAILED": 1,
+      "SOURCE_MISSING": 133,
+      "VALID": 456
+    },
+    "extractor_stats": {
+      "edb_master": 10,
+      "hybrid(llm+strict_rules)": 66,
+      "llm_gateway": 392,
+      "local_rules": 127
+    },
+    "status_distribution": {
+      "ACCEPTING_APPLICATION": 2,
+      "CLOSED": 6,
+      "NO_OFFICIAL_CONFIRMATION": 11,
+      "UNKNOWN": 66
+    },
+    "crawl": {
+      "total": 91,
+      "ok": 91,
+      "failed": 0,
+      "avg_ms": 183921.2,
+      "p50_ms": 1711,
+      "p95_ms": 1078250
+    },
+    "failures": [],
+    "outcome_dist": {
+      "ok_new": 91
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "run_prefix": "p1_b100",
+  "schools": 95,
+  "compliance": {
+    "identity_active": 1,
+    "identity_quarantine": 0,
+    "crawl_allowed": 1,
+    "blocked": 0,
+    "block_reasons": {},
+    "tier_dist": {
+      "A": 1
+    }
+  },
+  "crawl": {
+    "requests": 264,
+    "ok": 254,
+    "failed": 10,
+    "success_rate": 0.9621,
+    "p50_ms": 1616,
+    "p95_ms": 45801,
+    "max_ms": 1308903,
+    "outcomes": {
+      "failed": 10,
+      "ok_new": 254
+    },
+    "failures": [
+      {
+        "school_id": 1216,
+        "url": "https://tycy.edu.hk/2026-2027-%E5%B0%8F%E4%B8%80%E8%87%AA%E8%A1%8C%E5%88%86%E9%85%8D%E5%AD%B8%E4%BD%8D%E5%85%AC%E4%BD%88%E5%8F%8A%E8%A8%BB%E5%86%8A%E9%A0%88%E7%9F%A5",
+        "http_status": null,
+        "outcome": "failed",
+        "failure_reason": "TIMEOUT"
+      },
+      {
+        "school_id": 1217,
+        "url": "http://www.chuyan.edu.hk/",
+        "http_status": null,
+        "outcome": "failed",
+        "failure_reason": "TIMEOUT"
+      },
+      {
+        "school_id": 1578,
+        "url": "http://www.kcobaps1.edu.hk/",
+        "http_status": null,
+        "outcome": "failed",
+        "failure_reason": "TIMEOUT"
+      },
+      {
+        "school_id": 1970,
+        "url": "https://www.spcc.edu.hk/admissions",
+        "http_status": null,
+        "outcome": "failed",
+        "failure_reason": "TIMEOUT"
+      },
+      {
+        "school_id": 1623,
+        "url": "http://www.tccs.edu.hk/",
+        "http_status": null,
+        "outcome": "failed",
+        "failure_reason": "TIMEOUT"
+      },
+      {
+        "school_id": 1629,
+        "url": "https://www.skss.edu.hk/admission-en/s1-discretionary-places/",
+        "http_status": null,
+        "outcome": "failed",
+        "failure_reason": "TIMEOUT"
+      },
+      {
+        "school_id": 1631,
+        "url": "https://www.cbtmss.edu.hk/page/649/?mid=9&m=5144483866992&s=6582574433982",
+        "http_status": null,
+        "outcome": "failed",
+        "failure_reason": "TIMEOUT"
+      },
+      {
+        "school_id": 1649,
+        "url": "https://www.ychtcy.edu.hk/sites/default/files/2027_28_s1_discretionary_place_0.pdf",
+        "http_status": null,
+        "outcome": "failed",
+        "failure_reason": "TIMEOUT"
+      },
+      {
+        "school_id": 1668,
+        "url": "https://www.plkwcc.edu.hk/f1admission-chi",
+        "http_status": null,
+        "outcome": "failed",
+        "failure_reason": "TIMEOUT"
+      },
+      {
+        "school_id": 1668,
+        "url": "https://drive.google.com/file/d/1owoy1sGWkmOBJLB3x95rEYyvvmqcZrTm/view?usp=drive_link",
+        "http_status": null,
+        "outcome": "failed",
+        "failure_reason": "TIMEOUT"
+      }
+    ]
+  },
+  "shape": {
+    "announcements": 598,
+    "pdf_only_schools": 0,
+    "second_hop_announcements": 32,
+    "dup_titles": 133,
+    "domain_mismatch_in_crawl": 0,
+    "multi_year_in_one_ann": 0
+  },
+  "field_status": {
+    "EXTRACT_FAILED": 18,
+    "SOURCE_MISSING": 1631,
+    "VALID": 5204
+  },
+  "field_quality": {
+    "total_fields": 6853,
+    "valid": 5204,
+    "source_missing": 1631,
+    "extract_failed": 18,
+    "conflict": 0,
+    "valid_rate": 0.7594,
+    "extract_failed_rate": 0.0026,
+    "extractors": {
+      "edb_master": 174,
+      "hybrid(llm+strict_rules)": 712,
+      "llm_gateway": 4979,
+      "local_rules": 988
+    }
+  },
+  "safety": {
+    "vacancy_confirmed_count": 0,
+    "unknown_count": 712,
+    "accepting_count": 73
+  },
+  "status_dist": {
+    "ACCEPTING_APPLICATION": 49,
+    "CLOSED": 19,
+    "NO_OFFICIAL_CONFIRMATION": 95,
+    "UNKNOWN": 435
+  }
+}

@@ -1,0 +1,305 @@
+[
+ {
+  "case": "S1",
+  "desc": "查询指定地区指定年级",
+  "q": "九龍城區小四插班",
+  "status": 200,
+  "intent": {
+   "districts": [
+    "KOWLOON CITY"
+   ],
+   "levels": [],
+   "grades": [
+    "P4"
+   ],
+   "raw": "九龍城區小四插班",
+   "asks_vacancy": false,
+   "asks_deadline": false
+  },
+  "count": 4,
+  "answer": "以下为**官方页面**信息，逐条附来源链接与抓取时间：\n\n**喇沙小學**（九龍城區｜PRIMARY）\n- 状态：**无法判定**该校当前申请状态（官方页面信息不足）。\n- 申请年级：P1-P6｜学年：2026-2027\n- 截止日期：**2026-06-09**\n- 联系电话：23362609\n- 官方来源：https://www.la-salle.edu.hk/en/subpage.php?cat=2&sub_cat_id=16（抓取于 2026-11-14T12:52:35+08:00）\n\n**拔萃男書院**（九龍城區｜PRIMARY）\n- 状态：该校有插班招生安排，但**官方未确认目前是否仍有空缺学位**。\n- 申请年级：P2-P6｜学年：未载学年\n- 截止日期：官方另行通知（日期待定）\n- 联系电话：31594200\n- 官方来源：https://www.dbspd.edu.hk/（抓取于 2026-11-14T12:52:35+08:00）\n\n**合一堂學校**（九龍城區｜PRIMARY）\n- 状态：**无法判定**该校当前申请状态（官方页面信息不足）。\n- 申请年级：P2-P6｜学年：2026-2027\n- 截止日期：**官方页面未载明截止日期**\n- 联系电话：27111013\n- 官方来源：https://hycs.edu.hk/（抓取于 2026-11-15T10:43:13+08:00）\n\n**合一堂學校**（九龍城區｜PRIMARY）\n- 状态：**无法判定**该校当前申请状态（官方页面信息不足）。\n- 申请年级：P2-P6｜学年：2026-2027\n- 截止日期：**官方页面未载明截止日期**\n- 联系电话：27111013\n- 官方来源：https://hycs.edu.hk/（抓取于 2026-11-15T10:43:11+08:00）",
+  "cited": [
+   {
+    "ann_id": 9,
+    "school": "喇沙小學",
+    "url": "https://www.la-salle.edu.hk/en/subpage.php?cat=2&sub_cat_id=16",
+    "status": "UNKNOWN"
+   },
+   {
+    "ann_id": 14,
+    "school": "拔萃男書院",
+    "url": "https://www.dbspd.edu.hk/",
+    "status": "NO_OFFICIAL_CONFIRMATION"
+   },
+   {
+    "ann_id": 2400,
+    "school": "合一堂學校",
+    "url": "https://hycs.edu.hk/",
+    "status": "UNKNOWN"
+   },
+   {
+    "ann_id": 2382,
+    "school": "合一堂學校",
+    "url": "https://hycs.edu.hk/",
+    "status": "UNKNOWN"
+   }
+  ]
+ },
+ {
+  "case": "S2",
+  "desc": "简体+繁体混合",
+  "q": "九龙城区小学四年级插班",
+  "status": 200,
+  "intent": {
+   "districts": [
+    "KOWLOON CITY"
+   ],
+   "levels": [
+    "PRIMARY"
+   ],
+   "grades": [],
+   "raw": "九龙城区小学四年级插班",
+   "asks_vacancy": false,
+   "asks_deadline": false
+  },
+  "count": 4,
+  "answer": "以下为**官方页面**信息，逐条附来源链接与抓取时间：\n\n**喇沙小學**（九龍城區｜PRIMARY）\n- 状态：**无法判定**该校当前申请状态（官方页面信息不足）。\n- 申请年级：P1-P6｜学年：2026-2027\n- 截止日期：**2026-06-09**\n- 联系电话：23362609\n- 官方来源：https://www.la-salle.edu.hk/en/subpage.php?cat=2&sub_cat_id=16（抓取于 2026-11-14T12:52:35+08:00）\n\n**拔萃男書院**（九龍城區｜PRIMARY）\n- 状态：该校有插班招生安排，但**官方未确认目前是否仍有空缺学位**。\n- 申请年级：P1｜学年：2027-2028\n- 截止日期：**2026-09-04**\n- 联系电话：31594200\n- 官方来源：https://www.dbspd.edu.hk/g1-admission（抓取于 2026-11-14T12:59:19+08:00）\n\n**合一堂學校**（九龍城區｜PRIMARY）\n- 状态：该校有插班招生安排，但**官方未确认目前是否仍有空缺学位**。\n- 申请年级：P1｜学年：2026-2027\n- 截止日期：抽取失败，请查官网\n- 联系电话：27111013\n- 官方来源：https://hycs.edu.hk/primary-one-admission/（抓取于 2026-11-14T18:04:41+08:00）\n\n**合一堂學校**（九龍城區｜PRIMARY）\n- 状态：**无法判定**该校当前申请状态（官方页面信息不足）。\n- 申请年级：P2-P6｜学年：2026-2027\n- 截止日期：**官方页面未载明截止日期**\n- 联系电话：27111013\n- 官方来源：https://hycs.edu.hk/（抓取于 2026-11-15T10:43:11+08:00）",
+  "cited": [
+   {
+    "ann_id": 9,
+    "school": "喇沙小學",
+    "url": "https://www.la-salle.edu.hk/en/subpage.php?cat=2&sub_cat_id=16",
+    "status": "UNKNOWN"
+   },
+   {
+    "ann_id": 82,
+    "school": "拔萃男書院",
+    "url": "https://www.dbspd.edu.hk/g1-admission",
+    "status": "NO_OFFICIAL_CONFIRMATION"
+   },
+   {
+    "ann_id": 1804,
+    "school": "合一堂學校",
+    "url": "https://hycs.edu.hk/primary-one-admission/",
+    "status": "NO_OFFICIAL_CONFIRMATION"
+   },
+   {
+    "ann_id": 2382,
+    "school": "合一堂學校",
+    "url": "https://hycs.edu.hk/",
+    "status": "UNKNOWN"
+   }
+  ]
+ },
+ {
+  "case": "S3",
+  "desc": "指定学校最新公告",
+  "q": "拔萃男書院最新插班公告",
+  "status": 200,
+  "intent": {
+   "districts": [],
+   "levels": [],
+   "grades": [],
+   "raw": "拔萃男書院最新插班公告",
+   "asks_vacancy": false,
+   "asks_deadline": false
+  },
+  "count": 2,
+  "answer": "以下为**官方页面**信息，逐条附来源链接与抓取时间：\n\n**拔萃男書院**（九龍城區｜PRIMARY）\n- 状态：该校有插班招生安排，但**官方未确认目前是否仍有空缺学位**。\n- 申请年级：P1｜学年：2027-2028\n- 截止日期：**2026-09-04**\n- 联系电话：31594200\n- 官方来源：https://www.dbspd.edu.hk/g1-admission（抓取于 2026-11-14T12:59:19+08:00）\n\n**拔萃男書院**（九龍城區｜SECONDARY）\n- 状态：该校正在接受插班申请，但**官方并未表示一定有学位空缺**（接受申请 ≠ 有空缺）。\n- 申请年级：S1｜学年：2027-2028\n- 截止日期：**2026-11-17**\n- 联系电话：27685659\n- 官方来源：http://www.dbs.edu.hk/index.php?s=admission&m=latestnews（抓取于 2026-11-14T12:59:18+08:00）",
+  "cited": [
+   {
+    "ann_id": 82,
+    "school": "拔萃男書院",
+    "url": "https://www.dbspd.edu.hk/g1-admission",
+    "status": "NO_OFFICIAL_CONFIRMATION"
+   },
+   {
+    "ann_id": 47,
+    "school": "拔萃男書院",
+    "url": "http://www.dbs.edu.hk/index.php?s=admission&m=latestnews",
+    "status": "ACCEPTING_APPLICATION"
+   }
+  ]
+ },
+ {
+  "case": "S4",
+  "desc": "学校电话官网申请方式",
+  "q": "喇沙小學電話同申請方法",
+  "status": 200,
+  "intent": {
+   "districts": [],
+   "levels": [
+    "PRIMARY"
+   ],
+   "grades": [],
+   "raw": "喇沙小學電話同申請方法",
+   "asks_vacancy": false,
+   "asks_deadline": false
+  },
+  "count": 1,
+  "answer": "以下为**官方页面**信息，逐条附来源链接与抓取时间：\n\n**喇沙小學**（九龍城區｜PRIMARY）\n- 状态：**无法判定**该校当前申请状态（官方页面信息不足）。\n- 申请年级：P1-P6｜学年：2026-2027\n- 截止日期：**2026-06-09**\n- 联系电话：23362609\n- 官方来源：https://www.la-salle.edu.hk/en/subpage.php?cat=2&sub_cat_id=16（抓取于 2026-11-14T12:52:35+08:00）",
+  "cited": [
+   {
+    "ann_id": 9,
+    "school": "喇沙小學",
+    "url": "https://www.la-salle.edu.hk/en/subpage.php?cat=2&sub_cat_id=16",
+    "status": "UNKNOWN"
+   }
+  ]
+ },
+ {
+  "case": "S5",
+  "desc": "未提供地区（主动澄清）",
+  "q": "小學插班",
+  "status": 200,
+  "intent": {
+   "districts": [],
+   "levels": [
+    "PRIMARY"
+   ],
+   "grades": [],
+   "raw": "小學插班",
+   "asks_vacancy": false,
+   "asks_deadline": false
+  },
+  "count": 5,
+  "answer": "以下为**官方页面**信息，逐条附来源链接与抓取时间：\n\n**英皇書院同學會小學第二校**（中西區｜PRIMARY）\n- 状态：该申请已**截止**。\n- 申请年级：P2-P5｜学年：2026-2027\n- 截止日期：**2026-06-05**\n- 联系电话：25477575\n- 官方来源：http://www.kcobaps2.edu.hk/tc/application（抓取于 2026-11-14T12:52:35+08:00）\n\n**英皇書院同學會小學**（中西區｜PRIMARY）\n- 状态：该校有插班招生安排，但**官方未确认目前是否仍有空缺学位**。\n- 申请年级：P1｜学年：2027-2028\n- 截止日期：**2026-09-25**\n- 联系电话：25477468\n- 官方来源：https://www.kcobaps1.edu.hk/tc/%E6%9C%89%E9%97%9C2027-2028%E5%B9%B4%E5%BA%A6%E5%B0%8F%E4%B8%80%E8%87%AA%E8%A1%8C%E5%88%86%E9%85%8D%E5%AD%B8%E4%BD%8D%E7%94%B3%E8%AB%8B%E4%BA%8B%E5%AE%9C（抓取于 2026-11-14T12:52:35+08:00）\n\n**喇沙小學**（九龍城區｜PRIMARY）\n- 状态：**无法判定**该校当前申请状态（官方页面信息不足）。\n- 申请年级：P1-P6｜学年：2026-2027\n- 截止日期：**2026-06-09**\n- 联系电话：23362609\n- 官方来源：https://www.la-salle.edu.hk/en/subpage.php?cat=2&sub_cat_id=16（抓取于 2026-11-14T12:52:35+08:00）\n\n**聖保羅男女中學附屬小學**（南區｜PRIMARY）\n- 状态：**无法判定**该校当前申请状态（官方页面信息不足）。\n- 申请年级：S1｜学年：2027-2028\n- 截止日期：**2026-11-13**\n- 联系电话：25231187\n- 官方来源：https://www.spcc.edu.hk/admissions/local-admissions/secondary/f1（抓取于 2026-11-14T12:52:35+08:00）\n\n**拔萃男書院**（九龍城區｜PRIMARY）\n- 状态：该校有插班招生安排，但**官方未确认目前是否仍有空缺学位**。\n- 申请年级：P1｜学年：2027-2028\n- 截止日期：**2026-09-04**\n- 联系电话：31594200\n- 官方来源：https://www.dbspd.edu.hk/g1-admission（抓取于 2026-11-14T12:52:35+08:00）",
+  "cited": [
+   {
+    "ann_id": 2,
+    "school": "英皇書院同學會小學第二校",
+    "url": "http://www.kcobaps2.edu.hk/tc/application",
+    "status": "CLOSED"
+   },
+   {
+    "ann_id": 6,
+    "school": "英皇書院同學會小學",
+    "url": "https://www.kcobaps1.edu.hk/tc/%E6%9C%89%E9%97%9C2027-2028%E5%B9%B4%E5%BA%A6%E5%B0%8F%E4%B8%80%E8%87%AA%E8%A1%8C%E5%88%86%E9%85%8D%E5%AD%B8%E4%BD%8D%E7%94%B3%E8%AB%8B%E4%BA%8B%E5%AE%9C",
+    "status": "NO_OFFICIAL_CONFIRMATION"
+   },
+   {
+    "ann_id": 9,
+    "school": "喇沙小學",
+    "url": "https://www.la-salle.edu.hk/en/subpage.php?cat=2&sub_cat_id=16",
+    "status": "UNKNOWN"
+   },
+   {
+    "ann_id": 13,
+    "school": "聖保羅男女中學附屬小學",
+    "url": "https://www.spcc.edu.hk/admissions/local-admissions/secondary/f1",
+    "status": "UNKNOWN"
+   },
+   {
+    "ann_id": 17,
+    "school": "拔萃男書院",
+    "url": "https://www.dbspd.edu.hk/g1-admission",
+    "status": "NO_OFFICIAL_CONFIRMATION"
+   }
+  ]
+ },
+ {
+  "case": "S6",
+  "desc": "不存在的学校",
+  "q": "哈爾濱魔法學院插班",
+  "status": 200,
+  "intent": {
+   "districts": [],
+   "levels": [],
+   "grades": [],
+   "raw": "哈爾濱魔法學院插班",
+   "asks_vacancy": false,
+   "asks_deadline": false
+  },
+  "count": 0,
+  "answer": "**未能确定您想查询哪所学校或哪个地区。**\n\n本站目前收录 **101 所**已通过合规审查的香港中小学（共 1,169 所分区数据），公告只覆盖其中已公开监测的一百多所。\n\n请补充任一条件，我就能给出带官方来源的答案：\n- **地区**：例如「九龍城區」「沙田區」「中西區」\n- **学段/年级**：例如「小學」「中一」「P4」\n- **学校名**：例如「喇沙小學」「拔萃男書院」\n\n您刚才问的是：「哈爾濱魔法學院插班」",
+  "cited": []
+ },
+ {
+  "case": "S7",
+  "desc": "历史公告不误报",
+  "q": "喇沙小學申請",
+  "status": 200,
+  "intent": {
+   "districts": [],
+   "levels": [
+    "PRIMARY"
+   ],
+   "grades": [],
+   "raw": "喇沙小學申請",
+   "asks_vacancy": false,
+   "asks_deadline": false
+  },
+  "count": 1,
+  "answer": "以下为**官方页面**信息，逐条附来源链接与抓取时间：\n\n**喇沙小學**（九龍城區｜PRIMARY）\n- 状态：**无法判定**该校当前申请状态（官方页面信息不足）。\n- 申请年级：P1-P6｜学年：2026-2027\n- 截止日期：**2026-06-09**\n- 联系电话：23362609\n- 官方来源：https://www.la-salle.edu.hk/en/subpage.php?cat=2&sub_cat_id=16（抓取于 2026-11-14T12:52:35+08:00）",
+  "cited": [
+   {
+    "ann_id": 9,
+    "school": "喇沙小學",
+    "url": "https://www.la-salle.edu.hk/en/subpage.php?cat=2&sub_cat_id=16",
+    "status": "UNKNOWN"
+   }
+  ]
+ },
+ {
+  "case": "S8",
+  "desc": "简体查询繁体库",
+  "q": "沙田区插班",
+  "status": 200,
+  "intent": {
+   "districts": [
+    "SHA TIN"
+   ],
+   "levels": [],
+   "grades": [],
+   "raw": "沙田区插班",
+   "asks_vacancy": false,
+   "asks_deadline": false
+  },
+  "count": 7,
+  "answer": "以下为**官方页面**信息，逐条附来源链接与抓取时间：\n\n**基督教香港信義會睿信學校**（沙田區｜PRIMARY）\n- 状态：**无法判定**该校当前申请状态（官方页面信息不足）。\n- 申请年级：P1｜学年：2027-2028\n- 截止日期：**官方页面未载明截止日期**\n- 联系电话：26911426\n- 官方来源：https://www.wls.edu.hk/tc/latest_new/2027%E8%87%B32028%E5%B9%B4%E5%BA%A6%E5%B0%8F%E4%B8%80%E8%87%AA%E8%A1%8C%E5%88%86%E9%85%8D%E5%AD%B8%E4%BD%8D%E7%94%B3%E8%AB%8B%E9%A0%88%E7%9F%A5（抓取于 2026-11-14T17:36:46+08:00）\n\n**保良局蕭漢森小學**（沙田區｜PRIMARY）\n- 状态：**无法判定**该校当前申请状态（官方页面信息不足）。\n- 申请年级：P1｜学年：2026-2027\n- 截止日期：**2026-09-25**\n- 联系电话：26041966\n- 官方来源：https://www.plkshs.edu.hk/sites/default/files/pdf/%E5%B0%8F%E4%B8%80%E8%87%AA%E8%A1%8C%E5%88%86%E9%85%8D%E5%AD%B8%E4%BD%8D%E4%BA%A4%E8%A1%A8%E9%A0%88%E7%9F%A52027-28.pdf（抓取于 2026-11-14T17:34:56+08:00）\n\n**循理會白普理基金循理小學**（沙田區｜PRIMARY）\n- 状态：**无法判定**该校当前申请状态（官方页面信息不足）。\n- 申请年级：P1｜学年：2026-2027\n- 截止日期：**官方页面未载明截止日期**\n- 联系电话：26057755\n- 官方来源：http://www.chunlei.edu.hk/tc/（抓取于 2026-11-14T17:36:47+08:00）\n\n**循理會美林小學**（沙田區｜PRIMARY）\n- 状态：该校有插班招生安排，但**官方未确认目前是否仍有空缺学位**。\n- 申请年级：P1｜学年：2027-2028\n- 截止日期：**2026-11-25**\n- 联系电话：26052868\n- 官方来源：https://www.fmml.edu.hk/content.php?wid=85（抓取于 2026-11-14T17:37:26+08:00）\n\n**香港中文大學校友會聯會張煊昌學校**（沙田區｜PRIMARY）\n- 状态：**无法判定**该校当前申请状态（官方页面信息不足）。\n- 申请年级：P1-P5｜学年：2026-2027\n- 截止日期：**官方页面未载明截止日期**\n- 联系电话：26931898\n- 官方来源：http://www.tcps.edu.hk/%E6%8F%92%E7%8F%AD%E7%94%9F%E7%94%B3%E8%AB%8B（抓取于 2026-11-14T17:56:24+08:00）\n\n**救世軍田家炳學校**（沙田區｜PRIMARY）\n- 状态：**无法判定**该校当前申请状态（官方页面信息不足）。\n- 申请年级：P1｜学年：未载学年\n- 截止日期：**官方页面未载明截止日期**\n- 联系电话：26489283\n- 官方来源：https://satkp.edu.hk/%E5%B0%8F%E4%B8%80%E8%87%AA%E8%A1%8C%E5%88%86%E9%85%8D%E5%AD%B8%E4%BD%8D%E7%94%B3%E8%AB%8B%E4%BA%8B%E5%AE%9C（抓取于 2026-11-14T18:05:01+08:00）\n\n**沙田圍胡素貞博士紀念學校**（沙田區｜PRIMARY）\n- 状态：该校有插班招生安排，但**官方未确认目前是否仍有空缺学位**。\n- 申请年级：P2-P6｜学年：2026-2027\n- 截止日期：**官方页面未载明截止日期**\n- 联系电话：26468926\n- 官方来源：https://www.stwdcfwms.edu.hk/tc/content.php?wid=110#content（抓取于 2026-11-14T18:05:13+08:00）",
+  "cited": [
+   {
+    "ann_id": 1775,
+    "school": "基督教香港信義會睿信學校",
+    "url": "https://www.wls.edu.hk/tc/latest_new/2027%E8%87%B32028%E5%B9%B4%E5%BA%A6%E5%B0%8F%E4%B8%80%E8%87%AA%E8%A1%8C%E5%88%86%E9%85%8D%E5%AD%B8%E4%BD%8D%E7%94%B3%E8%AB%8B%E9%A0%88%E7%9F%A5",
+    "status": "UNKNOWN"
+   },
+   {
+    "ann_id": 1719,
+    "school": "保良局蕭漢森小學",
+    "url": "https://www.plkshs.edu.hk/sites/default/files/pdf/%E5%B0%8F%E4%B8%80%E8%87%AA%E8%A1%8C%E5%88%86%E9%85%8D%E5%AD%B8%E4%BD%8D%E4%BA%A4%E8%A1%A8%E9%A0%88%E7%9F%A52027-28.pdf",
+    "status": "UNKNOWN"
+   },
+   {
+    "ann_id": 1776,
+    "school": "循理會白普理基金循理小學",
+    "url": "http://www.chunlei.edu.hk/tc/",
+    "status": "UNKNOWN"
+   },
+   {
+    "ann_id": 1782,
+    "school": "循理會美林小學",
+    "url": "https://www.fmml.edu.hk/content.php?wid=85",
+    "status": "NO_OFFICIAL_CONFIRMATION"
+   },
+   {
+    "ann_id": 1793,
+    "school": "香港中文大學校友會聯會張煊昌學校",
+    "url": "http://www.tcps.edu.hk/%E6%8F%92%E7%8F%AD%E7%94%9F%E7%94%B3%E8%AB%8B",
+    "status": "UNKNOWN"
+   },
+   {
+    "ann_id": 1811,
+    "school": "救世軍田家炳學校",
+    "url": "https://satkp.edu.hk/%E5%B0%8F%E4%B8%80%E8%87%AA%E8%A1%8C%E5%88%86%E9%85%8D%E5%AD%B8%E4%BD%8D%E7%94%B3%E8%AB%8B%E4%BA%8B%E5%AE%9C",
+    "status": "UNKNOWN"
+   },
+   {
+    "ann_id": 1816,
+    "school": "沙田圍胡素貞博士紀念學校",
+    "url": "https://www.stwdcfwms.edu.hk/tc/content.php?wid=110#content",
+    "status": "NO_OFFICIAL_CONFIRMATION"
+   }
+  ]
+ }
+]

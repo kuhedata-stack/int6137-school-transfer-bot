@@ -1,0 +1,1317 @@
+{
+  "summary": {
+    "rules": {
+      "field_checks": 60,
+      "OK": 13,
+      "MISS": 12,
+      "WRONG_CANDIDATE": 10,
+      "JUDGMENT_DIFF": 15,
+      "FABRICATED": 0,
+      "CORRECT_ABSENT": 10,
+      "ERROR": 0,
+      "red_line_fabricated_rate": 0.0,
+      "accuracy_on_present": 0.26,
+      "miss_rate": 0.24
+    },
+    "method_note": "P0 修订版 — 引入\"可追溯性\"硬检验，区分三类错误。\n\n原版把所有\"GT=null 但抽取值非 null\"都叫幻觉，这混淆了两种完全不同的错误：\n  A. 真幻觉(fabrication)：值在原文里根本找不到 → 严重，绝不可接受\n  B. 判定分歧(judgment)：值确实在原文里，只是'该不该填进这个字段'有争议\n     例如 ann3 原文有\"小一\"→填 grade=P1 属合理抽取，不是凭空捏造\n\n产品要求是\"不许编造\"，核心红线是 A。B 属于需要人工复核的精度问题。\n因此本版对每个非 null 输出执行**原文子串回查**，并据此分级：\n  FABRICATED     值在原文找不到     → 红线违规\n  JUDGMENT_DIFF  值在原文能找到     → 精度分歧，可复核\n  MISS           原文有值但没抽到   → 漏提\n  WRONG          抽到了但与GT不同且都能在原文找到 → 选错候选\n  OK             与GT一致\n",
+    "hybrid": {
+      "field_checks": 60,
+      "OK": 28,
+      "MISS": 1,
+      "WRONG_CANDIDATE": 6,
+      "JUDGMENT_DIFF": 17,
+      "FABRICATED": 0,
+      "CORRECT_ABSENT": 8,
+      "ERROR": 0,
+      "red_line_fabricated_rate": 0.0,
+      "accuracy_on_present": 0.5385,
+      "miss_rate": 0.0192
+    },
+    "llm": {
+      "field_checks": 60,
+      "OK": 26,
+      "MISS": 2,
+      "WRONG_CANDIDATE": 6,
+      "JUDGMENT_DIFF": 10,
+      "FABRICATED": 1,
+      "CORRECT_ABSENT": 15,
+      "ERROR": 0,
+      "red_line_fabricated_rate": 0.0167,
+      "accuracy_on_present": 0.5778,
+      "miss_rate": 0.0444
+    },
+    "llm_cost": {
+      "calls": 24,
+      "latency_p50_s": 1.615,
+      "latency_p95_s": 2.549,
+      "latency_max_s": 2.857,
+      "prompt_tokens_sum": 43216,
+      "completion_tokens_sum": 5212,
+      "total_tokens_sum": 48428,
+      "tokens_per_call_p50": 2146,
+      "samples_processed": 12
+    }
+  },
+  "details": [
+    {
+      "ann": 3,
+      "school": "英皇書院同學會小學第二校",
+      "field": "school_year",
+      "gt": null,
+      "rules": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "2026-2027",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "hybrid": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "2026-2027",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 3,
+      "school": "英皇書院同學會小學第二校",
+      "field": "grade",
+      "gt": null,
+      "rules": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "P1",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "P1",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "P1",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 3,
+      "school": "英皇書院同學會小學第二校",
+      "field": "deadline",
+      "gt": null,
+      "rules": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "llm": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "hybrid": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      }
+    },
+    {
+      "ann": 3,
+      "school": "英皇書院同學會小學第二校",
+      "field": "phone",
+      "gt": "25477575",
+      "rules": {
+        "verdict": "MISS",
+        "value": null,
+        "status": "CONFLICT"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "25477575",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "25477575",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 3,
+      "school": "英皇書院同學會小學第二校",
+      "field": "announcement_status",
+      "gt": null,
+      "rules": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "NO_OFFICIAL_CONFIRMATION",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "ACCEPTING_APPLICATION",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "NO_OFFICIAL_CONFIRMATION",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 6,
+      "school": "英皇書院同學會小學",
+      "field": "school_year",
+      "gt": null,
+      "rules": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "2027-2028",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "2027-2028",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "2027-2028",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 6,
+      "school": "英皇書院同學會小學",
+      "field": "grade",
+      "gt": "P1",
+      "rules": {
+        "verdict": "OK",
+        "value": "P1",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "P1",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "P1",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 6,
+      "school": "英皇書院同學會小學",
+      "field": "deadline",
+      "gt": "2026-09-25",
+      "rules": {
+        "verdict": "MISS",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "2026-09-25",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "2026-09-25",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 6,
+      "school": "英皇書院同學會小學",
+      "field": "phone",
+      "gt": "25477468",
+      "rules": {
+        "verdict": "OK",
+        "value": "25477468",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "25477468",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "25477468",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 6,
+      "school": "英皇書院同學會小學",
+      "field": "announcement_status",
+      "gt": "ACCEPTING_APPLICATION",
+      "rules": {
+        "verdict": "WRONG_CANDIDATE",
+        "value": "NO_OFFICIAL_CONFIRMATION",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "ACCEPTING_APPLICATION",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "WRONG_CANDIDATE",
+        "value": "NO_OFFICIAL_CONFIRMATION",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 7,
+      "school": "英皇書院同學會小學",
+      "field": "school_year",
+      "gt": "2026-2027",
+      "rules": {
+        "verdict": "OK",
+        "value": "2026-2027",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "2026-2027",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "2026-2027",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 7,
+      "school": "英皇書院同學會小學",
+      "field": "grade",
+      "gt": "P1-P5",
+      "rules": {
+        "verdict": "OK",
+        "value": "P1-P5",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "P1-P5",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "P1-P5",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 7,
+      "school": "英皇書院同學會小學",
+      "field": "deadline",
+      "gt": "2026-11-20",
+      "rules": {
+        "verdict": "WRONG_CANDIDATE",
+        "value": "OPEN_START",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "2026-11-20",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "2026-11-20",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 7,
+      "school": "英皇書院同學會小學",
+      "field": "phone",
+      "gt": "25477468",
+      "rules": {
+        "verdict": "OK",
+        "value": "25477468",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "25477468",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "25477468",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 7,
+      "school": "英皇書院同學會小學",
+      "field": "announcement_status",
+      "gt": "ACCEPTING_APPLICATION",
+      "rules": {
+        "verdict": "OK",
+        "value": "ACCEPTING_APPLICATION",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "ACCEPTING_APPLICATION",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "ACCEPTING_APPLICATION",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 15,
+      "school": "拔萃男書院",
+      "field": "school_year",
+      "gt": "2027-2028",
+      "rules": {
+        "verdict": "OK",
+        "value": "2027-2028",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "2027-2028",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "2027-2028",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 15,
+      "school": "拔萃男書院",
+      "field": "grade",
+      "gt": "P1",
+      "rules": {
+        "verdict": "WRONG_CANDIDATE",
+        "value": "P2-P6",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "P1",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "P1",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 15,
+      "school": "拔萃男書院",
+      "field": "deadline",
+      "gt": null,
+      "rules": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "llm": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "hybrid": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      }
+    },
+    {
+      "ann": 15,
+      "school": "拔萃男書院",
+      "field": "phone",
+      "gt": null,
+      "rules": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "llm": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "hybrid": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      }
+    },
+    {
+      "ann": 15,
+      "school": "拔萃男書院",
+      "field": "announcement_status",
+      "gt": "NO_OFFICIAL_CONFIRMATION",
+      "rules": {
+        "verdict": "OK",
+        "value": "NO_OFFICIAL_CONFIRMATION",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "WRONG_CANDIDATE",
+        "value": "CLOSED",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "NO_OFFICIAL_CONFIRMATION",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 2,
+      "school": "英皇書院同學會小學第二校",
+      "field": "school_year",
+      "gt": "2025-2026",
+      "rules": {
+        "verdict": "MISS",
+        "value": null,
+        "status": "CONFLICT"
+      },
+      "llm": {
+        "verdict": "WRONG_CANDIDATE",
+        "value": "2026-2027",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "WRONG_CANDIDATE",
+        "value": "2026-2027",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 2,
+      "school": "英皇書院同學會小學第二校",
+      "field": "grade",
+      "gt": "P2-P5",
+      "rules": {
+        "verdict": "WRONG_CANDIDATE",
+        "value": "P1",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "P2-P5",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "P2-P5",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 2,
+      "school": "英皇書院同學會小學第二校",
+      "field": "deadline",
+      "gt": null,
+      "rules": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "2026-06-05",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "hybrid": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "2026-06-05",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 2,
+      "school": "英皇書院同學會小學第二校",
+      "field": "phone",
+      "gt": "25477575",
+      "rules": {
+        "verdict": "MISS",
+        "value": null,
+        "status": "CONFLICT"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "25477575",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "25477575",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 2,
+      "school": "英皇書院同學會小學第二校",
+      "field": "announcement_status",
+      "gt": "NO_OFFICIAL_CONFIRMATION",
+      "rules": {
+        "verdict": "WRONG_CANDIDATE",
+        "value": "CLOSED",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "WRONG_CANDIDATE",
+        "value": "ACCEPTING_APPLICATION",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "WRONG_CANDIDATE",
+        "value": "CLOSED",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 5,
+      "school": "英皇書院同學會小學",
+      "field": "school_year",
+      "gt": "2027-2028",
+      "rules": {
+        "verdict": "MISS",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "llm": {
+        "verdict": "MISS",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "hybrid": {
+        "verdict": "MISS",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      }
+    },
+    {
+      "ann": 5,
+      "school": "英皇書院同學會小學",
+      "field": "grade",
+      "gt": "P1",
+      "rules": {
+        "verdict": "OK",
+        "value": "P1",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "P1",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "P1",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 5,
+      "school": "英皇書院同學會小學",
+      "field": "deadline",
+      "gt": "2026-09-25",
+      "rules": {
+        "verdict": "MISS",
+        "value": null,
+        "status": "CONFLICT"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "2026-09-25",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "2026-09-25",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 5,
+      "school": "英皇書院同學會小學",
+      "field": "phone",
+      "gt": null,
+      "rules": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "25477468",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "25477468",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "25477468",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 5,
+      "school": "英皇書院同學會小學",
+      "field": "announcement_status",
+      "gt": "ACCEPTING_APPLICATION",
+      "rules": {
+        "verdict": "WRONG_CANDIDATE",
+        "value": "NO_OFFICIAL_CONFIRMATION",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "ACCEPTING_APPLICATION",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "WRONG_CANDIDATE",
+        "value": "NO_OFFICIAL_CONFIRMATION",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 14,
+      "school": "拔萃男書院",
+      "field": "school_year",
+      "gt": null,
+      "rules": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "CONFLICT"
+      },
+      "llm": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "hybrid": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      }
+    },
+    {
+      "ann": 14,
+      "school": "拔萃男書院",
+      "field": "grade",
+      "gt": "P1",
+      "rules": {
+        "verdict": "WRONG_CANDIDATE",
+        "value": "P2-P6",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "MISS",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "hybrid": {
+        "verdict": "WRONG_CANDIDATE",
+        "value": "P2-P6",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 14,
+      "school": "拔萃男書院",
+      "field": "deadline",
+      "gt": null,
+      "rules": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "TBA",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "hybrid": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "TBA",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 14,
+      "school": "拔萃男書院",
+      "field": "phone",
+      "gt": null,
+      "rules": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "CONFLICT"
+      },
+      "llm": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "hybrid": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      }
+    },
+    {
+      "ann": 14,
+      "school": "拔萃男書院",
+      "field": "announcement_status",
+      "gt": "NO_OFFICIAL_CONFIRMATION",
+      "rules": {
+        "verdict": "OK",
+        "value": "NO_OFFICIAL_CONFIRMATION",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "WRONG_CANDIDATE",
+        "value": "UNKNOWN",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "NO_OFFICIAL_CONFIRMATION",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 17,
+      "school": "拔萃男書院",
+      "field": "school_year",
+      "gt": null,
+      "rules": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "2027-2028",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "2027/2028",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "2027/2028",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 17,
+      "school": "拔萃男書院",
+      "field": "grade",
+      "gt": "P1",
+      "rules": {
+        "verdict": "WRONG_CANDIDATE",
+        "value": "P2-P6",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "P1",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "P1",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 17,
+      "school": "拔萃男書院",
+      "field": "deadline",
+      "gt": null,
+      "rules": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "CONFLICT"
+      },
+      "llm": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "2026-09-04",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "2026-09-04",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 17,
+      "school": "拔萃男書院",
+      "field": "phone",
+      "gt": null,
+      "rules": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "31594200",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "31594200",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "31594200",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 17,
+      "school": "拔萃男書院",
+      "field": "announcement_status",
+      "gt": "NO_OFFICIAL_CONFIRMATION",
+      "rules": {
+        "verdict": "OK",
+        "value": "NO_OFFICIAL_CONFIRMATION",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "WRONG_CANDIDATE",
+        "value": "ACCEPTING_APPLICATION",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "NO_OFFICIAL_CONFIRMATION",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 45,
+      "school": "中華基金中學",
+      "field": "school_year",
+      "gt": null,
+      "rules": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "2020-2021",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "hybrid": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "2020-2021",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 45,
+      "school": "中華基金中學",
+      "field": "grade",
+      "gt": "S1",
+      "rules": {
+        "verdict": "WRONG_CANDIDATE",
+        "value": "S1-S3",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "S1",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "S1",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 45,
+      "school": "中華基金中學",
+      "field": "deadline",
+      "gt": null,
+      "rules": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "OPEN_START",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "hybrid": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "OPEN_START",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 45,
+      "school": "中華基金中學",
+      "field": "phone",
+      "gt": null,
+      "rules": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "llm": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "hybrid": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      }
+    },
+    {
+      "ann": 45,
+      "school": "中華基金中學",
+      "field": "announcement_status",
+      "gt": "NO_OFFICIAL_CONFIRMATION",
+      "rules": {
+        "verdict": "WRONG_CANDIDATE",
+        "value": "ACCEPTING_APPLICATION",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "WRONG_CANDIDATE",
+        "value": "UNKNOWN",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "WRONG_CANDIDATE",
+        "value": "ACCEPTING_APPLICATION",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 13,
+      "school": "聖保羅男女中學附屬小學",
+      "field": "school_year",
+      "gt": "2027-2028",
+      "rules": {
+        "verdict": "OK",
+        "value": "2027-2028",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "2027/28",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "2027/28",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 13,
+      "school": "聖保羅男女中學附屬小學",
+      "field": "grade",
+      "gt": "S1",
+      "rules": {
+        "verdict": "MISS",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "S1",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "S1",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 13,
+      "school": "聖保羅男女中學附屬小學",
+      "field": "deadline",
+      "gt": "2026-11-13",
+      "rules": {
+        "verdict": "MISS",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "2026-11-13",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "2026-11-13",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 13,
+      "school": "聖保羅男女中學附屬小學",
+      "field": "phone",
+      "gt": null,
+      "rules": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "25231187",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "25231187",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "25231187",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 13,
+      "school": "聖保羅男女中學附屬小學",
+      "field": "announcement_status",
+      "gt": null,
+      "rules": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "llm": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "EXTRACT_FAILED"
+      },
+      "hybrid": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "UNKNOWN",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 9,
+      "school": "喇沙小學",
+      "field": "school_year",
+      "gt": "2026-2027",
+      "rules": {
+        "verdict": "OK",
+        "value": "2026-2027",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "2026-2027",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "2026-2027",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 9,
+      "school": "喇沙小學",
+      "field": "grade",
+      "gt": "P1-P6",
+      "rules": {
+        "verdict": "MISS",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "P1-P6",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "P1-P6",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 9,
+      "school": "喇沙小學",
+      "field": "deadline",
+      "gt": "2026-04-22",
+      "rules": {
+        "verdict": "MISS",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "llm": {
+        "verdict": "FABRICATED",
+        "value": "2026-06-09",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "2026-04-22",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 9,
+      "school": "喇沙小學",
+      "field": "phone",
+      "gt": null,
+      "rules": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "llm": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "hybrid": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      }
+    },
+    {
+      "ann": 9,
+      "school": "喇沙小學",
+      "field": "announcement_status",
+      "gt": "ACCEPTING_APPLICATION",
+      "rules": {
+        "verdict": "MISS",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "ACCEPTING_APPLICATION",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "ACCEPTING_APPLICATION",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 62,
+      "school": "英皇書院同學會小學第二校",
+      "field": "school_year",
+      "gt": null,
+      "rules": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "2026-2027",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "hybrid": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "2026-2027",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 62,
+      "school": "英皇書院同學會小學第二校",
+      "field": "grade",
+      "gt": null,
+      "rules": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "P1",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "P1",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "P1",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 62,
+      "school": "英皇書院同學會小學第二校",
+      "field": "deadline",
+      "gt": null,
+      "rules": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "llm": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      },
+      "hybrid": {
+        "verdict": "CORRECT_ABSENT",
+        "value": null,
+        "status": "SOURCE_MISSING"
+      }
+    },
+    {
+      "ann": 62,
+      "school": "英皇書院同學會小學第二校",
+      "field": "phone",
+      "gt": "25477575",
+      "rules": {
+        "verdict": "MISS",
+        "value": null,
+        "status": "CONFLICT"
+      },
+      "llm": {
+        "verdict": "OK",
+        "value": "25477575",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "OK",
+        "value": "25477575",
+        "status": "VALID"
+      }
+    },
+    {
+      "ann": 62,
+      "school": "英皇書院同學會小學第二校",
+      "field": "announcement_status",
+      "gt": null,
+      "rules": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "NO_OFFICIAL_CONFIRMATION",
+        "status": "VALID"
+      },
+      "llm": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "UNKNOWN",
+        "status": "VALID"
+      },
+      "hybrid": {
+        "verdict": "JUDGMENT_DIFF",
+        "value": "NO_OFFICIAL_CONFIRMATION",
+        "status": "VALID"
+      }
+    }
+  ]
+}

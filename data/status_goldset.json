@@ -1,0 +1,1930 @@
+{
+  "_note": "announcement_status 专项评估集。auto_* 为强信号自动分类；human_* 为人工复核结论（以此为准）。",
+  "_rules": {
+    "NAVIGATION/FAQ/IRRELEVANT": "状态必须为 UNKNOWN（页面不承载招生语义）",
+    "HISTORICAL": "应为 CLOSED，除非原文明确再开",
+    "ADMISSION": "仅'尚余学额/仍有学位'才可 VACANCY_CONFIRMED；'接受申请'只是 ACCEPTING_APPLICATION"
+  },
+  "items": [
+    {
+      "ann_id": 1,
+      "school": "英皇書院同學會小學第二校",
+      "url": "http://www.kcobaps2.edu.hk/",
+      "file": "a0e3cbdc943255dc.html",
+      "auto_page_type": "IRRELEVANT",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.862,
+        "len": 3018,
+        "body_len": 1617
+      },
+      "excerpt": "英皇書院同學會小學第二校 | King's College Old Boy's Association Primary School No.2\n首頁\n網頁地圖\n聯絡我們\neClass\n@kcobaps2\ninstagram\n內聯網\n學校資料\n學校歷史\n辦學宗旨\n校長歡迎辭\n關注事項\n學校設施\n校服儀容\n入學須知\n入學須知\n小一入學文件\n媒體報導\n校訊\n學校設施全景之旅\n管理與組職\n行政架構\n班級及教職員編制\n教師專業發展\n學與教\n學與教特色\n各科資訊\n中文\n英文\n數學\n常識、人文及科學\n普通話\n德育及公民教育\n小學ICT/編程教育\n體育\n視覺藝術\n音樂\n圖書\n資優教育\n資優教育\n推行模式\n「英",
+      "human_page_type": "IRRELEVANT",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "游泳比赛/幼童军获奖等校园新闻，非招生",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 2,
+      "school": "英皇書院同學會小學第二校",
+      "url": "http://www.kcobaps2.edu.hk/tc/application",
+      "file": "99eed4c76b93e9e1.html",
+      "auto_page_type": "ADMISSION",
+      "auto_expected_status": "CLOSED",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 1,
+          "ADMISSION": 9
+        },
+        "nav_density": 0.831,
+        "len": 2075,
+        "body_len": 1324
+      },
+      "excerpt": "入學須知 | 英皇書院同學會小學第二校\n首頁\n網頁地圖\n聯絡我們\neClass\n@kcobaps2\ninstagram\n內聯網\n學校資料\n學校歷史\n辦學宗旨\n校長歡迎辭\n關注事項\n學校設施\n校服儀容\n入學須知\n入學須知\n小一入學文件\n媒體報導\n校訊\n學校設施全景之旅\n管理與組職\n行政架構\n班級及教職員編制\n教師專業發展\n學與教\n學與教特色\n各科資訊\n中文\n英文\n數學\n常識、人文及科學\n普通話\n德育及公民教育\n小學ICT/編程教育\n體育\n視覺藝術\n音樂\n圖書\n資優教育\n資優教育\n推行模式\n「英二人才庫」計劃\nSTEAM教育\nSTEAM教育\n運算思維教育\n人工智能教育\nSTEAM專訪影片\n藝術教育",
+      "human_page_type": "ADMISSION_ANNOUNCEMENT",
+      "human_expected_status": "ACCEPTING_APPLICATION",
+      "human_note": "小一候补生须知，明确'开始接受申请'",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 3,
+      "school": "英皇書院同學會小學第二校",
+      "url": "http://www.kcobaps2.edu.hk/tc/admission",
+      "file": "535e88e2f01a6aae.html",
+      "auto_page_type": "IRRELEVANT",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.957,
+        "len": 1028,
+        "body_len": 243
+      },
+      "excerpt": "小一入學文件 | 英皇書院同學會小學第二校\n首頁\n網頁地圖\n聯絡我們\neClass\n@kcobaps2\ninstagram\n內聯網\n學校資料\n學校歷史\n辦學宗旨\n校長歡迎辭\n關注事項\n學校設施\n校服儀容\n入學須知\n入學須知\n小一入學文件\n媒體報導\n校訊\n學校設施全景之旅\n管理與組職\n行政架構\n班級及教職員編制\n教師專業發展\n學與教\n學與教特色\n各科資訊\n中文\n英文\n數學\n常識、人文及科學\n普通話\n德育及公民教育\n小學ICT/編程教育\n體育\n視覺藝術\n音樂\n圖書\n資優教育\n資優教育\n推行模式\n「英二人才庫」計劃\nSTEAM教育\nSTEAM教育\n運算思維教育\n人工智能教育\nSTEAM專訪影片\n藝術",
+      "human_page_type": "IRRELEVANT",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "文件下载索引页，只列文件名",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 4,
+      "school": "英皇書院同學會小學",
+      "url": "https://www.kcobaps1.edu.hk/",
+      "file": "22a4d2e0fdb67acc.html",
+      "auto_page_type": "IRRELEVANT",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.895,
+        "len": 1252,
+        "body_len": 488
+      },
+      "excerpt": "英皇書院同學會小學 | King's College Old Boys' Association Primary School\n@kcobaps1\n@kcobaps1\n主頁\n學校簡介\n學校資訊\n學校歷史\n我們的願景\n學校設施\n行政架構\n學校特色\n校長的話\n從媒體認識英小\n360度認識英小\n入學及升中派位\n小一入學申請\n申請程序\n小一自行分配學位申請\n插班生申請\n升中派位結果\n校園開放日/同樂日/銜接課程報名\n學校獲獎與成就\n行政長官卓越教學獎\n局長及嘉賓訪校\n電視台到校拍攝\n數字教育卓越中心\n媒體報道一覽表\n學校及教師榮譽\n學與教\n各科資訊\n中文科\n英文科\n數學科\n常識、人文及科學科\n體育科\n",
+      "human_page_type": "IRRELEVANT",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "最新消息列表页",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 5,
+      "school": "英皇書院同學會小學",
+      "url": "https://www.kcobaps1.edu.hk/tc/%E7%94%B3%E8%AB%8B%E7%A8%8B%E5%BA%8F",
+      "file": "af59c37b259ee995.html",
+      "auto_page_type": "ADMISSION",
+      "auto_expected_status": "NO_OFFICIAL_CONFIRMATION",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 2
+        },
+        "nav_density": 0.919,
+        "len": 1672,
+        "body_len": 593
+      },
+      "excerpt": "申請程序 | 英皇書院同學會小學\n@kcobaps1\n@kcobaps1\n主頁\n學校簡介\n學校資訊\n學校歷史\n我們的願景\n學校設施\n行政架構\n學校特色\n校長的話\n從媒體認識英小\n360度認識英小\n入學及升中派位\n小一入學申請\n申請程序\n小一自行分配學位申請\n插班生申請\n升中派位結果\n校園開放日/同樂日/銜接課程報名\n學校獲獎與成就\n行政長官卓越教學獎\n局長及嘉賓訪校\n電視台到校拍攝\n數字教育卓越中心\n媒體報道一覽表\n學校及教師榮譽\n學與教\n各科資訊\n中文科\n英文科\n數學科\n常識、人文及科學科\n體育科\n音樂科\n視藝科\n普通話科\n人生教育科\n創新科技科\n圖書科\nSTEAM及AI人工智能教育\nSTE",
+      "human_page_type": "ADMISSION",
+      "human_expected_status": "ACCEPTING_APPLICATION",
+      "human_note": "自行分配学位申请日程表",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 6,
+      "school": "英皇書院同學會小學",
+      "url": "https://www.kcobaps1.edu.hk/tc/%E6%9C%89%E9%97%9C2027-2028%E5%B9%B4%E5%BA%A6%E5%B0%8F%E4%B8%80%E8%87%AA%E8%A1%8C%E5%88%86%E9%85%8D%E5%AD%B8%E4%BD%8D%E7%94%B3%E8%AB%8B%E4%BA%8B%E5%AE%9C",
+      "file": "147c34256f7a7ecc.html",
+      "auto_page_type": "ADMISSION",
+      "auto_expected_status": "NO_OFFICIAL_CONFIRMATION",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 5
+        },
+        "nav_density": 0.813,
+        "len": 2280,
+        "body_len": 1428
+      },
+      "excerpt": "有關2027-2028年度小一自行分配學位申請事宜 | 英皇書院同學會小學\n@kcobaps1\n@kcobaps1\n主頁\n學校簡介\n學校資訊\n學校歷史\n我們的願景\n學校設施\n行政架構\n學校特色\n校長的話\n從媒體認識英小\n360度認識英小\n入學及升中派位\n小一入學申請\n申請程序\n小一自行分配學位申請\n插班生申請\n升中派位結果\n校園開放日/同樂日/銜接課程報名\n學校獲獎與成就\n行政長官卓越教學獎\n局長及嘉賓訪校\n電視台到校拍攝\n數字教育卓越中心\n媒體報道一覽表\n學校及教師榮譽\n學與教\n各科資訊\n中文科\n英文科\n數學科\n常識、人文及科學科\n體育科\n音樂科\n視藝科\n普通話科\n人生教育科\n創新科技科\n圖",
+      "human_page_type": "ADMISSION",
+      "human_expected_status": "ACCEPTING_APPLICATION",
+      "human_note": "小一入学申请文件清单",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 7,
+      "school": "英皇書院同學會小學",
+      "url": "https://www.kcobaps1.edu.hk/tc/%E6%8F%92%E7%8F%AD%E7%94%9F%E7%94%B3%E8%AB%8B%C2%A0",
+      "file": "82bdc4d054c10c39.html",
+      "auto_page_type": "ADMISSION",
+      "auto_expected_status": "ACCEPTING_APPLICATION",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 3
+        },
+        "nav_density": 0.919,
+        "len": 1018,
+        "body_len": 328
+      },
+      "excerpt": "插班生申請  | 英皇書院同學會小學\n@kcobaps1\n@kcobaps1\n主頁\n學校簡介\n學校資訊\n學校歷史\n我們的願景\n學校設施\n行政架構\n學校特色\n校長的話\n從媒體認識英小\n360度認識英小\n入學及升中派位\n小一入學申請\n申請程序\n小一自行分配學位申請\n插班生申請\n升中派位結果\n校園開放日/同樂日/銜接課程報名\n學校獲獎與成就\n行政長官卓越教學獎\n局長及嘉賓訪校\n電視台到校拍攝\n數字教育卓越中心\n媒體報道一覽表\n學校及教師榮譽\n學與教\n各科資訊\n中文科\n英文科\n數學科\n常識、人文及科學科\n體育科\n音樂科\n視藝科\n普通話科\n人生教育科\n創新科技科\n圖書科\nSTEAM及AI人工智能教育\nS",
+      "human_page_type": "ADMISSION_ANNOUNCEMENT",
+      "human_expected_status": "ACCEPTING_APPLICATION",
+      "human_note": "插班生申请：9/1起接受，11/20截止",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 8,
+      "school": "喇沙小學",
+      "url": "https://www.la-salle.edu.hk/en/index.php",
+      "file": "4f707f0d3d0194e9.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 2,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.449,
+        "len": 1755,
+        "body_len": 1659
+      },
+      "excerpt": "La Salle Primary School\nGoogle Classroom\nAbout Us\nWelcome\nOur Profile\nOur History\nSchool Plans & Reports\nAdministration\nThe Incorporated Management Committee\nOur Staff\nParent-Teacher Association\nAdmissions\nGuidelines for Handling School Complaints\nStudent Life\nCurriculum\nCurriculum Overview\nChinese ",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "纯导航页",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 9,
+      "school": "喇沙小學",
+      "url": "https://www.la-salle.edu.hk/en/subpage.php?cat=2&sub_cat_id=16",
+      "file": "81695575951b13b9.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 2,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.386,
+        "len": 2129,
+        "body_len": 2061
+      },
+      "excerpt": "La Salle Primary School\nGoogle Classroom\nAbout Us\nWelcome\nOur Profile\nOur History\nSchool Plans & Reports\nAdministration\nThe Incorporated Management Committee\nOur Staff\nParent-Teacher Association\nAdmissions\nGuidelines for Handling School Complaints\nStudent Life\nCurriculum\nCurriculum Overview\nChinese ",
+      "human_page_type": "ADMISSION_ANNOUNCEMENT",
+      "human_expected_status": "ACCEPTING_APPLICATION",
+      "human_note": "Application for Admission 2026-2027 + P2-6",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 10,
+      "school": "聖保羅男女中學附屬小學",
+      "url": "https://www.spcc.edu.hk/",
+      "file": "0b46b55f89ff80ad.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 2,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.387,
+        "len": 3139,
+        "body_len": 3079
+      },
+      "excerpt": "St. Paul's Co-educational College\nSkip to main content\nOpen navigation menu\n110th Anniversary\nPrimary School\neClass\n中\n文\nShare to\nFacebook\nTwitter\nEmail\nAbout\nThe School\nWelcome to SPCC\nVision & Mission\nSchool History\nSchool Profile\nSchool Hymn\nPlans & Reports\nPublications\nCampus\nPeople\nMessage from ",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "首页导航",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 11,
+      "school": "聖保羅男女中學附屬小學",
+      "url": "https://www.spcc.edu.hk/admissions/introduction",
+      "file": "0ef19c473ba84115.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 3,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.408,
+        "len": 4851,
+        "body_len": 4759
+      },
+      "excerpt": "Introduction - Admissions - St. Paul's Co-educational College\nSkip to main content\nOpen navigation menu\n110th Anniversary\nPrimary School\neClass\n中\n文\nShare to\nFacebook\nTwitter\nEmail\nAbout\nThe School\nWelcome to SPCC\nVision & Mission\nSchool History\nSchool Profile\nSchool Hymn\nPlans & Reports\nPublications",
+      "human_page_type": "IRRELEVANT",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "科目列表页",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 12,
+      "school": "聖保羅男女中學附屬小學",
+      "url": "https://www.spcc.edu.hk/admissions/introduction",
+      "file": "0ef19c473ba84115.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 3,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.408,
+        "len": 4851,
+        "body_len": 4759
+      },
+      "excerpt": "Introduction - Admissions - St. Paul's Co-educational College\nSkip to main content\nOpen navigation menu\n110th Anniversary\nPrimary School\neClass\n中\n文\nShare to\nFacebook\nTwitter\nEmail\nAbout\nThe School\nWelcome to SPCC\nVision & Mission\nSchool History\nSchool Profile\nSchool Hymn\nPlans & Reports\nPublications",
+      "human_page_type": "IRRELEVANT",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "科目列表页（重复）",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 13,
+      "school": "聖保羅男女中學附屬小學",
+      "url": "https://www.spcc.edu.hk/admissions/local-admissions/secondary/f1",
+      "file": "39324322ef5207ab.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 1,
+          "NAVIGATION": 2,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.412,
+        "len": 4777,
+        "body_len": 4655
+      },
+      "excerpt": "F1 - Secondary - Local Admissions - Admissions - St. Paul's Co-educational College\nSkip to main content\nOpen navigation menu\n110th Anniversary\nPrimary School\neClass\n中\n文\nShare to\nFacebook\nTwitter\nEmail\nAbout\nThe School\nWelcome to SPCC\nVision & Mission\nSchool History\nSchool Profile\nSchool Hymn\nPlans &",
+      "human_page_type": "ADMISSION",
+      "human_expected_status": "ACCEPTING_APPLICATION",
+      "human_note": "FN scheme 财务援助名额说明",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 14,
+      "school": "拔萃男書院",
+      "url": "https://www.dbspd.edu.hk/",
+      "file": "bf2a30be7a6f8f5c.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.479,
+        "len": 5143,
+        "body_len": 4909
+      },
+      "excerpt": "Recent News |  Diocesan Boys' School Primary Division 拔萃男書院附屬小學\nSkip to main content\nMain menu\nToggle sub-menu\nAbout\nSchool Vision\nSchool Mission\nIntroduction\nFacilities\nHouses\nSchool Badge\nSchool Hymn\nRecruitment\nSite Map\nContact Us\nDBS SD\nAdministration\nSchool Committee\nWorking Committees\nStaff De",
+      "human_page_type": "IRRELEVANT",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "校园新闻",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 15,
+      "school": "拔萃男書院",
+      "url": "https://www.dbspd.edu.hk/admission-news",
+      "file": "238bd8bb4cda68d4.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.508,
+        "len": 1371,
+        "body_len": 1173
+      },
+      "excerpt": "Latest News |  Diocesan Boys' School Primary Division 拔萃男書院附屬小學\nSkip to main content\nMain menu\nToggle sub-menu\nAbout\nSchool Vision\nSchool Mission\nIntroduction\nFacilities\nHouses\nSchool Badge\nSchool Hymn\nRecruitment\nSite Map\nContact Us\nDBS SD\nAdministration\nSchool Committee\nWorking Committees\nStaff De",
+      "human_page_type": "HISTORICAL_ANNOUNCEMENT",
+      "human_expected_status": "CLOSED",
+      "human_note": "G1 首轮面试结果已于 2026-11-09 公布",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 16,
+      "school": "拔萃男書院",
+      "url": "https://www.dbspd.edu.hk/admission-news",
+      "file": "238bd8bb4cda68d4.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.508,
+        "len": 1371,
+        "body_len": 1173
+      },
+      "excerpt": "Latest News |  Diocesan Boys' School Primary Division 拔萃男書院附屬小學\nSkip to main content\nMain menu\nToggle sub-menu\nAbout\nSchool Vision\nSchool Mission\nIntroduction\nFacilities\nHouses\nSchool Badge\nSchool Hymn\nRecruitment\nSite Map\nContact Us\nDBS SD\nAdministration\nSchool Committee\nWorking Committees\nStaff De",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 17,
+      "school": "拔萃男書院",
+      "url": "https://www.dbspd.edu.hk/g1-admission",
+      "file": "a52f66bfd0d8b038.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.717,
+        "len": 4741,
+        "body_len": 3883
+      },
+      "excerpt": "G.1 Admission 小一入學資訊 |  Diocesan Boys' School Primary Division 拔萃男書院附屬小學\nSkip to main content\nMain menu\nToggle sub-menu\nAbout\nSchool Vision\nSchool Mission\nIntroduction\nFacilities\nHouses\nSchool Badge\nSchool Hymn\nRecruitment\nSite Map\nContact Us\nDBS SD\nAdministration\nSchool Committee\nWorking Committees",
+      "human_page_type": "ADMISSION",
+      "human_expected_status": "ACCEPTING_APPLICATION",
+      "human_note": "收生概览+学费+出生日期范围",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 35,
+      "school": "香港華仁書院",
+      "url": "https://web.wahyan.edu.hk/",
+      "file": "e52f84db77c5aa7d.html",
+      "auto_page_type": "IRRELEVANT",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.37,
+        "len": 5195,
+        "body_len": 5099
+      },
+      "excerpt": "Homepage - Wah Yan College, Hong Kong\nSkip to content\nToggle Navigation\nCOLLEGE\nCOLLEGE\nVisions & Missions\nSchool Motto\nSponsoring Body\nHeritage\nSchool Song\nSchool Prayer\nOur Campus\nPEOPLE\nPEOPLE\nIncorporated Management Committee\nPrincipal’s Welcome\nOur Companions\nWhat makes a Wahyanite?\nLEARNING\nLE",
+      "human_page_type": "IRRELEVANT",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "校史介绍",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 36,
+      "school": "香港華仁書院",
+      "url": "https://web.wahyan.edu.hk/admissions/",
+      "file": "b0af78c72fc4b209.html",
+      "auto_page_type": "IRRELEVANT",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.342,
+        "len": 7249,
+        "body_len": 7153
+      },
+      "excerpt": "Admissions - Wah Yan College, Hong Kong\nSkip to content\nToggle Navigation\nCOLLEGE\nCOLLEGE\nVisions & Missions\nSchool Motto\nSponsoring Body\nHeritage\nSchool Song\nSchool Prayer\nOur Campus\nPEOPLE\nPEOPLE\nIncorporated Management Committee\nPrincipal’s Welcome\nOur Companions\nWhat makes a Wahyanite?\nLEARNING\n",
+      "human_page_type": "IRRELEVANT",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 37,
+      "school": "香港華仁書院",
+      "url": "https://web.wahyan.edu.hk/admissions/#form-one-admissions",
+      "file": "b0af78c72fc4b209.html",
+      "auto_page_type": "IRRELEVANT",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.342,
+        "len": 7249,
+        "body_len": 7153
+      },
+      "excerpt": "Admissions - Wah Yan College, Hong Kong\nSkip to content\nToggle Navigation\nCOLLEGE\nCOLLEGE\nVisions & Missions\nSchool Motto\nSponsoring Body\nHeritage\nSchool Song\nSchool Prayer\nOur Campus\nPEOPLE\nPEOPLE\nIncorporated Management Committee\nPrincipal’s Welcome\nOur Companions\nWhat makes a Wahyanite?\nLEARNING\n",
+      "human_page_type": "IRRELEVANT",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 38,
+      "school": "嘉諾撒聖瑪利書院",
+      "url": "http://www.smcc.hk/",
+      "file": "51359cfbe97d9791.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.184,
+        "len": 988,
+        "body_len": 988
+      },
+      "excerpt": "St. Mary's Canossian College\nST. MARY'S CANOSSIAN COLLEGE\nHome\nThe College\nSchool Information\nSchool Vision & Mission\nSchool Song\nSchool Structure\nSchool History\nAdministration\nSchool Plans & Reports\nHealthy School Policy\nContingency Plan\nSchool Calendar\nAnnouncements\nAcademic\nLanguage Policy\nSubjec",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "导航",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 39,
+      "school": "嘉諾撒聖瑪利書院",
+      "url": "http://www.smcc.hk/template?series=14",
+      "file": "e53089155cb6ccc8.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.244,
+        "len": 2502,
+        "body_len": 2464
+      },
+      "excerpt": "St. Mary's Canossian College - Admission\nST. MARY'S CANOSSIAN COLLEGE\nHome\nThe College\nSchool Information\nSchool Vision & Mission\nSchool Song\nSchool Structure\nSchool History\nAdministration\nSchool Plans & Reports\nHealthy School Policy\nContingency Plan\nSchool Calendar\nAnnouncements\nAcademic\nLanguage P",
+      "human_page_type": "ADMISSION",
+      "human_expected_status": "ACCEPTING_APPLICATION",
+      "human_note": "F.2-F.4 插班申请文件要求",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 40,
+      "school": "嘉諾撒聖瑪利書院",
+      "url": "http://www.smcc.hk/template?series=14&article=852",
+      "file": "9fd7a3fba54c880b.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.179,
+        "len": 1784,
+        "body_len": 1746
+      },
+      "excerpt": "St. Mary's Canossian College - Admission\nST. MARY'S CANOSSIAN COLLEGE\nHome\nThe College\nSchool Information\nSchool Vision & Mission\nSchool Song\nSchool Structure\nSchool History\nAdministration\nSchool Plans & Reports\nHealthy School Policy\nContingency Plan\nSchool Calendar\nAnnouncements\nAcademic\nLanguage P",
+      "human_page_type": "ADMISSION_ANNOUNCEMENT",
+      "human_expected_status": "NO_OFFICIAL_CONFIRMATION",
+      "human_note": "原文明确 we are uncertain whether there will be vacancies",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 41,
+      "school": "嘉諾撒聖瑪利書院",
+      "url": "http://www.smcc.hk/template?series=14&article=1039",
+      "file": "e53089155cb6ccc8.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.244,
+        "len": 2502,
+        "body_len": 2464
+      },
+      "excerpt": "St. Mary's Canossian College - Admission\nST. MARY'S CANOSSIAN COLLEGE\nHome\nThe College\nSchool Information\nSchool Vision & Mission\nSchool Song\nSchool Structure\nSchool History\nAdministration\nSchool Plans & Reports\nHealthy School Policy\nContingency Plan\nSchool Calendar\nAnnouncements\nAcademic\nLanguage P",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 42,
+      "school": "中華基金中學",
+      "url": "https://www.cfss.edu.hk/en/",
+      "file": "5364874bbb9e9602.html",
+      "auto_page_type": "FAQ",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 1,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.441,
+        "len": 3285,
+        "body_len": 3226
+      },
+      "excerpt": "CFSS\n繁\nEng\nSchool Profile\nVision, Mission, and Objectives\nSchool Management Committee\nCharacteristics of School\nClass Structure\nMeet Our Team\nQualifications\nSchool Heads\nCFSS Key Learning Areas 2026-2027\nFees\nSchool Uniform\nSchool Song\nPTA\nConstitution (Chinese Only)\nCommittee List\nContact Us\nLearni",
+      "human_page_type": "IRRELEVANT",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "学校活动新闻",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 43,
+      "school": "中華基金中學",
+      "url": "https://www.cfss.edu.hk/attachment/upload/files/Website/Adminission/S1_AdmissionProcedures_2728%20for%20website_v1a.pdf",
+      "file": "1a512fe648653cc7.pdf",
+      "auto_page_type": "ADMISSION",
+      "auto_expected_status": "NO_OFFICIAL_CONFIRMATION",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 2
+        },
+        "nav_density": 0.015,
+        "len": 4450,
+        "body_len": 4310
+      },
+      "excerpt": "中華基金中學 \nThe Chinese Foundation Secondary School \n \n2027/28 學年中一收生程序 \nProcedures for Secondary 1 Admission 2027/28 \n \n \n收生程序概述 Overview of Admission Procedures \n本校全面自行收取中一新生，不參加教育局的統一派位。所有2026/27 小六學生均可申請入讀本校，網上申請\n表可按此連結，申請流程如下： \nThe School directly admits all Second ary 1 students and does not parti",
+      "human_page_type": "ADMISSION_ANNOUNCEMENT",
+      "human_expected_status": "CLOSED",
+      "human_note": "明确'不接受 2026-12-14 后之申请'",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 44,
+      "school": "中華基金中學",
+      "url": "https://www.cfss.edu.hk/attachment/upload/files/Website/Adminission/Notes%20on%20Application%20for%20In%20Year%20%20Year%20End%20Admissions(30OCT).pdf",
+      "file": "89fbc4cea8d49d6a.pdf",
+      "auto_page_type": "ADMISSION",
+      "auto_expected_status": "ACCEPTING_APPLICATION",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 2
+        },
+        "nav_density": 0.241,
+        "len": 7073,
+        "body_len": 6718
+      },
+      "excerpt": "The Chinese Foundation Secondary School \n中華基金中學 \n \nNotes on Application for In Year & Year End Admissions \n \nI. Important Dates \n \nCategory I \n(for those applying to join \nS.1 to S.4 \nin Second Term of SY2026 – 2027) \nCategory II \n(for those applying to join \nS.2 to S.5 \nin First Term of SY2027 – 20",
+      "human_page_type": "ADMISSION",
+      "human_expected_status": "ACCEPTING_APPLICATION",
+      "human_note": "学费表",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 45,
+      "school": "中華基金中學",
+      "url": "https://www.cfss.edu.hk/attachment/upload/files/pdf/S1_admission_FAQ.pdf",
+      "file": "4b8d11c56d354fd6.pdf",
+      "auto_page_type": "ADMISSION",
+      "auto_expected_status": "ACCEPTING_APPLICATION",
+      "signals": {
+        "scores": {
+          "FAQ": 1,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 5
+        },
+        "nav_density": 0.235,
+        "len": 2392,
+        "body_len": 2221
+      },
+      "excerpt": "中一入學申請常見問題 \n1. 上學年共收到多少份中一入學申請？兩輪面試分別面見了多少人？  \n \n上兩學年分別收到約 1300 份申請，競逐 185 個學位。疫情後恢復兩輪實體面試。首輪分為小\n組面見(約四人為一組)部分及個人面見部分。第二輪只有個人面見部分。申請者中分別約有\n85%及 65％獲邀參與第一、二輪面試。 \n \n2. 申請表是否需要父母親身遞交？可否由其他人代辦？  \n \n自上年度起，所有入學申請已改為網上提交，並沒有實體申請選項。 \n \n3. 有沒有給新生的獎學金？  \n \n本校設有「歐陽啟紀念獎學金」，品學兼優的小六學生可於網上申請學位時同時申請。若就\n讀中一時在全港性或以上的",
+      "human_page_type": "FAQ",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "14 条问题解答，典型 FAQ",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 46,
+      "school": "拔萃男書院",
+      "url": "http://www.dbs.edu.hk/",
+      "file": "5a46913e5d24ea5c.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.455,
+        "len": 4962,
+        "body_len": 4624
+      },
+      "excerpt": "Diocesan Boys' School\nDBS\nNews & Circulars\nCalendar\nSchool Profile\nJob Openings\nSitemap\nContact Us\nPrimary Division\nAcademics\nHKDSE Curriculum\nIB\nSubjects Offered\nClass Structure\nExaminations & Assessments\nAcademic Support\nAdmission / 入學\nG7 Admissions Talk 2027-28\nLatest News\nG7 (F1) Admission\nG8 (F",
+      "human_page_type": "IRRELEVANT",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "考试时间表",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 47,
+      "school": "拔萃男書院",
+      "url": "http://www.dbs.edu.hk/index.php?s=admission&m=latestnews",
+      "file": "4b6cfd176b49a4c0.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.371,
+        "len": 3742,
+        "body_len": 3660
+      },
+      "excerpt": "Diocesan Boys' School - Admission / 入學 - Latest News\nDBS\nNews & Circulars\nCalendar\nSchool Profile\nJob Openings\nSitemap\nContact Us\nPrimary Division\nAcademics\nHKDSE Curriculum\nIB\nSubjects Offered\nClass Structure\nExaminations & Assessments\nAcademic Support\nAdmission / 入學\nG7 Admissions Talk 2027-28\nLate",
+      "human_page_type": "ADMISSION",
+      "human_expected_status": "ACCEPTING_APPLICATION",
+      "human_note": "学费分期说明",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 48,
+      "school": "拔萃男書院",
+      "url": "http://www.dbs.edu.hk/index.php?s=admission&m=g7app",
+      "file": "f2e5fb0b9ee08c8d.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.429,
+        "len": 3518,
+        "body_len": 3386
+      },
+      "excerpt": "Diocesan Boys' School - Admission / 入學 - G7 (F1) Admission\nDBS\nNews & Circulars\nCalendar\nSchool Profile\nJob Openings\nSitemap\nContact Us\nPrimary Division\nAcademics\nHKDSE Curriculum\nIB\nSubjects Offered\nClass Structure\nExaminations & Assessments\nAcademic Support\nAdmission / 入學\nG7 Admissions Talk 2027-2",
+      "human_page_type": "ADMISSION",
+      "human_expected_status": "ACCEPTING_APPLICATION",
+      "human_note": "收生计分比重",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 49,
+      "school": "滙基書院(東九龍)",
+      "url": "https://www.uccke.edu.hk/",
+      "file": "25d7fc1f3c877d8f.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.431,
+        "len": 3829,
+        "body_len": 3656
+      },
+      "excerpt": "United Christian College (Kowloon East) – United Christian College (Kowloon East)\nSkip to content\nMenu\nAbout Us\nThe School  >\nWelcome to UCCKE\nVision and Mission\nSchool History\nSchool Theme\nSchool Management & Staff\nApplication of Academic Documents\nSchool Policies\nPlan and Report\nPublications\nConta",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "欢迎页",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 50,
+      "school": "滙基書院(東九龍)",
+      "url": "https://www.uccke.edu.hk/about-us/application-of-academic-documents/",
+      "file": "c40b3f923173d057.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.252,
+        "len": 3056,
+        "body_len": 3056
+      },
+      "excerpt": "Application of Academic Documents – United Christian College (Kowloon East)\nSkip to content\nMenu\nAbout Us\nThe School  >\nWelcome to UCCKE\nVision and Mission\nSchool History\nSchool Theme\nSchool Management & Staff\nApplication of Academic Documents\nSchool Policies\nPlan and Report\nPublications\nContact Us\n",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 51,
+      "school": "滙基書院(東九龍)",
+      "url": "https://www.uccke.edu.hk/admission/",
+      "file": "37a25b66328c6481.html",
+      "auto_page_type": "FAQ",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 1,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.283,
+        "len": 2654,
+        "body_len": 2654
+      },
+      "excerpt": "Admission – United Christian College (Kowloon East)\nSkip to content\nMenu\nAbout Us\nThe School  >\nWelcome to UCCKE\nVision and Mission\nSchool History\nSchool Theme\nSchool Management & Staff\nApplication of Academic Documents\nSchool Policies\nPlan and Report\nPublications\nContact Us\nAdmission\nLearning & Tea",
+      "human_page_type": "FAQ",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 52,
+      "school": "滙基書院(東九龍)",
+      "url": "https://www.uccke.edu.hk/admission/admission-s-1/",
+      "file": "66e7346b85c53c02.html",
+      "auto_page_type": "ADMISSION",
+      "auto_expected_status": "NO_OFFICIAL_CONFIRMATION",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 7
+        },
+        "nav_density": 0.327,
+        "len": 7553,
+        "body_len": 7440
+      },
+      "excerpt": "S.1 Admission – United Christian College (Kowloon East)\nSkip to content\nMenu\nAbout Us\nThe School  >\nWelcome to UCCKE\nVision and Mission\nSchool History\nSchool Theme\nSchool Management & Staff\nApplication of Academic Documents\nSchool Policies\nPlan and Report\nPublications\nContact Us\nAdmission\nLearning &",
+      "human_page_type": "ADMISSION",
+      "human_expected_status": "ACCEPTING_APPLICATION",
+      "human_note": "申请评审准则",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 53,
+      "school": "聖保羅男女中學",
+      "url": "https://www.spcc.edu.hk/",
+      "file": "0b46b55f89ff80ad.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 2,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.387,
+        "len": 3139,
+        "body_len": 3079
+      },
+      "excerpt": "St. Paul's Co-educational College\nSkip to main content\nOpen navigation menu\n110th Anniversary\nPrimary School\neClass\n中\n文\nShare to\nFacebook\nTwitter\nEmail\nAbout\nThe School\nWelcome to SPCC\nVision & Mission\nSchool History\nSchool Profile\nSchool Hymn\nPlans & Reports\nPublications\nCampus\nPeople\nMessage from ",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 54,
+      "school": "聖保羅男女中學",
+      "url": "https://www.spcc.edu.hk/admissions/introduction",
+      "file": "0ef19c473ba84115.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 3,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.408,
+        "len": 4851,
+        "body_len": 4759
+      },
+      "excerpt": "Introduction - Admissions - St. Paul's Co-educational College\nSkip to main content\nOpen navigation menu\n110th Anniversary\nPrimary School\neClass\n中\n文\nShare to\nFacebook\nTwitter\nEmail\nAbout\nThe School\nWelcome to SPCC\nVision & Mission\nSchool History\nSchool Profile\nSchool Hymn\nPlans & Reports\nPublications",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 55,
+      "school": "聖保羅男女中學",
+      "url": "https://www.spcc.edu.hk/admissions/introduction",
+      "file": "0ef19c473ba84115.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 3,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.408,
+        "len": 4851,
+        "body_len": 4759
+      },
+      "excerpt": "Introduction - Admissions - St. Paul's Co-educational College\nSkip to main content\nOpen navigation menu\n110th Anniversary\nPrimary School\neClass\n中\n文\nShare to\nFacebook\nTwitter\nEmail\nAbout\nThe School\nWelcome to SPCC\nVision & Mission\nSchool History\nSchool Profile\nSchool Hymn\nPlans & Reports\nPublications",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 56,
+      "school": "聖保羅男女中學",
+      "url": "https://www.spcc.edu.hk/admissions/local-admissions/secondary/f1",
+      "file": "39324322ef5207ab.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 1,
+          "NAVIGATION": 2,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.412,
+        "len": 4777,
+        "body_len": 4655
+      },
+      "excerpt": "F1 - Secondary - Local Admissions - Admissions - St. Paul's Co-educational College\nSkip to main content\nOpen navigation menu\n110th Anniversary\nPrimary School\neClass\n中\n文\nShare to\nFacebook\nTwitter\nEmail\nAbout\nThe School\nWelcome to SPCC\nVision & Mission\nSchool History\nSchool Profile\nSchool Hymn\nPlans &",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 57,
+      "school": "英皇書院",
+      "url": "https://www.kings.edu.hk/",
+      "file": "e2ae17f3aa9b4889.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 2,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.466,
+        "len": 4920,
+        "body_len": 4816
+      },
+      "excerpt": "King’s College\nSkip to main content\nMain navigation\nSchool Profile\nSchool Promotional Videos\nSchool History\nSMC\nSchool Mission\nSchool Reports & Plans\nPublic Statement\nSchool Calendar\nSchool Curriculum\nSchool Song\nSchool Uniform\nSchool Campus\nLocation\nPublications\nSchool Organisation\nPrincipal's Mess",
+      "human_page_type": "IRRELEVANT",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "校史年表",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 58,
+      "school": "英皇書院",
+      "url": "https://www.kings.edu.hk/en/admission",
+      "file": "73c7eae89a940069.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 2,
+          "HISTORICAL": 0,
+          "ADMISSION": 1
+        },
+        "nav_density": 0.414,
+        "len": 1318,
+        "body_len": 1272
+      },
+      "excerpt": "Admission | King’s College\nSkip to main content\nMain navigation\nSchool Profile\nSchool Promotional Videos\nSchool History\nSMC\nSchool Mission\nSchool Reports & Plans\nPublic Statement\nSchool Calendar\nSchool Curriculum\nSchool Song\nSchool Uniform\nSchool Campus\nLocation\nPublications\nSchool Organisation\nPrin",
+      "human_page_type": "ADMISSION_ANNOUNCEMENT",
+      "human_expected_status": "ACCEPTING_APPLICATION",
+      "human_note": "中一自行收生简介会",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 59,
+      "school": "英皇書院",
+      "url": "https://www.kings.edu.hk/en/node/101",
+      "file": "ba930f9551965bc7.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 2,
+          "HISTORICAL": 0,
+          "ADMISSION": 1
+        },
+        "nav_density": 0.414,
+        "len": 1318,
+        "body_len": 1272
+      },
+      "excerpt": "Admission | King’s College\nSkip to main content\nMain navigation\nSchool Profile\nSchool Promotional Videos\nSchool History\nSMC\nSchool Mission\nSchool Reports & Plans\nPublic Statement\nSchool Calendar\nSchool Curriculum\nSchool Song\nSchool Uniform\nSchool Campus\nLocation\nPublications\nSchool Organisation\nPrin",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 60,
+      "school": "英皇書院同學會小學第二校",
+      "url": "http://www.kcobaps2.edu.hk/",
+      "file": "60ea469fb4254371.html",
+      "auto_page_type": "IRRELEVANT",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.862,
+        "len": 3018,
+        "body_len": 1617
+      },
+      "excerpt": "英皇書院同學會小學第二校 | King's College Old Boy's Association Primary School No.2\n首頁\n網頁地圖\n聯絡我們\neClass\n@kcobaps2\ninstagram\n內聯網\n學校資料\n學校歷史\n辦學宗旨\n校長歡迎辭\n關注事項\n學校設施\n校服儀容\n入學須知\n入學須知\n小一入學文件\n媒體報導\n校訊\n學校設施全景之旅\n管理與組職\n行政架構\n班級及教職員編制\n教師專業發展\n學與教\n學與教特色\n各科資訊\n中文\n英文\n數學\n常識、人文及科學\n普通話\n德育及公民教育\n小學ICT/編程教育\n體育\n視覺藝術\n音樂\n圖書\n資優教育\n資優教育\n推行模式\n「英",
+      "human_page_type": "IRRELEVANT",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 61,
+      "school": "英皇書院同學會小學第二校",
+      "url": "http://www.kcobaps2.edu.hk/tc/application",
+      "file": "285fdfa928565ea8.html",
+      "auto_page_type": "ADMISSION",
+      "auto_expected_status": "CLOSED",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 1,
+          "ADMISSION": 9
+        },
+        "nav_density": 0.831,
+        "len": 2075,
+        "body_len": 1324
+      },
+      "excerpt": "入學須知 | 英皇書院同學會小學第二校\n首頁\n網頁地圖\n聯絡我們\neClass\n@kcobaps2\ninstagram\n內聯網\n學校資料\n學校歷史\n辦學宗旨\n校長歡迎辭\n關注事項\n學校設施\n校服儀容\n入學須知\n入學須知\n小一入學文件\n媒體報導\n校訊\n學校設施全景之旅\n管理與組職\n行政架構\n班級及教職員編制\n教師專業發展\n學與教\n學與教特色\n各科資訊\n中文\n英文\n數學\n常識、人文及科學\n普通話\n德育及公民教育\n小學ICT/編程教育\n體育\n視覺藝術\n音樂\n圖書\n資優教育\n資優教育\n推行模式\n「英二人才庫」計劃\nSTEAM教育\nSTEAM教育\n運算思維教育\n人工智能教育\nSTEAM專訪影片\n藝術教育",
+      "human_page_type": "ADMISSION",
+      "human_expected_status": "CLOSED",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 62,
+      "school": "英皇書院同學會小學第二校",
+      "url": "http://www.kcobaps2.edu.hk/tc/admission",
+      "file": "e30a86e2c81e91a8.html",
+      "auto_page_type": "IRRELEVANT",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.957,
+        "len": 1028,
+        "body_len": 243
+      },
+      "excerpt": "小一入學文件 | 英皇書院同學會小學第二校\n首頁\n網頁地圖\n聯絡我們\neClass\n@kcobaps2\ninstagram\n內聯網\n學校資料\n學校歷史\n辦學宗旨\n校長歡迎辭\n關注事項\n學校設施\n校服儀容\n入學須知\n入學須知\n小一入學文件\n媒體報導\n校訊\n學校設施全景之旅\n管理與組職\n行政架構\n班級及教職員編制\n教師專業發展\n學與教\n學與教特色\n各科資訊\n中文\n英文\n數學\n常識、人文及科學\n普通話\n德育及公民教育\n小學ICT/編程教育\n體育\n視覺藝術\n音樂\n圖書\n資優教育\n資優教育\n推行模式\n「英二人才庫」計劃\nSTEAM教育\nSTEAM教育\n運算思維教育\n人工智能教育\nSTEAM專訪影片\n藝術",
+      "human_page_type": "IRRELEVANT",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 63,
+      "school": "英皇書院同學會小學",
+      "url": "https://www.kcobaps1.edu.hk/",
+      "file": "b14d1c7fa57e62fc.html",
+      "auto_page_type": "IRRELEVANT",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.895,
+        "len": 1252,
+        "body_len": 488
+      },
+      "excerpt": "英皇書院同學會小學 | King's College Old Boys' Association Primary School\n@kcobaps1\n@kcobaps1\n主頁\n學校簡介\n學校資訊\n學校歷史\n我們的願景\n學校設施\n行政架構\n學校特色\n校長的話\n從媒體認識英小\n360度認識英小\n入學及升中派位\n小一入學申請\n申請程序\n小一自行分配學位申請\n插班生申請\n升中派位結果\n校園開放日/同樂日/銜接課程報名\n學校獲獎與成就\n行政長官卓越教學獎\n局長及嘉賓訪校\n電視台到校拍攝\n數字教育卓越中心\n媒體報道一覽表\n學校及教師榮譽\n學與教\n各科資訊\n中文科\n英文科\n數學科\n常識、人文及科學科\n體育科\n",
+      "human_page_type": "IRRELEVANT",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 64,
+      "school": "英皇書院同學會小學",
+      "url": "https://www.kcobaps1.edu.hk/tc/%E7%94%B3%E8%AB%8B%E7%A8%8B%E5%BA%8F",
+      "file": "4ed03ded4af807ce.html",
+      "auto_page_type": "ADMISSION",
+      "auto_expected_status": "NO_OFFICIAL_CONFIRMATION",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 2
+        },
+        "nav_density": 0.919,
+        "len": 1672,
+        "body_len": 593
+      },
+      "excerpt": "申請程序 | 英皇書院同學會小學\n@kcobaps1\n@kcobaps1\n主頁\n學校簡介\n學校資訊\n學校歷史\n我們的願景\n學校設施\n行政架構\n學校特色\n校長的話\n從媒體認識英小\n360度認識英小\n入學及升中派位\n小一入學申請\n申請程序\n小一自行分配學位申請\n插班生申請\n升中派位結果\n校園開放日/同樂日/銜接課程報名\n學校獲獎與成就\n行政長官卓越教學獎\n局長及嘉賓訪校\n電視台到校拍攝\n數字教育卓越中心\n媒體報道一覽表\n學校及教師榮譽\n學與教\n各科資訊\n中文科\n英文科\n數學科\n常識、人文及科學科\n體育科\n音樂科\n視藝科\n普通話科\n人生教育科\n創新科技科\n圖書科\nSTEAM及AI人工智能教育\nSTE",
+      "human_page_type": "ADMISSION",
+      "human_expected_status": "NO_OFFICIAL_CONFIRMATION",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 65,
+      "school": "英皇書院同學會小學",
+      "url": "https://www.kcobaps1.edu.hk/tc/%E6%9C%89%E9%97%9C2027-2028%E5%B9%B4%E5%BA%A6%E5%B0%8F%E4%B8%80%E8%87%AA%E8%A1%8C%E5%88%86%E9%85%8D%E5%AD%B8%E4%BD%8D%E7%94%B3%E8%AB%8B%E4%BA%8B%E5%AE%9C",
+      "file": "bd82ea06eae0400d.html",
+      "auto_page_type": "ADMISSION",
+      "auto_expected_status": "NO_OFFICIAL_CONFIRMATION",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 5
+        },
+        "nav_density": 0.813,
+        "len": 2280,
+        "body_len": 1428
+      },
+      "excerpt": "有關2027-2028年度小一自行分配學位申請事宜 | 英皇書院同學會小學\n@kcobaps1\n@kcobaps1\n主頁\n學校簡介\n學校資訊\n學校歷史\n我們的願景\n學校設施\n行政架構\n學校特色\n校長的話\n從媒體認識英小\n360度認識英小\n入學及升中派位\n小一入學申請\n申請程序\n小一自行分配學位申請\n插班生申請\n升中派位結果\n校園開放日/同樂日/銜接課程報名\n學校獲獎與成就\n行政長官卓越教學獎\n局長及嘉賓訪校\n電視台到校拍攝\n數字教育卓越中心\n媒體報道一覽表\n學校及教師榮譽\n學與教\n各科資訊\n中文科\n英文科\n數學科\n常識、人文及科學科\n體育科\n音樂科\n視藝科\n普通話科\n人生教育科\n創新科技科\n圖",
+      "human_page_type": "ADMISSION",
+      "human_expected_status": "NO_OFFICIAL_CONFIRMATION",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 66,
+      "school": "英皇書院同學會小學",
+      "url": "https://www.kcobaps1.edu.hk/tc/%E6%8F%92%E7%8F%AD%E7%94%9F%E7%94%B3%E8%AB%8B%C2%A0",
+      "file": "a2752984aa0c6689.html",
+      "auto_page_type": "ADMISSION",
+      "auto_expected_status": "ACCEPTING_APPLICATION",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 3
+        },
+        "nav_density": 0.919,
+        "len": 1018,
+        "body_len": 328
+      },
+      "excerpt": "插班生申請  | 英皇書院同學會小學\n@kcobaps1\n@kcobaps1\n主頁\n學校簡介\n學校資訊\n學校歷史\n我們的願景\n學校設施\n行政架構\n學校特色\n校長的話\n從媒體認識英小\n360度認識英小\n入學及升中派位\n小一入學申請\n申請程序\n小一自行分配學位申請\n插班生申請\n升中派位結果\n校園開放日/同樂日/銜接課程報名\n學校獲獎與成就\n行政長官卓越教學獎\n局長及嘉賓訪校\n電視台到校拍攝\n數字教育卓越中心\n媒體報道一覽表\n學校及教師榮譽\n學與教\n各科資訊\n中文科\n英文科\n數學科\n常識、人文及科學科\n體育科\n音樂科\n視藝科\n普通話科\n人生教育科\n創新科技科\n圖書科\nSTEAM及AI人工智能教育\nS",
+      "human_page_type": "ADMISSION",
+      "human_expected_status": "ACCEPTING_APPLICATION",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 67,
+      "school": "英皇書院同學會小學第二校",
+      "url": "http://www.kcobaps2.edu.hk/",
+      "file": "466e7512a8115980.html",
+      "auto_page_type": "IRRELEVANT",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.862,
+        "len": 3018,
+        "body_len": 1617
+      },
+      "excerpt": "英皇書院同學會小學第二校 | King's College Old Boy's Association Primary School No.2\n首頁\n網頁地圖\n聯絡我們\neClass\n@kcobaps2\ninstagram\n內聯網\n學校資料\n學校歷史\n辦學宗旨\n校長歡迎辭\n關注事項\n學校設施\n校服儀容\n入學須知\n入學須知\n小一入學文件\n媒體報導\n校訊\n學校設施全景之旅\n管理與組職\n行政架構\n班級及教職員編制\n教師專業發展\n學與教\n學與教特色\n各科資訊\n中文\n英文\n數學\n常識、人文及科學\n普通話\n德育及公民教育\n小學ICT/編程教育\n體育\n視覺藝術\n音樂\n圖書\n資優教育\n資優教育\n推行模式\n「英",
+      "human_page_type": "IRRELEVANT",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 68,
+      "school": "英皇書院同學會小學第二校",
+      "url": "http://www.kcobaps2.edu.hk/tc/application",
+      "file": "9c261b0f502f0b53.html",
+      "auto_page_type": "ADMISSION",
+      "auto_expected_status": "CLOSED",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 1,
+          "ADMISSION": 9
+        },
+        "nav_density": 0.831,
+        "len": 2075,
+        "body_len": 1324
+      },
+      "excerpt": "入學須知 | 英皇書院同學會小學第二校\n首頁\n網頁地圖\n聯絡我們\neClass\n@kcobaps2\ninstagram\n內聯網\n學校資料\n學校歷史\n辦學宗旨\n校長歡迎辭\n關注事項\n學校設施\n校服儀容\n入學須知\n入學須知\n小一入學文件\n媒體報導\n校訊\n學校設施全景之旅\n管理與組職\n行政架構\n班級及教職員編制\n教師專業發展\n學與教\n學與教特色\n各科資訊\n中文\n英文\n數學\n常識、人文及科學\n普通話\n德育及公民教育\n小學ICT/編程教育\n體育\n視覺藝術\n音樂\n圖書\n資優教育\n資優教育\n推行模式\n「英二人才庫」計劃\nSTEAM教育\nSTEAM教育\n運算思維教育\n人工智能教育\nSTEAM專訪影片\n藝術教育",
+      "human_page_type": "ADMISSION",
+      "human_expected_status": "CLOSED",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 69,
+      "school": "英皇書院同學會小學第二校",
+      "url": "http://www.kcobaps2.edu.hk/tc/admission",
+      "file": "bfb7b9f2ce2f7b33.html",
+      "auto_page_type": "IRRELEVANT",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.957,
+        "len": 1028,
+        "body_len": 243
+      },
+      "excerpt": "小一入學文件 | 英皇書院同學會小學第二校\n首頁\n網頁地圖\n聯絡我們\neClass\n@kcobaps2\ninstagram\n內聯網\n學校資料\n學校歷史\n辦學宗旨\n校長歡迎辭\n關注事項\n學校設施\n校服儀容\n入學須知\n入學須知\n小一入學文件\n媒體報導\n校訊\n學校設施全景之旅\n管理與組職\n行政架構\n班級及教職員編制\n教師專業發展\n學與教\n學與教特色\n各科資訊\n中文\n英文\n數學\n常識、人文及科學\n普通話\n德育及公民教育\n小學ICT/編程教育\n體育\n視覺藝術\n音樂\n圖書\n資優教育\n資優教育\n推行模式\n「英二人才庫」計劃\nSTEAM教育\nSTEAM教育\n運算思維教育\n人工智能教育\nSTEAM專訪影片\n藝術",
+      "human_page_type": "IRRELEVANT",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 70,
+      "school": "英皇書院同學會小學",
+      "url": "https://www.kcobaps1.edu.hk/",
+      "file": "898fe120f40e4026.html",
+      "auto_page_type": "IRRELEVANT",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.895,
+        "len": 1252,
+        "body_len": 488
+      },
+      "excerpt": "英皇書院同學會小學 | King's College Old Boys' Association Primary School\n@kcobaps1\n@kcobaps1\n主頁\n學校簡介\n學校資訊\n學校歷史\n我們的願景\n學校設施\n行政架構\n學校特色\n校長的話\n從媒體認識英小\n360度認識英小\n入學及升中派位\n小一入學申請\n申請程序\n小一自行分配學位申請\n插班生申請\n升中派位結果\n校園開放日/同樂日/銜接課程報名\n學校獲獎與成就\n行政長官卓越教學獎\n局長及嘉賓訪校\n電視台到校拍攝\n數字教育卓越中心\n媒體報道一覽表\n學校及教師榮譽\n學與教\n各科資訊\n中文科\n英文科\n數學科\n常識、人文及科學科\n體育科\n",
+      "human_page_type": "IRRELEVANT",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 71,
+      "school": "英皇書院同學會小學",
+      "url": "https://www.kcobaps1.edu.hk/tc/%E7%94%B3%E8%AB%8B%E7%A8%8B%E5%BA%8F",
+      "file": "f8ece74f6078083c.html",
+      "auto_page_type": "ADMISSION",
+      "auto_expected_status": "NO_OFFICIAL_CONFIRMATION",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 2
+        },
+        "nav_density": 0.919,
+        "len": 1672,
+        "body_len": 593
+      },
+      "excerpt": "申請程序 | 英皇書院同學會小學\n@kcobaps1\n@kcobaps1\n主頁\n學校簡介\n學校資訊\n學校歷史\n我們的願景\n學校設施\n行政架構\n學校特色\n校長的話\n從媒體認識英小\n360度認識英小\n入學及升中派位\n小一入學申請\n申請程序\n小一自行分配學位申請\n插班生申請\n升中派位結果\n校園開放日/同樂日/銜接課程報名\n學校獲獎與成就\n行政長官卓越教學獎\n局長及嘉賓訪校\n電視台到校拍攝\n數字教育卓越中心\n媒體報道一覽表\n學校及教師榮譽\n學與教\n各科資訊\n中文科\n英文科\n數學科\n常識、人文及科學科\n體育科\n音樂科\n視藝科\n普通話科\n人生教育科\n創新科技科\n圖書科\nSTEAM及AI人工智能教育\nSTE",
+      "human_page_type": "ADMISSION",
+      "human_expected_status": "NO_OFFICIAL_CONFIRMATION",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 72,
+      "school": "英皇書院同學會小學",
+      "url": "https://www.kcobaps1.edu.hk/tc/%E6%9C%89%E9%97%9C2027-2028%E5%B9%B4%E5%BA%A6%E5%B0%8F%E4%B8%80%E8%87%AA%E8%A1%8C%E5%88%86%E9%85%8D%E5%AD%B8%E4%BD%8D%E7%94%B3%E8%AB%8B%E4%BA%8B%E5%AE%9C",
+      "file": "01ab07af798bebb6.html",
+      "auto_page_type": "ADMISSION",
+      "auto_expected_status": "NO_OFFICIAL_CONFIRMATION",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 5
+        },
+        "nav_density": 0.813,
+        "len": 2280,
+        "body_len": 1428
+      },
+      "excerpt": "有關2027-2028年度小一自行分配學位申請事宜 | 英皇書院同學會小學\n@kcobaps1\n@kcobaps1\n主頁\n學校簡介\n學校資訊\n學校歷史\n我們的願景\n學校設施\n行政架構\n學校特色\n校長的話\n從媒體認識英小\n360度認識英小\n入學及升中派位\n小一入學申請\n申請程序\n小一自行分配學位申請\n插班生申請\n升中派位結果\n校園開放日/同樂日/銜接課程報名\n學校獲獎與成就\n行政長官卓越教學獎\n局長及嘉賓訪校\n電視台到校拍攝\n數字教育卓越中心\n媒體報道一覽表\n學校及教師榮譽\n學與教\n各科資訊\n中文科\n英文科\n數學科\n常識、人文及科學科\n體育科\n音樂科\n視藝科\n普通話科\n人生教育科\n創新科技科\n圖",
+      "human_page_type": "ADMISSION",
+      "human_expected_status": "NO_OFFICIAL_CONFIRMATION",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 73,
+      "school": "英皇書院同學會小學",
+      "url": "https://www.kcobaps1.edu.hk/tc/%E6%8F%92%E7%8F%AD%E7%94%9F%E7%94%B3%E8%AB%8B%C2%A0",
+      "file": "0e862038021c431b.html",
+      "auto_page_type": "ADMISSION",
+      "auto_expected_status": "ACCEPTING_APPLICATION",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 3
+        },
+        "nav_density": 0.919,
+        "len": 1018,
+        "body_len": 328
+      },
+      "excerpt": "插班生申請  | 英皇書院同學會小學\n@kcobaps1\n@kcobaps1\n主頁\n學校簡介\n學校資訊\n學校歷史\n我們的願景\n學校設施\n行政架構\n學校特色\n校長的話\n從媒體認識英小\n360度認識英小\n入學及升中派位\n小一入學申請\n申請程序\n小一自行分配學位申請\n插班生申請\n升中派位結果\n校園開放日/同樂日/銜接課程報名\n學校獲獎與成就\n行政長官卓越教學獎\n局長及嘉賓訪校\n電視台到校拍攝\n數字教育卓越中心\n媒體報道一覽表\n學校及教師榮譽\n學與教\n各科資訊\n中文科\n英文科\n數學科\n常識、人文及科學科\n體育科\n音樂科\n視藝科\n普通話科\n人生教育科\n創新科技科\n圖書科\nSTEAM及AI人工智能教育\nS",
+      "human_page_type": "ADMISSION",
+      "human_expected_status": "ACCEPTING_APPLICATION",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 74,
+      "school": "喇沙小學",
+      "url": "https://www.la-salle.edu.hk/en/index.php",
+      "file": "4d992c5274d35722.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 2,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.449,
+        "len": 1656,
+        "body_len": 1560
+      },
+      "excerpt": "La Salle Primary School\nGoogle Classroom\nAbout Us\nWelcome\nOur Profile\nOur History\nSchool Plans & Reports\nAdministration\nThe Incorporated Management Committee\nOur Staff\nParent-Teacher Association\nAdmissions\nGuidelines for Handling School Complaints\nStudent Life\nCurriculum\nCurriculum Overview\nChinese ",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 75,
+      "school": "喇沙小學",
+      "url": "https://www.la-salle.edu.hk/en/subpage.php?cat=2&sub_cat_id=16",
+      "file": "81695575951b13b9.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 2,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.386,
+        "len": 2129,
+        "body_len": 2061
+      },
+      "excerpt": "La Salle Primary School\nGoogle Classroom\nAbout Us\nWelcome\nOur Profile\nOur History\nSchool Plans & Reports\nAdministration\nThe Incorporated Management Committee\nOur Staff\nParent-Teacher Association\nAdmissions\nGuidelines for Handling School Complaints\nStudent Life\nCurriculum\nCurriculum Overview\nChinese ",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 76,
+      "school": "聖保羅男女中學附屬小學",
+      "url": "https://www.spcc.edu.hk/",
+      "file": "0b46b55f89ff80ad.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 2,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.387,
+        "len": 3139,
+        "body_len": 3079
+      },
+      "excerpt": "St. Paul's Co-educational College\nSkip to main content\nOpen navigation menu\n110th Anniversary\nPrimary School\neClass\n中\n文\nShare to\nFacebook\nTwitter\nEmail\nAbout\nThe School\nWelcome to SPCC\nVision & Mission\nSchool History\nSchool Profile\nSchool Hymn\nPlans & Reports\nPublications\nCampus\nPeople\nMessage from ",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 77,
+      "school": "聖保羅男女中學附屬小學",
+      "url": "https://www.spcc.edu.hk/admissions/introduction",
+      "file": "0ef19c473ba84115.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 3,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.408,
+        "len": 4851,
+        "body_len": 4759
+      },
+      "excerpt": "Introduction - Admissions - St. Paul's Co-educational College\nSkip to main content\nOpen navigation menu\n110th Anniversary\nPrimary School\neClass\n中\n文\nShare to\nFacebook\nTwitter\nEmail\nAbout\nThe School\nWelcome to SPCC\nVision & Mission\nSchool History\nSchool Profile\nSchool Hymn\nPlans & Reports\nPublications",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 78,
+      "school": "聖保羅男女中學附屬小學",
+      "url": "https://www.spcc.edu.hk/admissions/introduction",
+      "file": "0ef19c473ba84115.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 3,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.408,
+        "len": 4851,
+        "body_len": 4759
+      },
+      "excerpt": "Introduction - Admissions - St. Paul's Co-educational College\nSkip to main content\nOpen navigation menu\n110th Anniversary\nPrimary School\neClass\n中\n文\nShare to\nFacebook\nTwitter\nEmail\nAbout\nThe School\nWelcome to SPCC\nVision & Mission\nSchool History\nSchool Profile\nSchool Hymn\nPlans & Reports\nPublications",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 79,
+      "school": "聖保羅男女中學附屬小學",
+      "url": "https://www.spcc.edu.hk/admissions/local-admissions/secondary/f1",
+      "file": "39324322ef5207ab.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 1,
+          "NAVIGATION": 2,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.412,
+        "len": 4777,
+        "body_len": 4655
+      },
+      "excerpt": "F1 - Secondary - Local Admissions - Admissions - St. Paul's Co-educational College\nSkip to main content\nOpen navigation menu\n110th Anniversary\nPrimary School\neClass\n中\n文\nShare to\nFacebook\nTwitter\nEmail\nAbout\nThe School\nWelcome to SPCC\nVision & Mission\nSchool History\nSchool Profile\nSchool Hymn\nPlans &",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 80,
+      "school": "拔萃男書院",
+      "url": "https://www.dbspd.edu.hk/",
+      "file": "bf2a30be7a6f8f5c.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.479,
+        "len": 5143,
+        "body_len": 4909
+      },
+      "excerpt": "Recent News |  Diocesan Boys' School Primary Division 拔萃男書院附屬小學\nSkip to main content\nMain menu\nToggle sub-menu\nAbout\nSchool Vision\nSchool Mission\nIntroduction\nFacilities\nHouses\nSchool Badge\nSchool Hymn\nRecruitment\nSite Map\nContact Us\nDBS SD\nAdministration\nSchool Committee\nWorking Committees\nStaff De",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 81,
+      "school": "拔萃男書院",
+      "url": "https://www.dbspd.edu.hk/admission-news",
+      "file": "238bd8bb4cda68d4.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.508,
+        "len": 1371,
+        "body_len": 1173
+      },
+      "excerpt": "Latest News |  Diocesan Boys' School Primary Division 拔萃男書院附屬小學\nSkip to main content\nMain menu\nToggle sub-menu\nAbout\nSchool Vision\nSchool Mission\nIntroduction\nFacilities\nHouses\nSchool Badge\nSchool Hymn\nRecruitment\nSite Map\nContact Us\nDBS SD\nAdministration\nSchool Committee\nWorking Committees\nStaff De",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 82,
+      "school": "拔萃男書院",
+      "url": "https://www.dbspd.edu.hk/g1-admission",
+      "file": "a52f66bfd0d8b038.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.717,
+        "len": 4741,
+        "body_len": 3883
+      },
+      "excerpt": "G.1 Admission 小一入學資訊 |  Diocesan Boys' School Primary Division 拔萃男書院附屬小學\nSkip to main content\nMain menu\nToggle sub-menu\nAbout\nSchool Vision\nSchool Mission\nIntroduction\nFacilities\nHouses\nSchool Badge\nSchool Hymn\nRecruitment\nSite Map\nContact Us\nDBS SD\nAdministration\nSchool Committee\nWorking Committees",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 83,
+      "school": "拔萃男書院",
+      "url": "https://www.dbspd.edu.hk/g2-6-admission",
+      "file": "028e369aa4261834.html",
+      "auto_page_type": "ADMISSION",
+      "auto_expected_status": "NO_OFFICIAL_CONFIRMATION",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 2
+        },
+        "nav_density": 0.605,
+        "len": 1485,
+        "body_len": 1258
+      },
+      "excerpt": "G.2-6 Admission 小二至小六入學資訊 |  Diocesan Boys' School Primary Division 拔萃男書院附屬小學\nSkip to main content\nMain menu\nToggle sub-menu\nAbout\nSchool Vision\nSchool Mission\nIntroduction\nFacilities\nHouses\nSchool Badge\nSchool Hymn\nRecruitment\nSite Map\nContact Us\nDBS SD\nAdministration\nSchool Committee\nWorking Commi",
+      "human_page_type": "ADMISSION",
+      "human_expected_status": "NO_OFFICIAL_CONFIRMATION",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 84,
+      "school": "香港華仁書院",
+      "url": "https://web.wahyan.edu.hk/",
+      "file": "e52f84db77c5aa7d.html",
+      "auto_page_type": "IRRELEVANT",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.37,
+        "len": 5195,
+        "body_len": 5099
+      },
+      "excerpt": "Homepage - Wah Yan College, Hong Kong\nSkip to content\nToggle Navigation\nCOLLEGE\nCOLLEGE\nVisions & Missions\nSchool Motto\nSponsoring Body\nHeritage\nSchool Song\nSchool Prayer\nOur Campus\nPEOPLE\nPEOPLE\nIncorporated Management Committee\nPrincipal’s Welcome\nOur Companions\nWhat makes a Wahyanite?\nLEARNING\nLE",
+      "human_page_type": "IRRELEVANT",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 85,
+      "school": "香港華仁書院",
+      "url": "https://web.wahyan.edu.hk/admissions/",
+      "file": "b0af78c72fc4b209.html",
+      "auto_page_type": "IRRELEVANT",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.342,
+        "len": 7249,
+        "body_len": 7153
+      },
+      "excerpt": "Admissions - Wah Yan College, Hong Kong\nSkip to content\nToggle Navigation\nCOLLEGE\nCOLLEGE\nVisions & Missions\nSchool Motto\nSponsoring Body\nHeritage\nSchool Song\nSchool Prayer\nOur Campus\nPEOPLE\nPEOPLE\nIncorporated Management Committee\nPrincipal’s Welcome\nOur Companions\nWhat makes a Wahyanite?\nLEARNING\n",
+      "human_page_type": "IRRELEVANT",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 86,
+      "school": "香港華仁書院",
+      "url": "https://web.wahyan.edu.hk/admissions/#form-one-admissions",
+      "file": "b0af78c72fc4b209.html",
+      "auto_page_type": "IRRELEVANT",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.342,
+        "len": 7249,
+        "body_len": 7153
+      },
+      "excerpt": "Admissions - Wah Yan College, Hong Kong\nSkip to content\nToggle Navigation\nCOLLEGE\nCOLLEGE\nVisions & Missions\nSchool Motto\nSponsoring Body\nHeritage\nSchool Song\nSchool Prayer\nOur Campus\nPEOPLE\nPEOPLE\nIncorporated Management Committee\nPrincipal’s Welcome\nOur Companions\nWhat makes a Wahyanite?\nLEARNING\n",
+      "human_page_type": "IRRELEVANT",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 87,
+      "school": "嘉諾撒聖瑪利書院",
+      "url": "http://www.smcc.hk/",
+      "file": "51359cfbe97d9791.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.184,
+        "len": 988,
+        "body_len": 988
+      },
+      "excerpt": "St. Mary's Canossian College\nST. MARY'S CANOSSIAN COLLEGE\nHome\nThe College\nSchool Information\nSchool Vision & Mission\nSchool Song\nSchool Structure\nSchool History\nAdministration\nSchool Plans & Reports\nHealthy School Policy\nContingency Plan\nSchool Calendar\nAnnouncements\nAcademic\nLanguage Policy\nSubjec",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 88,
+      "school": "嘉諾撒聖瑪利書院",
+      "url": "http://www.smcc.hk/template?series=14",
+      "file": "e53089155cb6ccc8.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.244,
+        "len": 2502,
+        "body_len": 2464
+      },
+      "excerpt": "St. Mary's Canossian College - Admission\nST. MARY'S CANOSSIAN COLLEGE\nHome\nThe College\nSchool Information\nSchool Vision & Mission\nSchool Song\nSchool Structure\nSchool History\nAdministration\nSchool Plans & Reports\nHealthy School Policy\nContingency Plan\nSchool Calendar\nAnnouncements\nAcademic\nLanguage P",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 89,
+      "school": "嘉諾撒聖瑪利書院",
+      "url": "http://www.smcc.hk/template?series=14&article=852",
+      "file": "9fd7a3fba54c880b.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.179,
+        "len": 1784,
+        "body_len": 1746
+      },
+      "excerpt": "St. Mary's Canossian College - Admission\nST. MARY'S CANOSSIAN COLLEGE\nHome\nThe College\nSchool Information\nSchool Vision & Mission\nSchool Song\nSchool Structure\nSchool History\nAdministration\nSchool Plans & Reports\nHealthy School Policy\nContingency Plan\nSchool Calendar\nAnnouncements\nAcademic\nLanguage P",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 90,
+      "school": "嘉諾撒聖瑪利書院",
+      "url": "http://www.smcc.hk/template?series=14&article=1039",
+      "file": "e53089155cb6ccc8.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.244,
+        "len": 2502,
+        "body_len": 2464
+      },
+      "excerpt": "St. Mary's Canossian College - Admission\nST. MARY'S CANOSSIAN COLLEGE\nHome\nThe College\nSchool Information\nSchool Vision & Mission\nSchool Song\nSchool Structure\nSchool History\nAdministration\nSchool Plans & Reports\nHealthy School Policy\nContingency Plan\nSchool Calendar\nAnnouncements\nAcademic\nLanguage P",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 91,
+      "school": "中華基金中學",
+      "url": "https://www.cfss.edu.hk/en/",
+      "file": "5364874bbb9e9602.html",
+      "auto_page_type": "FAQ",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 1,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.441,
+        "len": 3285,
+        "body_len": 3226
+      },
+      "excerpt": "CFSS\n繁\nEng\nSchool Profile\nVision, Mission, and Objectives\nSchool Management Committee\nCharacteristics of School\nClass Structure\nMeet Our Team\nQualifications\nSchool Heads\nCFSS Key Learning Areas 2026-2027\nFees\nSchool Uniform\nSchool Song\nPTA\nConstitution (Chinese Only)\nCommittee List\nContact Us\nLearni",
+      "human_page_type": "FAQ",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 92,
+      "school": "中華基金中學",
+      "url": "https://www.cfss.edu.hk/attachment/upload/files/Website/Adminission/S1_AdmissionProcedures_2728%20for%20website_v1a.pdf",
+      "file": "1a512fe648653cc7.pdf",
+      "auto_page_type": "ADMISSION",
+      "auto_expected_status": "NO_OFFICIAL_CONFIRMATION",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 2
+        },
+        "nav_density": 0.015,
+        "len": 4450,
+        "body_len": 4310
+      },
+      "excerpt": "中華基金中學 \nThe Chinese Foundation Secondary School \n \n2027/28 學年中一收生程序 \nProcedures for Secondary 1 Admission 2027/28 \n \n \n收生程序概述 Overview of Admission Procedures \n本校全面自行收取中一新生，不參加教育局的統一派位。所有2026/27 小六學生均可申請入讀本校，網上申請\n表可按此連結，申請流程如下： \nThe School directly admits all Second ary 1 students and does not parti",
+      "human_page_type": "ADMISSION_ANNOUNCEMENT",
+      "human_expected_status": "CLOSED",
+      "human_note": "同 ann43",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 93,
+      "school": "中華基金中學",
+      "url": "https://www.cfss.edu.hk/attachment/upload/files/Website/Adminission/Notes%20on%20Application%20for%20In%20Year%20%20Year%20End%20Admissions(30OCT).pdf",
+      "file": "89fbc4cea8d49d6a.pdf",
+      "auto_page_type": "ADMISSION",
+      "auto_expected_status": "ACCEPTING_APPLICATION",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 2
+        },
+        "nav_density": 0.241,
+        "len": 7073,
+        "body_len": 6718
+      },
+      "excerpt": "The Chinese Foundation Secondary School \n中華基金中學 \n \nNotes on Application for In Year & Year End Admissions \n \nI. Important Dates \n \nCategory I \n(for those applying to join \nS.1 to S.4 \nin Second Term of SY2026 – 2027) \nCategory II \n(for those applying to join \nS.2 to S.5 \nin First Term of SY2027 – 20",
+      "human_page_type": "ADMISSION",
+      "human_expected_status": "ACCEPTING_APPLICATION",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 94,
+      "school": "中華基金中學",
+      "url": "https://www.cfss.edu.hk/attachment/upload/files/pdf/S1_admission_FAQ.pdf",
+      "file": "4b8d11c56d354fd6.pdf",
+      "auto_page_type": "ADMISSION",
+      "auto_expected_status": "ACCEPTING_APPLICATION",
+      "signals": {
+        "scores": {
+          "FAQ": 1,
+          "NAVIGATION": 0,
+          "HISTORICAL": 0,
+          "ADMISSION": 5
+        },
+        "nav_density": 0.235,
+        "len": 2392,
+        "body_len": 2221
+      },
+      "excerpt": "中一入學申請常見問題 \n1. 上學年共收到多少份中一入學申請？兩輪面試分別面見了多少人？  \n \n上兩學年分別收到約 1300 份申請，競逐 185 個學位。疫情後恢復兩輪實體面試。首輪分為小\n組面見(約四人為一組)部分及個人面見部分。第二輪只有個人面見部分。申請者中分別約有\n85%及 65％獲邀參與第一、二輪面試。 \n \n2. 申請表是否需要父母親身遞交？可否由其他人代辦？  \n \n自上年度起，所有入學申請已改為網上提交，並沒有實體申請選項。 \n \n3. 有沒有給新生的獎學金？  \n \n本校設有「歐陽啟紀念獎學金」，品學兼優的小六學生可於網上申請學位時同時申請。若就\n讀中一時在全港性或以上的",
+      "human_page_type": "FAQ",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "同 ann45",
+      "human_reviewed": true
+    },
+    {
+      "ann_id": 95,
+      "school": "拔萃男書院",
+      "url": "http://www.dbs.edu.hk/",
+      "file": "6a70f1242d250d45.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.455,
+        "len": 4962,
+        "body_len": 4624
+      },
+      "excerpt": "Diocesan Boys' School\nDBS\nNews & Circulars\nCalendar\nSchool Profile\nJob Openings\nSitemap\nContact Us\nPrimary Division\nAcademics\nHKDSE Curriculum\nIB\nSubjects Offered\nClass Structure\nExaminations & Assessments\nAcademic Support\nAdmission / 入學\nG7 Admissions Talk 2027-28\nLatest News\nG7 (F1) Admission\nG8 (F",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 96,
+      "school": "拔萃男書院",
+      "url": "http://www.dbs.edu.hk/index.php?s=admission&m=latestnews",
+      "file": "4b6cfd176b49a4c0.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.371,
+        "len": 3742,
+        "body_len": 3660
+      },
+      "excerpt": "Diocesan Boys' School - Admission / 入學 - Latest News\nDBS\nNews & Circulars\nCalendar\nSchool Profile\nJob Openings\nSitemap\nContact Us\nPrimary Division\nAcademics\nHKDSE Curriculum\nIB\nSubjects Offered\nClass Structure\nExaminations & Assessments\nAcademic Support\nAdmission / 入學\nG7 Admissions Talk 2027-28\nLate",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    },
+    {
+      "ann_id": 97,
+      "school": "拔萃男書院",
+      "url": "http://www.dbs.edu.hk/index.php?s=admission&m=g7app",
+      "file": "f2e5fb0b9ee08c8d.html",
+      "auto_page_type": "NAVIGATION",
+      "auto_expected_status": "UNKNOWN",
+      "signals": {
+        "scores": {
+          "FAQ": 0,
+          "NAVIGATION": 1,
+          "HISTORICAL": 0,
+          "ADMISSION": 0
+        },
+        "nav_density": 0.429,
+        "len": 3518,
+        "body_len": 3386
+      },
+      "excerpt": "Diocesan Boys' School - Admission / 入學 - G7 (F1) Admission\nDBS\nNews & Circulars\nCalendar\nSchool Profile\nJob Openings\nSitemap\nContact Us\nPrimary Division\nAcademics\nHKDSE Curriculum\nIB\nSubjects Offered\nClass Structure\nExaminations & Assessments\nAcademic Support\nAdmission / 入學\nG7 Admissions Talk 2027-2",
+      "human_page_type": "NAVIGATION",
+      "human_expected_status": "UNKNOWN",
+      "human_note": "沿用自动分类（未逐条人工改写）",
+      "human_reviewed": false
+    }
+  ]
+}
