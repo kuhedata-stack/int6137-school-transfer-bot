@@ -218,9 +218,12 @@ def now_iso() -> str:
 def connect(db_path: Path | str | None = None) -> sqlite3.Connection:
     path = Path(db_path) if db_path else DB_PATH
     path.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(path)
+    # busy_timeout 给足并发写入的等待窗口：批量扩容用线程池并发写库，
+    # 默认 5 秒会频繁 database is locked。30 秒足够排队，且不会无限等待。
+    conn = sqlite3.connect(path, timeout=30.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys=ON")
+    conn.execute("PRAGMA busy_timeout=30000")
     return conn
 
 

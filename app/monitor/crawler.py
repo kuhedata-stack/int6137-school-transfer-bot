@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import socket
 import json
 import re
@@ -84,6 +85,11 @@ def extract_admission_links(html: str, base_url: str, limit: int = 15) -> list[d
 
 def sha256(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
+
+
+# 单校抓取的时间预算（秒）。扩容到上千所时，个别死站可能卡住整批；
+# 超预算即放弃该校、记录 BUDGET_EXCEEDED，不拖累整体进度。
+SCHOOL_BUDGET_S = float(os.environ.get("INT6137_SCHOOL_BUDGET_S", "60"))
 
 
 def fetch(url: str, timeout: int = 20) -> dict:
@@ -194,12 +200,13 @@ def record_crawl(run_id: str, school_id: int, url: str, started: str, **kw) -> i
     with session() as conn:
         cur = conn.execute(
             """INSERT INTO crawl_log
-               (run_id,school_id,url,started_at,finished_at,http_status,elapsed_ms,bytes,
-                outcome,failure_reason,user_agent)
-               VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
+               (run_id,school_id,url,started_at,finished_at,http_status,elapsed_ms,
+                request_ms,bytes,outcome,failure_reason,user_agent)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""",
             (
                 run_id, school_id, url, started, kw.get("finished_at"),
-                kw.get("http_status"), kw.get("elapsed_ms"), kw.get("bytes"),
+                kw.get("http_status"), kw.get("elapsed_ms"),
+                kw.get("request_ms"), kw.get("bytes"),
                 kw.get("outcome"), kw.get("failure_reason"), USER_AGENT,
             ),
         )
@@ -285,8 +292,10 @@ def monitor_school(school: dict, run_id: str, max_pages: int = 3, force: bool = 
 
     if not resp["ok"]:
         cid = record_crawl(run_id, sid, base, start, finished_at=now_iso(),
-                           elapsed_ms=elapsed, outcome="failed",
-                           failure_reason=resp["error"])
+                           elapsed_ms=elapsed,
+                           request_ms=(resp.get("request_ms")
+                                       if isinstance(resp.get("request_ms"), int) else None),
+                           outcome="failed", failure_reason=resp["error"])
         result["errors"].append(resp["error"])
         return result
 
@@ -315,6 +324,7 @@ def monitor_school(school: dict, run_id: str, max_pages: int = 3, force: bool = 
                                                         finished_at=now_iso(),
                                                         http_status=resp["status"],
                                                         elapsed_ms=elapsed,
+                                                        request_ms=resp.get("request_ms"),
                                                         bytes=len(content),
                                                         outcome="ok_new"),
                                     resp.get("last_modified"), resp.get("etag"))
