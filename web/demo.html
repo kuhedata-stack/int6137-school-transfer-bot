@@ -66,12 +66,15 @@
     <div class="row">
       <input type="text" id="q" placeholder="例如：九龙城小学有插班位吗？">
       <button onclick="ask()">查询</button>
+      <button onclick="newSession()" title="清空上下文，开始新对话">新对话</button>
     </div>
     <div class="row examples" style="margin-top:10px">
       <button onclick="fill('九龙城小学有插班位吗？')">九龙城小学有插班位吗</button>
       <button onclick="fill('沙田区中学中二插班')">沙田区中学中二插班</button>
       <button onclick="fill('拔萃男书院 P3 插班')">拔萃男书院 P3 插班</button>
       <button onclick="fill('边度有插班位？')">边度有插班位（模糊）</button>
+      <button onclick="fill('那沙田呢？')">那沙田呢（追问）</button>
+      <button onclick="fill('有電話嗎？')">有電話嗎（追问）</button>
     </div>
     <pre id="answer">等待提问…</pre>
   </div>
@@ -123,14 +126,27 @@ async function health(){
   }
 }
 
+// 会话保持：多轮追问（「那沙田呢？」「有電話嗎？」）需要复用同一 session_id，
+// 否则每问一句都变成新的对话，上下文无法继承。
+let SESSION_ID=null;
+
+function newSession(){
+  SESSION_ID=null;
+  const el=document.getElementById('answer');
+  if(el) el.textContent='已开启新对话，上一轮条件不再沿用。';
+}
+
 async function ask(){
   const q=document.getElementById('q').value.trim();
   if(!q)return;
   const el=document.getElementById('answer');
   el.textContent='查询中…';
   try{
+    const body={question:q};
+    if(SESSION_ID) body.session_id=SESSION_ID;
     const d=await j('/chat',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({question:q})});
+      body:JSON.stringify(body)});
+    if(d.session_id) SESSION_ID=d.session_id;
     el.textContent=(d.answer||'')+'\n\n───\n命中结果数：'+d.result_count+
       '\n意图解析：'+JSON.stringify(d.intent);
   }catch(e){el.textContent='错误：'+e;}
