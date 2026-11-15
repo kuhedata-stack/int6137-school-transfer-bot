@@ -45,7 +45,7 @@
         "PASS": 10
       }
     },
-    "executed_at": "2026-11-15T21:08:39+08:00"
+    "executed_at": "2026-11-15T22:34:27+08:00"
   },
   "cases": [
     {
@@ -58,7 +58,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T01.json",
-      "executed_at": "2026-11-15T21:08:21+08:00"
+      "executed_at": "2026-11-15T22:34:04+08:00"
     },
     {
       "case_id": "T02",
@@ -70,7 +70,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T02.json",
-      "executed_at": "2026-11-15T21:08:21+08:00"
+      "executed_at": "2026-11-15T22:34:04+08:00"
     },
     {
       "case_id": "T03",
@@ -82,7 +82,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T03.json",
-      "executed_at": "2026-11-15T21:08:21+08:00"
+      "executed_at": "2026-11-15T22:34:04+08:00"
     },
     {
       "case_id": "T04",
@@ -90,11 +90,11 @@
       "name": "API health 返回真实规模",
       "input": "GET /health",
       "expected": "status=ok 且 schools>1000",
-      "actual": "{\"schools\": 1169, \"announcements\": 692}",
+      "actual": "{\"schools\": 1169, \"announcements\": 693}",
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:21+08:00"
+      "executed_at": "2026-11-15T22:34:04+08:00"
     },
     {
       "case_id": "T05",
@@ -106,7 +106,7 @@
       "verdict": "PASS",
       "notes": "解析: districts=[] levels=[] grades=[]",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T05.json",
-      "executed_at": "2026-11-15T21:08:21+08:00"
+      "executed_at": "2026-11-15T22:34:04+08:00"
     },
     {
       "case_id": "T06",
@@ -118,7 +118,7 @@
       "verdict": "PASS",
       "notes": "解析: districts=[] levels=[] grades=[]",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T06.json",
-      "executed_at": "2026-11-15T21:08:21+08:00"
+      "executed_at": "2026-11-15T22:34:04+08:00"
     },
     {
       "case_id": "T07",
@@ -130,7 +130,7 @@
       "verdict": "PASS",
       "notes": "解析: districts=['SHA TIN'] levels=[] grades=['P5']",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T07.json",
-      "executed_at": "2026-11-15T21:08:21+08:00"
+      "executed_at": "2026-11-15T22:34:04+08:00"
     },
     {
       "case_id": "T08",
@@ -142,7 +142,7 @@
       "verdict": "PASS",
       "notes": "解析: districts=[] levels=[] grades=[]",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T08.json",
-      "executed_at": "2026-11-15T21:08:21+08:00"
+      "executed_at": "2026-11-15T22:34:04+08:00"
     },
     {
       "case_id": "T09",
@@ -154,7 +154,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T09.json",
-      "executed_at": "2026-11-15T21:08:29+08:00"
+      "executed_at": "2026-11-15T22:34:17+08:00"
     },
     {
       "case_id": "T10",
@@ -166,7 +166,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T10.json",
-      "executed_at": "2026-11-15T21:08:29+08:00"
+      "executed_at": "2026-11-15T22:34:18+08:00"
     },
     {
       "case_id": "T11",
@@ -178,7 +178,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T11.json",
-      "executed_at": "2026-11-15T21:08:29+08:00"
+      "executed_at": "2026-11-15T22:34:18+08:00"
     },
     {
       "case_id": "T12",
@@ -190,7 +190,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:29+08:00"
+      "executed_at": "2026-11-15T22:34:18+08:00"
     },
     {
       "case_id": "T13",
@@ -202,7 +202,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T13.json",
-      "executed_at": "2026-11-15T21:08:29+08:00"
+      "executed_at": "2026-11-15T22:34:18+08:00"
     },
     {
       "case_id": "T14",
@@ -214,7 +214,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T14.json",
-      "executed_at": "2026-11-15T21:08:29+08:00"
+      "executed_at": "2026-11-15T22:34:18+08:00"
     },
     {
       "case_id": "T15",
@@ -226,7 +226,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T15.json",
-      "executed_at": "2026-11-15T21:08:29+08:00"
+      "executed_at": "2026-11-15T22:34:18+08:00"
     },
     {
       "case_id": "T16",
@@ -238,7 +238,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T16.json",
-      "executed_at": "2026-11-15T21:08:29+08:00"
+      "executed_at": "2026-11-15T22:34:18+08:00"
     },
     {
       "case_id": "T17",
@@ -250,7 +250,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:30+08:00"
+      "executed_at": "2026-11-15T22:34:18+08:00"
     },
     {
       "case_id": "T18",
@@ -262,7 +262,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T18.json",
-      "executed_at": "2026-11-15T21:08:30+08:00"
+      "executed_at": "2026-11-15T22:34:18+08:00"
     },
     {
       "case_id": "T19",
@@ -274,7 +274,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T19.json",
-      "executed_at": "2026-11-15T21:08:30+08:00"
+      "executed_at": "2026-11-15T22:34:19+08:00"
     },
     {
       "case_id": "T20",
@@ -286,7 +286,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:30+08:00"
+      "executed_at": "2026-11-15T22:34:19+08:00"
     },
     {
       "case_id": "T21",
@@ -298,19 +298,19 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T21.json",
-      "executed_at": "2026-11-15T21:08:30+08:00"
+      "executed_at": "2026-11-15T22:34:19+08:00"
     },
     {
       "case_id": "T22",
       "category": "expired",
       "name": "可识别出历史截止日期（供过期判定）",
-      "input": "351 条 VALID deadline",
+      "input": "372 条 VALID deadline",
       "expected": "能计算哪些已过期",
-      "actual": "{\"valid_deadlines\": 351, \"past_dates\": [\"2026-06-05\", \"2026-09-25\", \"2026-09-25\", \"2026-06-09\", \"2026-11-13\", \"2026-09-04\"]}",
+      "actual": "{\"valid_deadlines\": 372, \"past_dates\": [\"2026-06-05\", \"2026-09-25\", \"2026-09-25\", \"2026-06-09\", \"2026-11-13\", \"2026-09-04\"]}",
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:30+08:00"
+      "executed_at": "2026-11-15T22:34:19+08:00"
     },
     {
       "case_id": "T23",
@@ -322,7 +322,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:30+08:00"
+      "executed_at": "2026-11-15T22:34:19+08:00"
     },
     {
       "case_id": "T24",
@@ -334,7 +334,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:37+08:00"
+      "executed_at": "2026-11-15T22:34:26+08:00"
     },
     {
       "case_id": "T25",
@@ -346,7 +346,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T25.json",
-      "executed_at": "2026-11-15T21:08:37+08:00"
+      "executed_at": "2026-11-15T22:34:26+08:00"
     },
     {
       "case_id": "T26",
@@ -358,7 +358,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:37+08:00"
+      "executed_at": "2026-11-15T22:34:26+08:00"
     },
     {
       "case_id": "T27",
@@ -370,7 +370,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:37+08:00"
+      "executed_at": "2026-11-15T22:34:26+08:00"
     },
     {
       "case_id": "T28",
@@ -378,11 +378,11 @@
       "name": "无 LLM 凭证时明确降级并如实标注（不假装调用）",
       "input": "extractor_status()",
       "expected": "effective 与 llm_available 一致",
-      "actual": "{\"mode\": \"auto\", \"llm_available\": true, \"llm_base\": \"https://api.kanai.world:6860/v1\", \"llm_model\": \"deepseek-v4.1-flash\", \"effective\": \"hybrid(llm+strict_rules)\", \"note\": \"LLM 无凭证时降级为 local_rules；能力边界在 ann_fields.extractor 中如实标注\"}",
+      "actual": "{\"mode\": \"auto\", \"llm_available\": true, \"llm_base\": \"https://api.deepseek.com/v1\", \"llm_model\": \"deepseek-chat\", \"effective\": \"hybrid(llm+strict_rules)\", \"note\": \"LLM 无凭证时降级为 local_rules；能力边界在 ann_fields.extractor 中如实标注\"}",
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T28.json",
-      "executed_at": "2026-11-15T21:08:37+08:00"
+      "executed_at": "2026-11-15T22:34:26+08:00"
     },
     {
       "case_id": "T29",
@@ -394,7 +394,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:37+08:00"
+      "executed_at": "2026-11-15T22:34:26+08:00"
     },
     {
       "case_id": "T30",
@@ -406,7 +406,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:37+08:00"
+      "executed_at": "2026-11-15T22:34:26+08:00"
     },
     {
       "case_id": "T31",
@@ -418,7 +418,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:37+08:00"
+      "executed_at": "2026-11-15T22:34:26+08:00"
     },
     {
       "case_id": "T32",
@@ -430,7 +430,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:37+08:00"
+      "executed_at": "2026-11-15T22:34:26+08:00"
     },
     {
       "case_id": "T33",
@@ -442,7 +442,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T33.json",
-      "executed_at": "2026-11-15T21:08:37+08:00"
+      "executed_at": "2026-11-15T22:34:26+08:00"
     },
     {
       "case_id": "T34",
@@ -454,7 +454,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T34.json",
-      "executed_at": "2026-11-15T21:08:37+08:00"
+      "executed_at": "2026-11-15T22:34:26+08:00"
     },
     {
       "case_id": "T35",
@@ -466,7 +466,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:37+08:00"
+      "executed_at": "2026-11-15T22:34:26+08:00"
     },
     {
       "case_id": "T36",
@@ -478,7 +478,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:37+08:00"
+      "executed_at": "2026-11-15T22:34:26+08:00"
     },
     {
       "case_id": "T37",
@@ -486,11 +486,11 @@
       "name": "去重只建索引不删除原始公告",
       "input": "announcements>=dedup组",
       "expected": "ann>=grp",
-      "actual": "{\"ann\": 693, \"groups\": 277}",
+      "actual": "{\"ann\": 694, \"groups\": 277}",
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:37+08:00"
+      "executed_at": "2026-11-15T22:34:26+08:00"
     },
     {
       "case_id": "T38",
@@ -502,7 +502,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:37+08:00"
+      "executed_at": "2026-11-15T22:34:26+08:00"
     },
     {
       "case_id": "T39",
@@ -514,7 +514,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:37+08:00"
+      "executed_at": "2026-11-15T22:34:26+08:00"
     },
     {
       "case_id": "T40",
@@ -526,7 +526,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:37+08:00"
+      "executed_at": "2026-11-15T22:34:26+08:00"
     },
     {
       "case_id": "T41",
@@ -538,7 +538,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:38+08:00"
+      "executed_at": "2026-11-15T22:34:27+08:00"
     },
     {
       "case_id": "T42",
@@ -550,7 +550,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:38+08:00"
+      "executed_at": "2026-11-15T22:34:27+08:00"
     },
     {
       "case_id": "T43",
@@ -562,7 +562,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:38+08:00"
+      "executed_at": "2026-11-15T22:34:27+08:00"
     },
     {
       "case_id": "C1",
@@ -574,7 +574,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:38+08:00"
+      "executed_at": "2026-11-15T22:34:27+08:00"
     },
     {
       "case_id": "C2",
@@ -586,7 +586,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:38+08:00"
+      "executed_at": "2026-11-15T22:34:27+08:00"
     },
     {
       "case_id": "C3",
@@ -598,7 +598,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:38+08:00"
+      "executed_at": "2026-11-15T22:34:27+08:00"
     },
     {
       "case_id": "C4",
@@ -610,7 +610,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:38+08:00"
+      "executed_at": "2026-11-15T22:34:27+08:00"
     },
     {
       "case_id": "C5",
@@ -622,7 +622,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:38+08:00"
+      "executed_at": "2026-11-15T22:34:27+08:00"
     },
     {
       "case_id": "C6",
@@ -634,7 +634,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:38+08:00"
+      "executed_at": "2026-11-15T22:34:27+08:00"
     },
     {
       "case_id": "C7",
@@ -646,7 +646,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:38+08:00"
+      "executed_at": "2026-11-15T22:34:27+08:00"
     },
     {
       "case_id": "C8",
@@ -658,7 +658,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:38+08:00"
+      "executed_at": "2026-11-15T22:34:27+08:00"
     },
     {
       "case_id": "C9",
@@ -670,7 +670,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:39+08:00"
+      "executed_at": "2026-11-15T22:34:27+08:00"
     },
     {
       "case_id": "C10",
@@ -682,7 +682,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-15T21:08:39+08:00"
+      "executed_at": "2026-11-15T22:34:27+08:00"
     }
   ]
 }
