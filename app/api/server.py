@@ -277,15 +277,17 @@ def structured_query(
 
 @app.get("/crawl-log")
 def crawl_log(school_id: int | None = None, run_id: str | None = None, limit: int = 100):
-    sql = "SELECT * FROM crawl_log WHERE 1=1"
+    # 带出校名：家长和评审看日志时需要知道是哪所学校，而不是内部 school_id
+    sql = ("SELECT cl.*, sm.name_cn FROM crawl_log cl "
+           "LEFT JOIN school_master sm ON sm.school_id=cl.school_id WHERE 1=1")
     params: list[Any] = []
     if school_id:
-        sql += " AND school_id=?"
+        sql += " AND cl.school_id=?"
         params.append(school_id)
     if run_id:
-        sql += " AND run_id=?"
+        sql += " AND cl.run_id=?"
         params.append(run_id)
-    sql += " ORDER BY crawl_id DESC LIMIT ?"
+    sql += " ORDER BY cl.crawl_id DESC LIMIT ?"
     params.append(limit)
     with session() as conn:
         return {"records": [dict(r) for r in conn.execute(sql, params)]}
@@ -310,7 +312,7 @@ def run_logs(limit: int = 50):
 def compliance_report():
     with session() as conn:
         rows = [dict(r) for r in conn.execute(
-            """SELECT sm.school_id, sm.name_cn, cp.tier, cp.crawl_allowed, cp.blocker,
+            """SELECT sm.school_id, sm.name_cn, sm.level, cp.tier, cp.crawl_allowed, cp.blocker,
                       cp.robots_status, cp.tos_grade, cp.anti_bot
                FROM compliance_policy cp JOIN school_master sm ON sm.school_id=cp.school_id
                WHERE cp.id=(SELECT MAX(id) FROM compliance_policy WHERE school_id=cp.school_id)

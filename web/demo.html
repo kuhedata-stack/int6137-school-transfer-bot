@@ -45,7 +45,7 @@
 <body>
 <header>
   <div>
-    <h1>INT6137 香港中小学插班信息查询机器人 — MVP 演示</h1>
+    <h1>INT6137 香港中小学插班信息查询机器人 — 系统演示</h1>
     <div class="sub">数据来源：教育局开放数据 + 学校官网公告（已通过合规审查）</div>
   </div>
   <div id="status" class="sub">连接中…</div>
@@ -64,14 +64,14 @@
   <div class="card">
     <h2>向机器人提问</h2>
     <div class="row">
-      <input type="text" id="q" placeholder="例如：九龙城小学有插班位吗？">
+      <input type="text" id="q" placeholder="例如：九龍城區小四插班">
       <button onclick="ask()">查询</button>
       <button onclick="newSession()" title="清空上下文，开始新对话">新对话</button>
     </div>
     <div class="row examples" style="margin-top:10px">
-      <button onclick="fill('九龙城小学有插班位吗？')">九龙城小学有插班位吗</button>
-      <button onclick="fill('沙田区中学中二插班')">沙田区中学中二插班</button>
-      <button onclick="fill('拔萃男书院 P3 插班')">拔萃男书院 P3 插班</button>
+      <button onclick="fill('九龍城區小四插班')">九龍城區小四插班</button>
+      <button onclick="fill('沙田區中二插班')">沙田區中二插班</button>
+      <button onclick="fill('拔萃男書院插班')">拔萃男書院插班</button>
       <button onclick="fill('边度有插班位？')">边度有插班位（模糊）</button>
       <button onclick="fill('那沙田呢？')">那沙田呢（追问）</button>
       <button onclick="fill('有電話嗎？')">有電話嗎（追问）</button>
@@ -171,8 +171,12 @@ async function query(){
 async function compliance(){
   try{
     const c=await j('/compliance');
+    // 一条龙学校（如保良局蔡繼有學校）在 EdB 数据里小学/中学是独立条目，
+    // 必须标出学段，否则看起来像重复数据。
+    const LV={PRIMARY:'小学',SECONDARY:'中学',SPECIAL:'特殊'};
     const rows=c.not_crawled.map(x=>
-      `<tr><td>${x.name_cn}</td><td><span class="pill p-bad">${x.tier}</span></td>
+      `<tr><td>${x.name_cn}${x.level?'（'+(LV[x.level]||x.level)+'）':''}</td>
+       <td><span class="pill p-bad">${x.tier||'-'}</span></td>
        <td>${x.blocker||'-'}</td><td>${x.anti_bot||'-'}</td></tr>`).join('');
     document.getElementById('compliance').innerHTML=
       `<div class="notice">以下 <b>${c.not_crawled.length}</b> 所学校因 robots 禁止 / 反爬挑战 / 授权限制，
@@ -185,7 +189,7 @@ async function crawllog(){
   try{
     const c=await j('/crawl-log?limit=15');
     const rows=c.records.map(x=>
-      `<tr><td>${x.started_at.slice(5,19)}</td><td>s${x.school_id}</td>
+      `<tr><td>${x.started_at.slice(5,19)}</td><td>${x.name_cn||('s'+x.school_id)}</td>
        <td>${x.http_status||'-'}</td><td>${x.bytes||0}</td>
        <td><span class="pill ${x.outcome==='failed'?'p-bad':'p-ok'}">${x.outcome}</span></td>
        <td>${x.failure_reason||'-'}</td></tr>`).join('');
