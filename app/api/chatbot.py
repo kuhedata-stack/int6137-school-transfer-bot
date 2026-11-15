@@ -118,13 +118,22 @@ def search_announcements(intent: dict, school_hint: str | None = None) -> list[d
 
 
 def field_value(conn, ann_id: int, field: str) -> tuple[str, object, str | None]:
+    # value_norm 是规范化后的标准值（目前仅 grade 有）。展示优先用规范值，
+    # 便于家长和筛选逻辑使用；raw_value 始终保留以便溯源。
     r = conn.execute(
-        "SELECT status,value_json,note,raw_value FROM ann_fields WHERE ann_id=? AND field=?",
+        "SELECT status,value_json,note,raw_value,value_norm FROM ann_fields "
+        "WHERE ann_id=? AND field=?",
         (ann_id, field),
     ).fetchone()
     if not r:
         return "SOURCE_MISSING", None, "该字段未被抽取"
     if r["status"] == "VALID":
+        try:
+            norm = r["value_norm"]
+        except (IndexError, KeyError):
+            norm = None
+        if norm:
+            return "VALID", norm, r["raw_value"]
         return "VALID", json.loads(r["value_json"]) if r["value_json"] else None, r["raw_value"]
     return r["status"], None, r["note"]
 

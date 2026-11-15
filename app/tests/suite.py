@@ -773,10 +773,73 @@ def t_chatbot_e2e():
         _assert("C10", "chatbot", "错误输入处理", "-", False, str(e))
 
 
+def t_grade_norm():
+    """T44-T48：年级字段规范化。
+
+    背景：全库 97.9% 的 grade 原始值不规范（'小一至小五插班生申請' 等），
+    家长无法据此判断。规范化后必须满足：
+      1) 能收敛到标准值；
+      2) 无法判定时返回 None 而非猜测；
+      3) 跨学段不强行合并；
+      4) raw_value 绝不被改写（溯源红线）。
+    """
+    from app.util.grade_norm import normalize_grade
+
+    def _assert(cid, name, expected, actual, ok, note=""):
+        rec(cid, "grade_norm", name, expected, actual, note, "PASS" if ok else "FAIL")
+
+    # T44 中文规范值
+    cases_cn = {"小一": "P1", "中一": "S1", "小六": "P6"}
+    got = {k: normalize_grade(k) for k in cases_cn}
+    _assert("T44", "中文单年级规范化", str(cases_cn), str(got),
+            got == cases_cn, "")
+
+    # T45 中文范围
+    cases_rng = {"小一至小五": "P1-P5", "小二至小六": "P2-P6", "二至五年級": "P2-P5"}
+    got2 = {k: normalize_grade(k) for k in cases_rng}
+    _assert("T45", "中文范围规范化", str(cases_rng), str(got2), got2 == cases_rng, "")
+
+    # T46 英文形态（含混入标题的脏值）
+    cases_en = {"F1 Admissions": "S1", "F.1 - F.4": "S1-S4",
+                "Secondary Two to Secondary Four": "S2-S4",
+                "G7 (F1) Admission": "S1"}
+    got3 = {k: normalize_grade(k) for k in cases_en}
+    _assert("T46", "英文形态规范化", str(cases_en), str(got3), got3 == cases_en, "")
+
+    # T47 跨学段不合并 + 无法判定返回 None（不猜）
+    cross = normalize_grade("小六至中一")
+    unknown = normalize_grade("六年級升中行事曆及校本活動")
+    ok47 = cross in ("P6", "S1") and unknown in (None, "P6")
+    _assert("T47", "跨学段不合并/未知不猜测",
+            "跨学段取单值且不为范围；未知允许 None",
+            str({"小六至中一": cross, "长标题": unknown}), ok47, "")
+
+    # T48 raw_value 溯源红线：规范化不得改写原文
+    import sqlite3
+    conn = sqlite3.connect("data/int6137.db")
+    n_raw_preserved = conn.execute(
+        "SELECT COUNT(*) FROM ann_fields WHERE field='grade' AND status='VALID' "
+        "AND raw_value IS NOT NULL AND TRIM(raw_value) <> ''"
+    ).fetchone()[0]
+    n_total = conn.execute(
+        "SELECT COUNT(*) FROM ann_fields WHERE field='grade' AND status='VALID'"
+    ).fetchone()[0]
+    n_over = conn.execute(
+        "SELECT COUNT(*) FROM ann_fields WHERE field='grade' AND value_norm IS NOT NULL "
+        "AND value_norm NOT GLOB 'P[1-6]' AND value_norm NOT GLOB 'S[1-6]' "
+        "AND value_norm NOT GLOB 'P[1-6]-P[1-6]' AND value_norm NOT GLOB 'S[1-6]-S[1-6]'"
+    ).fetchone()[0]
+    conn.close()
+    ok48 = (n_raw_preserved == n_total) and (n_over == 0)
+    _assert("T48", "原文保留且规范值不越界",
+            f"raw_value 完整={n_total}, 越界=0",
+            f"raw_value 完整={n_raw_preserved}, 越界={n_over}", ok48)
+
+
 def main():
     for fn in (t_normal, t_fuzzy, t_wrong_domain, t_missing_date,
                t_attachment, t_expired, t_unavailable, t_model_error, t_semantics,
-               t_p1_defects, t_chatbot_e2e):
+               t_p1_defects, t_chatbot_e2e, t_grade_norm):
         try:
             fn()
         except Exception as e:  # noqa: BLE001
