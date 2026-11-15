@@ -836,10 +836,64 @@ def t_grade_norm():
             f"raw_value 完整={n_raw_preserved}, 越界={n_over}", ok48)
 
 
+def t_multi_turn():
+    """T49-T52：多轮对话上下文继承。
+
+    家长真实追问是省略式的（「那沙田呢？」「有電話嗎？」）。
+    必须验证：
+      1) 明确给出新值 → 覆盖旧值；
+      2) 省略未给 → 继承且必须披露；
+      3) 跨话题（自带完整约束）→ 不继承，防止串味；
+      4) 新 session 不继承其他 session 的上下文。
+    """
+    from app.api.chatbot import answer
+    import uuid
+
+    def _assert(cid, name, expected, actual, ok, note=""):
+        rec(cid, "multi_turn", name, expected, actual, note, "PASS" if ok else "FAIL")
+
+    # T49 新值覆盖旧值
+    sid = "s_t49_" + uuid.uuid4().hex[:6]
+    answer("九龍城區小四插班", session_id=sid)
+    d = answer("那沙田呢？", session_id=sid)
+    ok49 = d["intent"].get("districts") == ["SHA TIN"]
+    _assert("T49", "新地区覆盖旧地区", "districts=['SHA TIN']",
+            str(d["intent"].get("districts")), ok49)
+
+    # T50 省略继承 + 必须披露
+    sid2 = "s_t50_" + uuid.uuid4().hex[:6]
+    answer("九龍城區小四插班", session_id=sid2)
+    d2 = answer("有電話嗎？", session_id=sid2)
+    ok50 = (d2["intent"].get("districts") == ["KOWLOON CITY"]
+            and "沿用上一轮条件" in d2["answer"])
+    _assert("T50", "省略继承且披露", "继承 KOWLOON CITY 且含披露文案",
+            f"districts={d2['intent'].get('districts')}, 含披露={'沿用上一轮条件' in d2['answer']}", ok50)
+
+    # T51 跨话题不继承（自带完整约束的新问题）
+    sid3 = "s_t51_" + uuid.uuid4().hex[:6]
+    answer("九龍城區小四插班", session_id=sid3)
+    d3 = answer("沙田區中二插班", session_id=sid3)
+    ok51 = (d3["intent"].get("districts") == ["SHA TIN"]
+            and d3["intent"].get("grades") == ["S2"]
+            and not d3["intent"].get("_inherited"))
+    _assert("T51", "自带约束不继承", "districts=['SHA TIN'], grades=['S2'], 无沿用",
+            f"districts={d3['intent'].get('districts')}, grades={d3['intent'].get('grades')}, "
+            f"inherited={d3['intent'].get('_inherited')}", ok51)
+
+    # T52 会话隔离：新 session 不得继承他人上下文
+    sid4 = "s_t52a_" + uuid.uuid4().hex[:6]
+    sid5 = "s_t52b_" + uuid.uuid4().hex[:6]
+    answer("九龍城區小四插班", session_id=sid4)
+    d5 = answer("有電話嗎？", session_id=sid5)
+    ok52 = not d5["intent"].get("_inherited")
+    _assert("T52", "会话隔离", "新 session 无沿用",
+            f"inherited={d5['intent'].get('_inherited')}", ok52)
+
+
 def main():
     for fn in (t_normal, t_fuzzy, t_wrong_domain, t_missing_date,
                t_attachment, t_expired, t_unavailable, t_model_error, t_semantics,
-               t_p1_defects, t_chatbot_e2e, t_grade_norm):
+               t_p1_defects, t_chatbot_e2e, t_grade_norm, t_multi_turn):
         try:
             fn()
         except Exception as e:  # noqa: BLE001

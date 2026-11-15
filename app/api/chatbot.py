@@ -14,6 +14,7 @@ import re
 import uuid
 
 from ..db import now_iso, session
+from .context import is_followup, load_context, merge_context
 from ..util.zh import expand_query_variants, to_simplified
 
 # 地区/学段别名
@@ -142,6 +143,15 @@ def answer(question: str, school_hint: str | None = None, session_id: str | None
     session_id = session_id or "s_" + uuid.uuid4().hex[:12]
     intent = parse_intent(question)
 
+    # ── 多轮上下文 ──
+    # 家长真实追问是「那沙田呢？」「有電話嗎？」，省略了上一轮的地区/年级。
+    # 只在语义上是追问时才继承，且必须向用户披露沿用了什么，
+    # 不能让家长误以为系统在回答一个他没问过的条件。
+    inherited: list[str] = []
+    if is_followup(question):
+        ctx = load_context(session_id)
+        intent, inherited = merge_context(intent, ctx)
+
     # 若问题里出现学校名片段，尝试作为 school_hint
     hint = school_hint
     if not hint:
@@ -183,7 +193,7 @@ def answer(question: str, school_hint: str | None = None, session_id: str | None
             f"您刚才问的是：「{question}」",
         ]
         text = "\n".join(lines)
-        _log_turn(session_id, question, "clarify", text, [])
+        _log_turn(session_id, question, "clarify", text, [], slots=intent)
         return {"session_id": session_id, "intent": intent, "answer": text,
                 "cited": [], "result_count": 0}
 
@@ -196,7 +206,7 @@ def answer(question: str, school_hint: str | None = None, session_id: str | None
             "- 建议：放宽地区/年级条件，或直接查看学校官网。",
         ]
         text = "\n".join(lines)
-        _log_turn(session_id, question, "no_result", text, [])
+        _log_turn(session_id, question, "no_result", text, [], slots=intent)
         return {"session_id": session_id, "intent": intent, "answer": text,
                 "cited": [], "result_count": 0}
 
@@ -285,17 +295,36 @@ def answer(question: str, school_hint: str | None = None, session_id: str | None
     header = "以下为**官方页面**信息，逐条附来源链接与抓取时间："
     if intent.get("asks_vacancy"):
         header += "\n> ⚠️ 特别注意：「接受申请」**不等于**「有空缺学位」，请看每校的状态说明。"
-    text = header + vacancy_note + "\n\n" + "\n\n".join(blocks)
+    inherit_note = ""
+    if inherited:
+        inherit_note = (
+            f"> 🔗 沿用上一轮条件：**{'、'.join(inherited)}**"
+            f"（如需更换，请直接说出新的地区或年级）\n\n"
+        )
+    # header 行尾需补换行，否则引用块会与上一句挤在同一行
+    text = header + "\n" + inherit_note + vacancy_note + "\n\n" + "\n\n".join(blocks)
     _log_turn(session_id, question, "search", text, cited,
-              status_used=",".join({c["status"] for c in cited}))
+              status_used=",".join({c["status"] for c in cited}), slots=intent)
     return {"session_id": session_id, "intent": intent, "answer": text,
             "cited": cited, "result_count": len(results)}
 
 
-def _log_turn(session_id: str, q: str, intent: str, a: str, cited: list, status_used: str = ""):
+def _log_turn(session_id: str, q: str, intent: str, a: str, cited: list,
+              status_used: str = "", slots: dict | None = None):
+    """记录一轮对话。
+
+    注意 intent 列存的是**分类标签**（search/clarify/no_result），
+    历史上就是这样用的，不改语义；结构化槽位另存 slots 列供多轮继承。
+    """
     with session() as conn:
         conn.execute(
-            """INSERT INTO chat_turns (session_id,question,intent,answer,cited_ann_ids,status_used,created_at)
-               VALUES (?,?,?,?,?,?,?)""",
-            (session_id, q, intent, a, json.dumps([c["ann_id"] for c in cited]), status_used, now_iso()),
+            """INSERT INTO chat_turns
+               (session_id,question,intent,answer,cited_ann_ids,status_used,slots,created_at)
+               VALUES (?,?,?,?,?,?,?,?)""",
+            (session_id, q, intent, a, json.dumps([c["ann_id"] for c in cited]),
+             status_used,
+             json.dumps({k: slots.get(k) for k in
+                         ("districts", "levels", "grades", "asks_vacancy", "asks_deadline")},
+                        ensure_ascii=False) if slots else None,
+             now_iso()),
         )
