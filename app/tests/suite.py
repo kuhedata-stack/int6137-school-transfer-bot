@@ -772,6 +772,30 @@ def t_chatbot_e2e():
     except Exception as e:
         _assert("C10", "chatbot", "错误输入处理", "-", False, str(e))
 
+    # C11 数据源/模型异常时的安全降级（家长视角）
+    # 场景：LLM 无凭证或网关故障。系统必须降级为规则抽取，
+    # 而不是返回空白，也不能静默假装用了 LLM。
+    try:
+        import os
+        saved = os.environ.get("KANDEEPSEEK_API_KEY")
+        os.environ["KANDEEPSEEK_API_KEY"] = ""
+        from app.extract.llm import get_extractor
+        ex = get_extractor("hybrid")
+        degraded_ok = type(ex).__name__ == "RuleExtractor"
+        r = ex.extract(
+            "2027年度 小一入學申請 交表日期：2026年9月17日 電話：2336 2609",
+            url="https://x.hk/")
+        usable = sum(1 for v in r.values() if v.value)
+        if saved is not None:
+            os.environ["KANDEEPSEEK_API_KEY"] = saved
+        # 降级后仍须抽出可用字段，且不得把「没抽出」伪装成有值
+        ok = degraded_ok and usable >= 3
+        _assert("C11", "chatbot", "模型不可用时安全降级",
+                f"返回 RuleExtractor 且抽出≥3字段；实际 {type(ex).__name__} / {usable} 字段",
+                ok, "")
+    except Exception as e:
+        _assert("C11", "chatbot", "模型不可用时安全降级", "-", False, str(e))
+
 
 def t_grade_norm():
     """T44-T48：年级字段规范化。
