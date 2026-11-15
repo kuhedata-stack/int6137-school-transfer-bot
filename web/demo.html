@@ -47,6 +47,7 @@
   <div>
     <h1>INT6137 香港中小学插班信息查询机器人 — 系统演示</h1>
     <div class="sub">数据来源：教育局开放数据 + 学校官网公告（已通过合规审查）</div>
+    <div id="freshness" class="sub" style="margin-top:6px;color:#f1c40f"></div>
   </div>
   <div id="status" class="sub">连接中…</div>
 </header>
@@ -198,7 +199,23 @@ async function crawllog(){
   }catch(e){document.getElementById('crawllog').textContent='错误：'+e;}
 }
 
-health();compliance();crawllog();
+async function freshness(){
+  try{
+    const f=await j('/freshness');
+    const el=document.getElementById('freshness');
+    if(!el)return;
+    const age=f.snapshot_age_hours;
+    const ageTxt = age===null?'':'（约 '+age+' 小时前）';
+    // 不标注时间会让家长误以为看到的是学校此刻状态，这是诚实性问题
+    el.innerHTML='⏱ 数据为 <b>'+(f.last_snapshot_at||'—')+'</b> 抓取的历史快照'+ageTxt+
+      '，<b>非实时</b>。学校状态可能已变化，请以官网为准。';
+  }catch(e){
+    const el=document.getElementById('freshness');
+    if(el) el.textContent='⏱ 数据为历史快照，非实时。';
+  }
+}
+
+health();freshness();compliance();crawllog();
 </script>
 </body>
 </html>

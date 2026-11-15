@@ -308,6 +308,42 @@ def run_logs(limit: int = 50):
     return {"runs": rows}
 
 
+@app.get("/freshness")
+def freshness():
+    """数据新鲜度：告诉用户这批数据是什么时候抓的。
+
+    系统抓的是历史快照，不是实时数据。不标注时间会让家长误以为
+    看到的是学校此刻的状态 —— 这是诚实性问题，不是可选装饰。
+    """
+    with session() as conn:
+        last_crawl = conn.execute("SELECT MAX(started_at) FROM crawl_log").fetchone()[0]
+        last_snap = conn.execute("SELECT MAX(captured_at) FROM raw_snapshots").fetchone()[0]
+        last_ann = conn.execute("SELECT MAX(first_seen) FROM announcements").fetchone()[0]
+        n_school = conn.execute(
+            "SELECT COUNT(DISTINCT school_id) FROM crawl_log WHERE outcome LIKE 'ok%'"
+        ).fetchone()[0]
+        # 快照年龄（天）：用于提示数据可能已过时
+        age_hours = None
+        if last_snap:
+            from datetime import datetime
+            try:
+                t = datetime.fromisoformat(last_snap)
+                now = datetime.now(t.tzinfo) if t.tzinfo else datetime.now()
+                age_hours = round((now - t).total_seconds() / 3600, 1)
+            except ValueError:
+                age_hours = None
+    return {
+        "last_crawl_at": last_crawl,
+        "last_snapshot_at": last_snap,
+        "last_announcement_at": last_ann,
+        "snapshot_age_hours": age_hours,
+        "schools_crawled": n_school,
+        "is_real_time": False,
+        "disclaimer": "本站展示的是最近一次抓取的历史快照，非实时数据。"
+                      "学校状态可能已变化，请以官网为准。",
+    }
+
+
 @app.get("/compliance")
 def compliance_report():
     with session() as conn:
