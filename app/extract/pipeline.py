@@ -77,6 +77,9 @@ def build_announcements(run_id_prefix: str = "extract", limit: int | None = None
                    WHERE rs.snapshot_id NOT IN (
                        SELECT snapshot_id FROM announcements WHERE snapshot_id IS NOT NULL
                    )
+                   AND rs.snapshot_id NOT IN (
+                       SELECT snapshot_id FROM snapshot_skipped
+                   )
                    ORDER BY rs.snapshot_id"""
             )
         ]
@@ -105,13 +108,24 @@ def build_announcements(run_id_prefix: str = "extract", limit: int | None = None
             download_ok = True
 
         # 公告相关性门槛：必须命中插班/入学关键词，且不是纯导航页
+        # 判定为非招生页后落标记，避免下一轮重复扫描同一批（否则分批跑会空转）
+        def _mark_skip(reason: str):
+            with session() as c2:
+                c2.execute(
+                    "INSERT OR IGNORE INTO snapshot_skipped (snapshot_id,reason,skipped_at) "
+                    "VALUES (?,?,?)",
+                    (sn["snapshot_id"], reason, now_iso()),
+                )
+
         if not is_admission_text(txt):
             stats["skipped_not_admission"] += 1
+            _mark_skip("NON_ADMISSION")
             continue
         # 过短页面（导航壳）不建公告
         if len(txt.strip()) < 200:
             stats.setdefault("skipped_too_short", 0)
             stats["skipped_too_short"] += 1
+            _mark_skip("TOO_SHORT")
             continue
 
         # 建公告记录（同一 url+snapshot 幂等）

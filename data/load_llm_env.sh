@@ -26,11 +26,16 @@ m = re.search(rf'^\s*{name}:\s*(\S+)\s*$', p.read_text(), re.M)
 print(m.group(1).strip().strip('"').strip("'") if m else "")
 PY
 )
-export KANDEEPSEEK_API_KEY="$__key"
-unset __key __keyname
+# 必须导出到脚本选中的那个变量名：official 用 DEEPSEEK_API_KEY，
+# local 用 KANDEEPSEEK_API_KEY。原实现无条件只导 KANDEEPSEEK_*，
+# 导致 official 模式永远拿不到密钥、静默降级为纯规则抽取。
+export "$__keyname=$__key"
+__exported="$__key"
+unset __key
 
-if [ -n "$KANDEEPSEEK_API_KEY" ]; then
-  echo "[llm] $__backend | $INT6137_LLM_BASE | model=$INT6137_LLM_MODEL | key=${KANDEEPSEEK_API_KEY:0:6}****"
+if [ -n "$__exported" ]; then
+  echo "[llm] $__backend | $INT6137_LLM_BASE | model=$INT6137_LLM_MODEL | key=${__exported:0:6}****"
 else
   echo "[llm] $__backend | 未找到密钥，将降级为纯规则抽取"
 fi
+unset __exported __keyname

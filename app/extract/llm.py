@@ -77,8 +77,14 @@ class LLMExtractor(BaseExtractor):
         self.base_url = base_url or os.environ.get(
             "INT6137_LLM_BASE", "https://api.kanai.world:6860/v1"
         )
-        self.api_key = api_key or os.environ.get("KANDEEPSEEK_API_KEY") or os.environ.get(
-            "INT6137_LLM_KEY"
+        # 依次尝试：显式传入 → 通用键 → 官方键 → 旧网关键。
+        # 原实现漏了 DEEPSEEK_API_KEY，导致切到官方 API 后 available() 恒为 False，
+        # 悄悄降级为 local_rules —— 表面上"跑通了"，实际没用上 LLM。
+        self.api_key = (
+            api_key
+            or os.environ.get("INT6137_LLM_KEY")
+            or os.environ.get("DEEPSEEK_API_KEY")
+            or os.environ.get("KANDEEPSEEK_API_KEY")
         )
         self.model = model or os.environ.get("INT6137_LLM_MODEL", "deepseek-v4.1-flash")
 
