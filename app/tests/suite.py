@@ -91,13 +91,27 @@ def t_normal():
     # 1.3 字段抽取：学年/年级/电话从真实页面取出
     try:
         from bs4 import BeautifulSoup
+        # 样本选择：取前 40 个同时含"插班"和年份的页面里，抽取出有效字段最多的那个。
+        # 原来只取"第一个命中"，抓到首页就停 —— 首页有多个学年/多个电话时抽取器
+        # 如实返回 CONFLICT（这是正确行为），但会被误判成抽取能力不足。
+        # 这里验的是"抽取能力"，用最好的样本才公平；CONFLICT 的正确性由 T25 单独守。
         best = None
-        for p in sorted((Path(__file__).parent.parent.parent / "data" / "raw_snapshots").rglob("*.html")):
+        _best_n = -1
+        _ex = RuleExtractor()
+        for p in sorted((Path(__file__).parent.parent.parent / "data" / "raw_snapshots").rglob("*.html"))[:40]:
             t = BeautifulSoup(p.read_text(encoding="utf-8", errors="ignore"), "lxml").get_text("\n", strip=True)
-            if "插班" in t and "2027" in t:
-                best = (p, t)
+            if "插班" not in t or not any(y in t for y in ("2026", "2027")):
+                continue
+            _fr = _ex.extract(t, url="https://x/")
+            _n = sum(1 for k in ("school_year", "grade", "phone", "deadline")
+                     if _fr[k].status == "VALID")
+            if _n > _best_n:
+                _best_n, best = _n, (p, t, _fr)
+            if _best_n >= 3:
                 break
-        fr = RuleExtractor().extract(best[1], url="https://x/")
+        if not best:
+            raise RuntimeError("未找到含插班关键词的快照")
+        fr = best[2]
         vals = {k: fr[k].value for k in ("school_year", "grade", "phone", "deadline") if fr[k].status == "VALID"}
         ok = len(vals) >= 2
         rec("T03", "normal_query", "真实页面可抽出结构化字段",

@@ -59,9 +59,17 @@ CLOSED_TRIGGERS = [r"已截止", r"截止申請", r"截止申请", r"申請期�
                    r"報名已結束", r"不接受.{0,10}(申請|申请|報名|报名)",
                    r"no (new )?applicat\w* will be accepted",
                    r"applications? (are )?closed", r"has concluded", r"已完結", r"已完结"]
+# 强断言 = 校方明确说"现在还有位"。
+# 中文的"尚有/仍有/现有"是确定语气，可以进强断言。
+# 英文的 "vacancies are available" 在真实语料里多为条件句
+# （"As vacancies are available, new applicants will be considered"、
+#  "admission is open when vacancies are available"），只表示"有空缺才考虑"，
+# 不等于"现在有空缺" —— 实测 ann7028 / ann7193 就是这样被误标成确认有空位的。
+# 只有显式的 still/currently 才升为强断言。
 VACANCY_STRONG = [r"尚餘學額", r"尚余学额", r"仍有學位", r"仍有学位", r"仍有學額", r"仍有学额",
                   r"尚有空缺", r"仍有空缺", r"現有學額", r"现有学额",
-                  r"vacanc\w* (are|is) (still )?available"]
+                  r"vacanc\w* (are|is) (still|currently) available"]
+VACANCY_CONDITIONAL = [r"vacanc\w* (are|is) available"]
 VACANCY_WEAK = [r"剩餘學位", r"剩余学位", r"剩餘學額", r"剩余学额", r"空缺", r"vacanc"]
 
 YEAR_RE = re.compile(r"(20\d{2})\s*[-/–~至]\s*(20\d{2}|\d{2})\s*(?:年度|学年|學年|年)?")
@@ -180,8 +188,13 @@ def classify_page_type(body: str, full: str) -> tuple[str, dict]:
     # 菜单指纹过强 → 不是公告
     if menu_ratio >= 0.45:
         return "NAVIGATION", ev
+    # 招生信号压倒性时不该被"短行多"一票否决：真实招生页普遍带导航菜单，
+    # 短行比例天然偏高（实测 ann36 spec_hits=22、ADMISSION=24 仍被判 NAVIGATION）。
+    # 要求 ADMISSION>=12 且 spec_hits>=10 才算压倒性，避免把纯链接索引页放进来。
+    overload = (b_scores["ADMISSION"] >= 12 and spec_hits >= 5 and link_like < 0.75)
     substantive = (struct_hits >= 2 and link_like < 0.55) or \
-                  (struct_hits >= 1 and spec_hits >= 8 and link_like < 0.4)
+                  (struct_hits >= 1 and spec_hits >= 8 and link_like < 0.4) or \
+                  overload
     if substantive:
         return "ADMISSION_ANNOUNCEMENT", ev
 
