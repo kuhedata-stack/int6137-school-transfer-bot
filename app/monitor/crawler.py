@@ -182,7 +182,13 @@ def save_snapshot(school_id: int, url: str, content: bytes, mime: str, crawl_id:
     d.mkdir(parents=True, exist_ok=True)
     ext = ".pdf" if "pdf" in (mime or "") else ".html"
     path = d / f"{digest[:16]}{ext}"
-    if not path.exists():
+    # 空内容绝不落盘：宁可本次不存快照，也不要留一个 0 字节文件把
+    # 后续抽取全部变成"正文为空"（实测 64 个 0 字节快照污染了约 30 所学校的抽取）。
+    if not content:
+        raise ValueError("empty content, snapshot not saved")
+    # 已存在但大小为 0 的残留文件要覆盖，否则 not path.exists() 会跳过写入，
+    # 空文件永久留着。
+    if not path.exists() or path.stat().st_size == 0:
         path.write_bytes(content)
     with session() as conn:
         cur = conn.execute(
