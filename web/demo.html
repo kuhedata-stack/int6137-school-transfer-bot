@@ -297,7 +297,9 @@ async function compliance(){
       '<td>'+(x.blocker||'-')+'</td><td>'+(x.anti_bot||'-')+'</td></tr>').join('');
     document.getElementById('compliance').innerHTML=
       '<div class="notice" style="margin-top:0">以下 <strong>'+c.not_crawled.length+
-      '</strong> 所學校因 robots 禁止／反爬挑戰／授權限制，機器人<strong>不執行自動抓取</strong>。這是合規門檻，不是故障。</div>'+
+      '</strong> 所學校因 robots 禁止／反爬挑戰／授權限制，機器人<strong>不執行自動抓取</strong>。這是合規門檻，不是故障。'+
+      (c.not_crawled_raw>c.not_crawled_merged?'<br><span style="opacity:.7">教育局原始資料把部分學校拆成多條登記編號（共 '+c.not_crawled_raw+' 條），此處已按校名合併顯示。</span>':'')+
+      '</div>'+
       '<div class="tbl-wrap"><table><thead><tr><th>學校</th><th>級別</th><th>阻礙原因</th><th>反爬</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
   }catch(e){document.getElementById('compliance').textContent='錯誤：'+e;}
 }

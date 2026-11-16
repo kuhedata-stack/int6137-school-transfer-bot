@@ -353,8 +353,27 @@ def compliance_report():
                FROM compliance_policy cp JOIN school_master sm ON sm.school_id=cp.school_id
                WHERE cp.id=(SELECT MAX(id) FROM compliance_policy WHERE school_id=cp.school_id)
                ORDER BY cp.tier, sm.school_id""")]
+    # 教育局原始数据里同一所学校可能拆成多条 EDB 编号（不同校舍/登记单位），
+    # 实测 1169 条主数据只有 1051 个不同校名，最多一所拆成 7 条。
+    # 展示时按校名合并，并如实标注"另有 N 条同校登记"，避免家长看到重复行困惑。
+    merged: dict[str, dict] = {}
+    for r in rows:
+        if r["crawl_allowed"]:
+            continue
+        key = r["name_cn"] or str(r["school_id"])
+        if key not in merged:
+            merged[key] = {**r, "dup_registrations": 0}
+        else:
+            # 保留更具体的原因（有 blocker 的优先于无 blocker 的）
+            if not merged[key].get("blocker") and r.get("blocker"):
+                merged[key]["blocker"] = r["blocker"]
+                merged[key]["anti_bot"] = r.get("anti_bot")
+            merged[key]["dup_registrations"] += 1
+    blocked = list(merged.values())
     return {"count": len(rows),
-            "not_crawled": [r for r in rows if not r["crawl_allowed"]],
+            "not_crawled": blocked,
+            "not_crawled_merged": len(blocked),
+            "not_crawled_raw": len(rows) - sum(1 for r in rows if r["crawl_allowed"]),
             "policies": rows}
 
 
