@@ -410,6 +410,13 @@ def t_unavailable():
         rec("T25", "site_unavailable", "抓取失败标 EXTRACT_FAILED 而非 SOURCE_MISSING（区分源缺失与抽取失败）",
             "download_ok=False", "全部字段 EXTRACT_FAILED", sts,
             "PASS" if ok else "FAIL", evidence={"stats": sts})
+        # 这条公告是测试自己造的（snapshot_id=NULL，url 是占位符），
+        # 验完必须删掉，否则每跑一次测试就往生产库里堆一条无依据公告，
+        # T59/T60 会因此长期 FAIL。
+        with session() as conn:
+            conn.execute("DELETE FROM ann_fields WHERE ann_id=?", (aid,))
+            conn.execute("DELETE FROM ann_classification WHERE ann_id=?", (aid,))
+            conn.execute("DELETE FROM announcements WHERE ann_id=?", (aid,))
     except Exception as e:
         rec("T25", "site_unavailable", "抓取失败三态", "inline", "EXTRACT_FAILED", str(e), "FAIL")
 
@@ -943,10 +950,85 @@ def t_multi_turn():
             f"inherited={d5['intent'].get('_inherited')}", ok52)
 
 
+
+def t_deadline_state():
+    """截止日期客观状态：只报日期事实，绝不代替 application_status 下结论。"""
+    def _assert(cid, cat, name, actual, ok):
+        rec(cid, cat, name, cid, "见 actual", actual, "PASS" if ok else "FAIL")
+
+    from ..extract.deadline_state import classify_deadline
+    import json as _j
+
+    # T53 过期日 → EXPIRED
+    st, ev = classify_deadline(_j.dumps("2020-01-01"), "ADMISSION_ANNOUNCEMENT")
+    _assert("T53", "截止日期状态", "过期日期判 EXPIRED",
+            f"{st} {ev.get('days_from_today')}", st == "EXPIRED")
+
+    # T54 未来日 → OPEN_UNTIL，且理由必须写明"不代表已开放申请"
+    st2, ev2 = classify_deadline(_j.dumps("2099-12-31"), "ADMISSION_ANNOUNCEMENT")
+    note_ok = "不代表已开放申请" in str(ev2.get("reason", ""))
+    _assert("T54", "截止日期状态", "未过期判 OPEN_UNTIL 且不越界声称",
+            f"{st2} reason={ev2.get('reason')}", st2 == "OPEN_UNTIL" and note_ok)
+
+    # T55 导航页不承载时效语义
+    st3, _ = classify_deadline(_j.dumps("2020-01-01"), "NAVIGATION")
+    _assert("T55", "截止日期状态", "导航页日期不参与时效判定（R1）",
+            st3, st3 == "NOT_APPLICABLE")
+
+    # T56 非日期标记值不得当成日期
+    st4, _ = classify_deadline(_j.dumps("OPEN_START"), "ADMISSION_ANNOUNCEMENT")
+    _assert("T56", "截止日期状态", "OPEN_START 标记值判 NO_DATE",
+            st4, st4 == "NO_DATE")
+
+    # T57 全库交叉：EXPIRED 不得与"官方明示开放申请"以外的语义冲突
+    with session() as conn:
+        bad = conn.execute("""
+            SELECT COUNT(*) c FROM ann_classification
+            WHERE deadline_state='EXPIRED' AND page_type IN ('NAVIGATION','FAQ')
+        """).fetchone()["c"]
+    _assert("T57", "截止日期状态", "导航/FAQ 页不得出现 EXPIRED（R1 强制）",
+            f"违规 {bad} 条", bad == 0)
+
+    # T58 依据分级：官方明示与系统推断必须能区分
+    from ..api.chatbot import evidence_grade
+    g_a = evidence_grade("ACCEPTING_APPLICATION", "VALID", "OPEN_UNTIL")
+    g_b = evidence_grade("UNKNOWN", "VALID", "EXPIRED")
+    # 状态未明时不得声称依据很强：必须落 C_/D_（B_ 语义已并入 C_）。
+    _assert("T58", "截止日期状态", "确证等级可区分官方明示/系统推断",
+            f"{g_a} / {g_b}", str(g_a).startswith("A") and str(g_b).startswith("C"))
+
+
+def t_dedup():
+    """同校同 URL 多次抓取不得对外重复呈现。"""
+    def _assert(cid, cat, name, actual, ok):
+        rec(cid, cat, name, cid, "见 actual", actual, "PASS" if ok else "FAIL")
+
+    with session() as conn:
+        dup = conn.execute("""
+            SELECT COUNT(*) c FROM (
+              SELECT school_id, source_url, COUNT(*) n FROM announcements
+              WHERE source_url IS NOT NULL
+              GROUP BY school_id, source_url HAVING n > 1)
+        """).fetchone()["c"]
+        no_snap = conn.execute(
+            "SELECT COUNT(*) c FROM announcements WHERE snapshot_id IS NULL").fetchone()["c"]
+    # T59 原始表允许有历史抓取（保留变更痕迹），但不得有无快照的占位公告
+    _assert("T59", "去重与追溯", "不存在无快照依据的公告",
+            f"无快照 {no_snap} 条", no_snap == 0)
+    # T60 占位 URL 不得残留
+    with session() as conn:
+        ph = conn.execute(
+            "SELECT COUNT(*) c FROM announcements WHERE source_url LIKE '%t/unavail%'"
+        ).fetchone()["c"]
+    _assert("T60", "去重与追溯", "占位 URL 已清除",
+            f"残留 {ph} 条", ph == 0)
+
+
 def main():
     for fn in (t_normal, t_fuzzy, t_wrong_domain, t_missing_date,
                t_attachment, t_expired, t_unavailable, t_model_error, t_semantics,
-               t_p1_defects, t_chatbot_e2e, t_grade_norm, t_multi_turn):
+               t_p1_defects, t_chatbot_e2e, t_grade_norm, t_multi_turn,
+               t_deadline_state, t_dedup):
         try:
             fn()
         except Exception as e:  # noqa: BLE001

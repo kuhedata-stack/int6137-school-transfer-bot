@@ -47,6 +47,28 @@ GRADE_RE = re.compile(r"(小[一二三四五六]|中[一二三四五六]|P[1-6]|
 CN_GRADE = {"小一": "P1", "小二": "P2", "小三": "P3", "小四": "P4", "小五": "P5", "小六": "P6",
             "中一": "S1", "中二": "S2", "中三": "S3", "中四": "S4", "中五": "S5", "中六": "S6"}
 
+def evidence_grade(state: str, d_status: str, dl_state: str | None) -> str:
+    """给家长看的数据可信度分级。
+
+    区分"官方明说"与"系统推断"是本项目的学术底线：家长不能把系统按日期
+    算出来的结论当成学校承诺。A_ 一定有官方用语支撑，B_ 只是日期运算结果。
+    """
+    if state == "ACCEPTING_APPLICATION":
+        return "A_官方明示开放申请"
+    if state == "CLOSED":
+        return "A_官方明示已截止"
+    # 注意：申请状态无法判定时，不能拿"截止日期已过"冒充整体依据很强。
+    # 那两个维度回答的是不同问题（学校有没有说在收 vs 日期过去没有），
+    # 混在一行会让家长以为"状态已确认"（实测出现过"依据B / 状态无法判定"的矛盾）。
+    if dl_state == "EXPIRED":
+        return "C_状态未明，但截止日已过"
+    if dl_state == "OPEN_UNTIL":
+        return "C_状态未明，但截止日未到"
+    if d_status == "VALID":
+        return "C_有日期但状态未载明"
+    return "D_仅知有招生安排"
+
+
 STATUS_DISCLOSURE = {
     "ACCEPTING_APPLICATION": "该校正在接受插班申请，但**官方并未表示一定有学位空缺**（接受申请 ≠ 有空缺）。",
     "VACANCY_CONFIRMED": "该校官方明确表示**有空缺学位/尚余学额**。",
@@ -78,7 +100,8 @@ def parse_intent(text: str) -> dict:
 def search_announcements(intent: dict, school_hint: str | None = None) -> list[dict]:
     sql = """
     SELECT DISTINCT a.ann_id, a.school_id, sm.name_cn, sm.name_en, sm.district_cn,
-           sm.district_en, sm.level, a.lifecycle, a.source_url, a.first_seen
+           sm.district_en, sm.level, sm.address_cn, sm.phone AS edb_phone,
+           a.lifecycle, a.source_url, a.first_seen
     FROM announcements a JOIN school_master sm ON sm.school_id=a.school_id
     WHERE 1=1
     """
@@ -178,12 +201,22 @@ def answer(question: str, school_hint: str | None = None, session_id: str | None
         conn.execute("INSERT OR IGNORE INTO chat_sessions (session_id,created_at) VALUES (?,?)",
                      (session_id, now_iso()))
 
+    def _stat(kind: str) -> str:
+        with session() as _c:
+            if kind == "schools_total":
+                return str(_c.execute("SELECT COUNT(*) c FROM school_master").fetchone()["c"])
+            if kind == "schools_with_ann":
+                return str(_c.execute(
+                    "SELECT COUNT(DISTINCT school_id) c FROM announcements").fetchone()["c"])
+            return str(_c.execute("SELECT COUNT(*) c FROM announcements").fetchone()["c"])
+
     if unconstrained:
         lines = [
             "**未能确定您想查询哪所学校或哪个地区。**",
             "",
-            "本站目前收录 **101 所**已通过合规审查的香港中小学（共 1,169 所分区数据），"
-            "公告只覆盖其中已公开监测的一百多所。",
+            f"本站已对 **{_stat('schools_total')} 所**香港中小学建档，"
+            f"其中 **{_stat('schools_with_ann')} 所**已抓取到官方招生页面，"
+            f"可检索公告 **{_stat('announcements')} 条**。",
             "",
             "请补充任一条件，我就能给出带官方来源的答案：",
             "- **地区**：例如「九龍城區」「沙田區」「中西區」",
@@ -224,6 +257,17 @@ def answer(question: str, school_hint: str | None = None, session_id: str | None
             by_school[r["school_id"]] = r
     results = list(by_school.values())
 
+    # 同校同 URL 多次抓取会各建一条公告（实测 ann2/61/68/1669 都是
+    # kcobaps2.edu.hk/tc/application 的 4 次抓取），对外只保留最新那一条，
+    # 否则家长会看到同一页面被重复列 4 次，且过期状态被重复计数。
+    _by_url: dict = {}
+    for _r in results:
+        _k = (_r.get("school_id"), (_r.get("source_url") or "").rstrip("/"))
+        _cur = _by_url.get(_k)
+        if _cur is None or (_r.get("ann_id") or 0) > (_cur.get("ann_id") or 0):
+            _by_url[_k] = _r
+    results = list(_by_url.values())
+
     # 家长问"有没有空缺"时，若命中结果里没有任何一条是强断言，
     # 必须明确说明"≠ 确认有空位"（红线 R3）。
     vacancy_note = ""
@@ -246,6 +290,15 @@ def answer(question: str, school_hint: str | None = None, session_id: str | None
             g_status, g_val, _ = field_value(conn, r["ann_id"], "grade")
             y_status, y_val, _ = field_value(conn, r["ann_id"], "school_year")
             p_status, p_val, _ = field_value(conn, r["ann_id"], "phone")
+            # 截止日期的相对今天状态：只陈述日期事实，不推断"是否正在收申请"
+            _ds = conn.execute(
+                "SELECT deadline_state, deadline_evidence FROM ann_classification WHERE ann_id=?",
+                (r["ann_id"],)).fetchone()
+            dl_state = _ds["deadline_state"] if _ds else None
+            try:
+                dl_ev = json.loads(_ds["deadline_evidence"]) if _ds and _ds["deadline_evidence"] else {}
+            except Exception:
+                dl_ev = {}
 
         state = st_val if st_status == "VALID" else "UNKNOWN"
         disclosure = STATUS_DISCLOSURE.get(state, STATUS_DISCLOSURE["UNKNOWN"])
@@ -257,6 +310,13 @@ def answer(question: str, school_hint: str | None = None, session_id: str | None
             dl = "官方另行通知（日期待定）"
         elif d_status == "VALID":
             dl = f"**{d_val}**"
+            # 相对今天的事实陈述。注意措辞：过了截止日说"已过"，
+            # 没过只说"尚余 N 天"，绝不说"正在接受申请"——那是 application_status 的事。
+            _days = dl_ev.get("days_from_today")
+            if dl_state == "EXPIRED" and isinstance(_days, int):
+                dl += f"（**已过 {-_days} 天**，请留意是否已开放新一轮）"
+            elif dl_state == "OPEN_UNTIL" and isinstance(_days, int):
+                dl += f"（尚余 {_days} 天，**不代表已开放申请**）"
         elif d_status == "CONFLICT":
             dl = f"官方页面出现多个日期，需人工核对（{d_raw}）"
         elif d_status == "SOURCE_MISSING":
@@ -281,15 +341,21 @@ def answer(question: str, school_hint: str | None = None, session_id: str | None
         if g_status == "VALID" and isinstance(g_val, str) and re.search(r"[至到\-–~]", g_val):
             grade_scope_note = "（该公告覆盖多个年级，**各年级截止日期可能不同，请以官网为准**）"
 
+        _grade = evidence_grade(state, d_status, dl_state)
         blocks.append(
             f"**{r['name_cn']}**（{r['district_cn']}｜{r['level']}）\n"
+            f"- 依据强度：`{_grade}`\n"
             f"- 状态：{disclosure}\n"
             f"- 申请年级：{grade}{grade_scope_note}｜学年：{sy}\n"
             f"- 截止日期：{dl}\n"
             f"- 联系电话：{phone}\n"
-            f"- 官方来源：{r['source_url']}（抓取于 {r['first_seen']}）"
+            + (f"- 学校地址：{r['address_cn']}（教育局注册地址）\n"
+               if r.get("address_cn") else "")
+            + f"- 官方来源：{r['source_url']}（抓取于 {r['first_seen']}）"
         )
         cited.append({"ann_id": r["ann_id"], "school": r["name_cn"],
+                      "deadline_state": dl_state,
+                      "evidence_grade": evidence_grade(state, d_status, dl_state),
                       "url": r["source_url"], "status": state})
 
     header = "以下为**官方页面**信息，逐条附来源链接与抓取时间："
@@ -305,6 +371,11 @@ def answer(question: str, school_hint: str | None = None, session_id: str | None
     text = header + "\n" + inherit_note + vacancy_note + "\n\n" + "\n\n".join(blocks)
     _log_turn(session_id, question, "search", text, cited,
               status_used=",".join({c["status"] for c in cited}), slots=intent)
+    if blocks:
+        text += ("\n> **依据强度说明**：`A_` 为学校官方页面明确写出申请状态；"
+                 "`C_` 表示官方未写状态、仅有日期或其他弱信息；`D_` 表示仅知有招生安排。"
+                 "**请以官网为准**。截止日未到不等于已开放申请，"
+                 "官网未写「尚有学位」也不等于没有学位。\n")
     return {"session_id": session_id, "intent": intent, "answer": text,
             "cited": cited, "result_count": len(results)}
 
