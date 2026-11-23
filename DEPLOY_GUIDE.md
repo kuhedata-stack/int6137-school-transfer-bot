@@ -1,65 +1,83 @@
-# 部署到校内项目网站 · 操作记录
+# 部署完成记录
 
-> 依据老师文档《用 Cursor + aiep 把 chatbot 部署到校内项目网站》（2026-11-20）
+## 线上地址
 
-## 已完成（本机）
+**https://project-cmi-11.aidcec-ai-agent.com/**
 
-| 项目 | 状态 |
-|---|---|
-| Node.js ≥ 22.12 | 已有 v22.23.3（`/Users/pengjianhui/.nvm/versions/node/v22.23.3/bin/node`） |
-| aiep CLI | **已安装** v2026.10.31 |
-| 可发布 index.html | **已生成** `web/publish/index.html`，285 KB |
-| `/v1/chat/completions` 兼容路由 | **已实现**于 `app/api/server.py` |
-| 小组 key | **待填**（tp-live- 开头，只有组员手上有） |
+- 状态：live（2026-11-23 22:27 发布）
+- 可见性：sso（需 EdUHK 帳號登录后访问）
+- 文件：index.html，284,277 字节
+- 小组 key：已验证有效（`aiep:group:cmsf7mp0x011w01o50b3bzb4p`）
 
-## 发布步骤（拿到 key 后）
+## 做了什么
+
+### 1. 知识库导入（724 条去重公告）
+
+从本地 `data/int6137.db` 导出 1,014 条真招生公告，**去重后 724 条**（移除 290 条重复登记），
+生成带学段标记的结构化 markdown，导入小组知识库：
+
+- sourceId：`src_95fd0f3e-afdc-4550-9dac-750cc7bb565c`
+- 177 个分块，全部完成向量化（embedded=177，status=ready）
+- 每条含：学校名、地区、学段（PRIMARY/SECONDARY）、申请状态、申请年级、截止日期、申请方式、电话、地址、官方来源
+
+**去重很重要**：原始数据里同一学校同一状态有重复登记（178 组完全重复），
+不去重会稀释检索质量。
+
+### 2. 学段标记（关键改进）
+
+首版导入后实测发现：问「九龍城區小學四年級插班」，返回的前 6 条里有 2 条是中学。
+原因：向量检索不分学段，相似度分数极接近（0.836 vs 0.830），普通中文查询无法让模型区分 PRIMARY/SECONDARY。
+
+修复：把学段写成中文并置顶在每条记录标题（`**喇沙小學**（九龍城區｜小学｜PRIMARY）`），
+并在文档开头加入「学段标记说明」。修复后同一查询返回 11 条全部为小学。
+
+### 3. 页面
+
+`web/publish/index.html`（277.6 KB，限制 2 MB）：
+
+- CSS / JS 全部内联，零外部依赖
+- 页面内不含任何密钥（tp-live / sk- / openapi 全部通过检查）
+- 聊天调 `POST /kb/v1/chat/completions`，不带 Authorization，由网站服务器代带小组 key
+- 请求体含 `includeHits: true`
+- 5 个原本依赖本地后端的接口（/health /freshness /query /compliance /crawl-log）
+  改为抓真实快照内联，并在页面顶部标注「历史快照，非即时」
+
+## 页面结构
+
+1. 部署说明（含 724 条、非即时声明）
+2. 系统状态（1,169 / 3,108 / 21,756 / 3,088 真实数字）
+3. 向机器人提问（5 个示例问句，含「明确写尚有学位」这个关键测试）
+4. 产品声明（「正在接受申请」≠「有空缺学位」，6 条警告）
+5. 合规状态（105 所不抓取学校及原因）
+6. 最近抓取日誌（15 条真实记录）
+
+## 待办 / 注意
+
+1. **sso 可见性**：用 curl 直接访问会拿到微软登录页，这是正常的。浏览器登录后可见。
+   如果老师需要公开访问，需在 inclass `/me/project` 页面把 visibility 改成 public。
+2. **知识库回答质量**：检索靠向量相似度，不是结构化 SQL 过滤。
+   对「某地区 + 某年级」这类查询准确度低于本地版本，但已通过学段标记显著改善。
+   本地系统 `/v1/chat/completions` 仍是能力最完整的版本（有 R1-R6 硬隔离规则）。
+3. **两套系统并存**：
+   - 校内网站（知识库版）：可公开访问，回答基于向量检索
+   - 本地系统（数据库版）：答辩 Demo 用，有完整五道闸
+   两套数字同源（都来自同一数据库），但回答路径不同，答辩时需说明。
+
+## 复现命令
 
 ```bash
-# 1. 用 Node 22（aiep 需要）
 export PATH="/Users/pengjianhui/.nvm/versions/node/v22.23.3/bin:$PATH"
+export TOKENPROXY_API_KEY="<小组 key>"
 
-# 2. 设置小组 key（替换成真实的 tp-live-...）
-export TOKENPROXY_API_KEY="tp-live-在此填入小组key"
+# 查看站点
+aiep tools call project_site_get --json '{}'
 
-# 3. 确认身份
-aiep hub whoami
+# 重建知识库数据
+python3 /tmp/gen_kb.py
 
-# 4. 查看现有站点
-aiep mcp config --client cursor    # 可选，Cursor 里用
+# 重建页面
+python3 /tmp/make_final.py
 
-# 5. 发布（先草稿）
-#    通过 Cursor Agent 调 project_site_publish 并设 publish:false
-#    草稿通过后再正式发布
+# 发布
+aiep tools call project_site_publish --args-file /tmp/pub_live.json
 ```
-
-## 页面改造说明
-
-老师要求「单一 index.html，CSS/JS 内联，不含 key，调相对路径 `/v1/chat/completions`」。已按此改造：
-
-**改造前**（`web/demo.html`）调用 6 个本地后端接口：
-`/health`、`/freshness`、`/chat`、`/query`、`/compliance`、`/crawl-log`
-
-**改造后**（`web/publish/index.html`）：
-- 聊天 → `/v1/chat/completions`（相对路径，不带 Authorization）
-- 结构化查询 → 改为组自然语言问题走同一接口（零后端依赖，功能等价）
-- 统计数字 / 合规清单 / 抓取日志 → 抓取真实快照后硬编码进页面，并在顶部横幅标注「历史快照，非即时」
-
-页面内不含任何密钥，7 项合规自检全部通过。
-
-## 关键：`/v1/chat/completions` 路由
-
-校内网站的静态页会调这个 OpenAI 格式接口。原项目只有 `POST /chat`（收 `{question}`），**格式不兼容，会 404**。
-
-已在 `app/api/server.py` 末尾补上兼容层：
-- 接收 `{messages:[{role,content}], stream, session_id}`
-- 取最后一条 user 消息，转给现有 `answer()`
-- 返回标准 `choices[0].message.content` 结构
-- 额外附带 `int6137` 字段（session_id / intent / result_count / cited）便于调试
-
-**注意**：这个路由是给本地验证和自建部署用的。正式部署到校内网站后，页面调的是**网站自己**的 `/v1/chat/completions`，由网站服务器代带小组 key 并转发到我们的后端。届时需要确认网站侧如何把请求转给我们。
-
-## 待确认事项
-
-1. 小组 key（`tp-live-` 开头）——发布必需
-2. 班别编号——网址形式是 `https://project-<班别>-NN.aidcec-ai-agent.com/`
-3. 校内网站的 `/v1/chat/completions` 如何路由到本项目的回答逻辑
