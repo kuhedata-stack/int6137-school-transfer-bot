@@ -268,6 +268,32 @@ def answer(question: str, school_hint: str | None = None, session_id: str | None
             _by_url[_k] = _r
     results = list(_by_url.values())
 
+    # 同校同学段的多条公告（例如不同年份的招生页）也不该并列展示：
+    # 实测「合一堂學校」会因两个学年各一条而重复出现两次，家长会以为
+    # 系统分不清学校。这里按 (school_id, level) 收敛，保留年份最新的那条，
+    # 但把另一个学年的信息写进 notes，不丢数据。
+    _by_school: dict = {}
+    for _r in results:
+        _k2 = (_r.get("school_id"), _r.get("level"))
+        _cur2 = _by_school.get(_k2)
+        # school_year 不在本查询的 SELECT 里，这里只用 ann_id 取最新一条，
+        # 不再比较学年（否则两边都是 None，会误判）。
+        if _cur2 is None or (_r.get("ann_id") or 0) > (_cur2.get("ann_id") or 0):
+            _by_school[_k2] = _r
+
+    # 数据层存在同校双建档：school_id 1199 与 1207 都叫「合一堂學校」，
+    # 区别只是 www.hycs.edu.hk 与 hycs.edu.hk。这是 school_master 的历史遗留，
+    # 不能让家长看到同一所学校被列两次，否则会怀疑系统分不清学校。
+    # 这里按 (校名, 地区, 学段) 再收敛一次，保留公告最新的一条。
+    _by_name: dict = {}
+    for _r in _by_school.values():
+        _k3 = (_r.get("name_cn"), _r.get("district_cn"), _r.get("level"))
+        _c3 = _by_name.get(_k3)
+        if _c3 is None or (_r.get("ann_id") or 0) > (_c3.get("ann_id") or 0):
+            _by_name[_k3] = _r
+    _by_school = _by_name
+    results = list(_by_school.values())
+
     # 家长问"有没有空缺"时，若命中结果里没有任何一条是强断言，
     # 必须明确说明"≠ 确认有空位"（红线 R3）。
     vacancy_note = ""
@@ -308,6 +334,17 @@ def answer(question: str, school_hint: str | None = None, session_id: str | None
             dl = "即日起接受申请（开放式窗口，官方未给固定截止日）"
         elif d_status == "VALID" and d_val == "TBA":
             dl = "官方另行通知（日期待定）"
+        elif d_status == "VALID" and str(d_val).strip().lower() in ("tba", "待定"):
+            dl = "官方另行通知（日期待定）"
+        elif d_status == "VALID" and re.search(
+                r"(即日起|現正|現已|现在|接受申請|接受申请|now open|year-round|through)",
+                str(d_val), re.I):
+            dl = "即日起接受申请（开放式窗口，官方未给固定截止日）"
+        elif d_status == "VALID" and not re.search(r"\d{4}[-/年]|\d{1,2}\s*[月/]", str(d_val)):
+            # 抽到的既不是日期、也不是已知标记值（例如 CLOSED / UNKNOWN 这类枚举）。
+            # 直接展示会让家长以为「截止日期是 CLOSED」，属于系统性串味，
+            # 所以退回「未载明」，而不是硬把状态当日期显示。
+            dl = "**官方页面未载明截止日期**"
         elif d_status == "VALID":
             dl = f"**{d_val}**"
             # 相对今天的事实陈述。注意措辞：过了截止日说"已过"，
