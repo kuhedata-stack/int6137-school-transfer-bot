@@ -403,3 +403,55 @@ def chat_history(session_id: str | None = None, limit: int = 50):
     params.append(limit)
     with session() as conn:
         return {"turns": [dict(r) for r in conn.execute(sql, params)]}
+
+
+# ─────────────────────────────────────────────────────────────
+# OpenAI 兼容层：供校内项目网站（/v1/chat/completions）调用。
+# 校内静态页不带 key，服务器侧代带小组 key；本路由只做协议转换。
+# ─────────────────────────────────────────────────────────────
+class OAIMessage(BaseModel):
+    role: str
+    content: str
+
+
+class OAIRequest(BaseModel):
+    messages: list[OAIMessage]
+    model: str | None = None
+    stream: bool = False
+    session_id: str | None = None
+
+
+@app.post("/v1/chat/completions")
+def openai_chat(req: OAIRequest):
+    from .chatbot import answer
+
+    user_msgs = [m for m in req.messages if m.role == "user"]
+    if not user_msgs:
+        raise HTTPException(400, "messages must contain a user message")
+    q = user_msgs[-1].content.strip()
+    if not q:
+        raise HTTPException(400, "user message is empty")
+
+    res = answer(q, session_id=req.session_id)
+    text = res.get("answer") or ""
+    return {
+        "id": "chatcmpl-int6137",
+        "object": "chat.completion",
+        "created": int(__import__("time").time()),
+        "model": req.model or "int6137-school-transfer",
+        "choices": [
+            {
+                "index": 0,
+                "message": {"role": "assistant", "content": text},
+                "finish_reason": "stop",
+            }
+        ],
+        "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
+        # 保留原始结构化字段，便于调试（不影响 OpenAI 兼容性）
+        "int6137": {
+            "session_id": res.get("session_id"),
+            "intent": res.get("intent"),
+            "result_count": res.get("result_count"),
+            "cited": res.get("cited"),
+        },
+    }
