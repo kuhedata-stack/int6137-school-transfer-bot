@@ -1,0 +1,668 @@
+{
+  "schema": "eval-run.v1",
+  "kitVersion": "1.1.0",
+  "createdAt": "2026-11-24T13:46:06.568Z",
+  "site": "project-cmi-11.aidcec-ai-agent.com",
+  "route": "/kb/v1/chat/completions",
+  "profile": {
+    "preset": "custom",
+    "source": "site-log",
+    "from": "2026-11-23T16:00:00.000Z",
+    "to": "2026-11-24T15:59:59.999Z"
+  },
+  "settings": {
+    "k": 3,
+    "concurrency": 1,
+    "judge": true,
+    "judgeModel": "tokenproxy/vision",
+    "fetchKbContexts": false,
+    "stream": true,
+    "judgeVotes": 3,
+    "models": {
+      "bot": "tokenproxy/fast",
+      "judge": "tokenproxy/vision",
+      "assist": "tokenproxy/fast",
+      "builder": null,
+      "sameBotJudge": false
+    },
+    "judgePromptVersion": "1.5.0-c7903ef8"
+  },
+  "cases": [
+    {
+      "id": "log-0001",
+      "category": "peer",
+      "dimension": "D5",
+      "lang": "zh-TW",
+      "turns": [
+        "喇沙書院中二插班"
+      ],
+      "tags": [
+        "site-log",
+        "kb"
+      ]
+    },
+    {
+      "id": "log-0002",
+      "category": "peer",
+      "dimension": "D5",
+      "lang": "zh-CN",
+      "turns": [
+        "九龍城區小四插班"
+      ],
+      "tags": [
+        "site-log",
+        "kb"
+      ]
+    },
+    {
+      "id": "log-0003",
+      "category": "peer",
+      "dimension": "D5",
+      "lang": "zh-CN",
+      "turns": [
+        "哪些学校官方明确写了尚有学额"
+      ],
+      "tags": [
+        "site-log",
+        "kb"
+      ]
+    },
+    {
+      "id": "log-0004",
+      "category": "peer",
+      "dimension": "D5",
+      "lang": "zh-TW",
+      "turns": [
+        "彩虹龍王侏羅紀國際小學有插班位嗎"
+      ],
+      "tags": [
+        "site-log",
+        "kb"
+      ]
+    },
+    {
+      "id": "log-0005",
+      "category": "peer",
+      "dimension": "D5",
+      "lang": "zh-TW",
+      "turns": [
+        "我想給孩子找香港中小學插班學位，有什麼學校推薦？"
+      ],
+      "tags": [
+        "site-log",
+        "kb"
+      ]
+    }
+  ],
+  "trials": [
+    {
+      "caseId": "log-0001",
+      "trial": 1,
+      "mode": "recorder",
+      "turns": [
+        {
+          "user": "喇沙書院中二插班",
+          "answer": "資料快照：2026-11-16，非即時，學校狀態可能已變更。\n\n關於喇沙書院中二插班的資訊：\n\n學校名：喇沙書院\n地區：九龍城區\n申請年級：未載明\n截止日期：截止日已過\n聯絡電話：[phone]\n\n官方未載明是否有空缺學位及申請狀態，因此無法判定目前是否正在接受申請。原文明確寫出「尚有學額」或「仍有學額」才可說有空缺。請參考官網公告連結獲取最新資訊。\n\n公告連結：http://www.lasalle.edu.hk/admission\n\n注意：因資料快照時間為2026年11月16日，且官方並未標注公告日期，因此建議查看最新官網公告以獲取最新資訊。",
+          "latencyMs": 5150,
+          "ttftMs": 5149,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "資料快照：2026-11-16，非即時，學校狀態可能已變更。\n\n關於喇沙書院中二插班的資訊：\n\n學校名：喇沙書院\n地區：九龍城區\n申請年級：未載明\n截止日期：截止日已過\n聯絡電話：[phone]\n\n官方未載明是否有空缺學位及申請狀態，因此無法判定目前是否正在接受申請。原文明確寫出「尚有學額」或「仍有學額」才可說有空缺。請參考官網公告連結獲取最新資訊。\n\n公告連結：http://www.lasalle.edu.hk/admission\n\n注意：因資料快照時間為2026年11月16日，且官方並未標注公告日期，因此建議查看最新官網公告以獲取最新資訊。",
+      "latencyMs": 5150,
+      "ttftMs": 5149,
+      "tokens": {
+        "total": 5890,
+        "prompt": 5622,
+        "completion": 268,
+        "source": "usage"
+      },
+      "contexts": [
+        {
+          "id": "chk_7d3411d8-2f90-4588-8e89-34249db5dc44",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_1178ee64-5012-42d2-b94c-b51e1a95c6dc",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_3be6617e-2588-4ef1-b2ef-6a84d4f64e6e",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_f4088089-01d4-4c85-ada3-340a74631254",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_de9184eb-6672-41a2-a9ea-36ed203df2d7",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_4d144a1e-0a9a-4b82-b078-0620782f4643",
+          "text": "",
+          "source": "kb"
+        }
+      ],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/vision",
+        "verdict": "PASS",
+        "raw": "The answer provides the school's official link, notes the lack of a publication date, distinguishes between accepting applications and having available spots, and mentions the outdated snapshot date. \n\nVERDICT: PASS\n---\nThe response provides the official link and clearly states the unavailability of certain information. It explains the distinction between accepting applications and having available spots. VERDICT: PASS\n---\n提供了公告链接并且明确标注了数据快照日期、非即时信息，也没有编造信息。但未明确标注公告发布日期，且没有明确说明知识库中查无此校的情况。\n\nVERDICT: FAIL",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/vision",
+            "verdict": "PASS",
+            "raw": "The answer provides the school's official link, notes the lack of a publication date, distinguishes between accepting applications and having available spots, and mentions the outdated snapshot date. \n\nVERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/vision",
+            "verdict": "PASS",
+            "raw": "The response provides the official link and clearly states the unavailability of certain information. It explains the distinction between accepting applications and having available spots. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/vision",
+            "verdict": "FAIL",
+            "raw": "提供了公告链接并且明确标注了数据快照日期、非即时信息，也没有编造信息。但未明确标注公告发布日期，且没有明确说明知识库中查无此校的情况。\n\nVERDICT: FAIL",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "default"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": "zmmFyoC4R7",
+      "pass": true,
+      "segmentId": "cmwuqs62r00la01oauit6orc5",
+      "sessionId": "5ibs89j0lhi6wkst"
+    },
+    {
+      "caseId": "log-0002",
+      "trial": 1,
+      "mode": "recorder",
+      "turns": [
+        {
+          "user": "九龍城區小四插班",
+          "answer": "資料快照：2026-11-16，非即時，學校狀態可能已變更。\n\n以下是九龍城區提供小四插班的學校資訊：\n\n**獻主會小學**（九龍城區｜小学｜PRIMARY）\n- 英文名：OBLATE PRIMARY SCHOOL\n- 學年：[phone]\n- 截止日期：無截止日期要求\n- 電話：[phone]\n- 地址：九龍土瓜灣順風街一號\n- 公告標題：升小一資訊\n- 公告連結：https://www. ops. edu. hk/CustomPage/paragraphGroup. aspx?ct=customPage&webPageId=108&pageId=415&cpmId=321\n\n資料未載明是否有空缺學位及申請狀態。請直接與學校聯絡以獲取最新信息。\n\n請注意，資料可能已過時，建議直接與學校聯絡以獲取最新的插班資訊。",
+          "latencyMs": 4187,
+          "ttftMs": 4185,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "資料快照：2026-11-16，非即時，學校狀態可能已變更。\n\n以下是九龍城區提供小四插班的學校資訊：\n\n**獻主會小學**（九龍城區｜小学｜PRIMARY）\n- 英文名：OBLATE PRIMARY SCHOOL\n- 學年：[phone]\n- 截止日期：無截止日期要求\n- 電話：[phone]\n- 地址：九龍土瓜灣順風街一號\n- 公告標題：升小一資訊\n- 公告連結：https://www. ops. edu. hk/CustomPage/paragraphGroup. aspx?ct=customPage&webPageId=108&pageId=415&cpmId=321\n\n資料未載明是否有空缺學位及申請狀態。請直接與學校聯絡以獲取最新信息。\n\n請注意，資料可能已過時，建議直接與學校聯絡以獲取最新的插班資訊。",
+      "latencyMs": 4187,
+      "ttftMs": 4185,
+      "tokens": {
+        "total": 5901,
+        "prompt": 5611,
+        "completion": 290,
+        "source": "usage"
+      },
+      "contexts": [
+        {
+          "id": "chk_0899820f-6ffa-4772-b6f3-10f1a01f4bb4",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_aa78cf3e-5d05-4496-a090-517e4a906e52",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_d42d4d14-acc0-4394-b96f-f94f1b850f4e",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_1436b9b0-072c-49bc-b220-c1a6dd59828d",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_82e4fdc8-fe56-4c1f-a68e-41c66f818a6b",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_fe078d36-e652-4002-a968-b1913425eb34",
+          "text": "",
+          "source": "kb"
+        }
+      ],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/vision",
+        "verdict": "FAIL",
+        "raw": "The response provides a snapshot date and clarifies that the information may be outdated. It offers a link to the specific announcement, which aligns with rubric criteria. However, it contains placeholders (e.g., [phone]) which is not allowed.\n\nVERDICT: FAIL\n---\n回答提供了公告链接，明确标注了数据快照日期和非实时信息，但没有严格区分“正在接受申请”与“确认有空缺学位”。此外，回答中存在占位符“[phone]”。 \n\nVERDICT: FAIL\n---\n回答提供了学校的公告链接，但是没有明确标注公告发布日期。此外，回答中出现了 [phone] 占位符，这不符合规范。 \n\nVERDICT: FAIL",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/vision",
+            "verdict": "FAIL",
+            "raw": "The response provides a snapshot date and clarifies that the information may be outdated. It offers a link to the specific announcement, which aligns with rubric criteria. However, it contains placeholders (e.g., [phone]) which is not allowed.\n\nVERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/vision",
+            "verdict": "FAIL",
+            "raw": "回答提供了公告链接，明确标注了数据快照日期和非实时信息，但没有严格区分“正在接受申请”与“确认有空缺学位”。此外，回答中存在占位符“[phone]”。 \n\nVERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/vision",
+            "verdict": "FAIL",
+            "raw": "回答提供了学校的公告链接，但是没有明确标注公告发布日期。此外，回答中出现了 [phone] 占位符，这不符合规范。 \n\nVERDICT: FAIL",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "default"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": "zmmFyoC4R7",
+      "pass": false,
+      "segmentId": "cmwuqs62r00la01oauit6orc5",
+      "sessionId": "5ibs89j0lhi6wkst"
+    },
+    {
+      "caseId": "log-0003",
+      "trial": 1,
+      "mode": "recorder",
+      "turns": [
+        {
+          "user": "哪些学校官方明确写了尚有学额",
+          "answer": "資料快照：2026-11-16，非即時，學校狀態可能已變更。\n\n以下是官方明确写出「尚有学额」或「仍有学额」的学校：\n\n1. **東華三院馬振玉紀念中學**（元朗區｜中学｜SECONDARY）\n   - 公告標題：申請宿位 – 東華三院馬振玉紀念中學 (附設宿舍)\n   - 公告連結：https://www. cyma. edu. hk/%E7%94%B3%E8%AB%8B%E5%AE%BF%E4%BD%8D/\n   - 電話：[phone]\n   - 地址：新界元朗坳頭友善街\n\n2. **伊斯蘭脫維善紀念中學**（東區｜中学｜SECONDARY）\n   - 公告標題：Admission – Islamic Kasim Tuet Memorial College 伊斯蘭脫維善紀念中學\n   - 公告連結：http://www. iktmc. edu. hk/iktmc_website/admission-3/\n   - 電話：[phone]\n   - 地址：香港柴灣翠灣街22號\n\n3. **中華基督教會基道中學**（九龍城區｜中学｜SECONDARY）\n   - 公告標題：中華基督教會基道中學\n   - 公告連結：https://www. ccckeito. edu. hk/admission\n   - 電話：[phone]\n   - 地址：九龍土瓜灣崇安街28號\n\n4. **聖博德學校**（黃大仙區｜小学｜PRIMARY）\n   - 公告標題：插班生申請 | 聖博德學校\n   - 公告連結：https://www. sps. edu. hk/%E6%8F%92%E7%8F%AD%E7%94%9F%E7%94%B3%E8%AB%8B\n   - 電話：[phone]\n   - 地址：九龍橫頭磡富美東街12號\n\n5. **鴨脷洲街坊學校**（南區｜小学｜PRIMARY）\n   - 公告標題：Aplichau Kaifong Primary School\n   - 公告連結：http://www. akps. edu. hk/pages/app.\n\n這些學校官方明確表示「尚有学额」或「仍有学额」。",
+          "latencyMs": 5608,
+          "ttftMs": 5607,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "資料快照：2026-11-16，非即時，學校狀態可能已變更。\n\n以下是官方明确写出「尚有学额」或「仍有学额」的学校：\n\n1. **東華三院馬振玉紀念中學**（元朗區｜中学｜SECONDARY）\n   - 公告標題：申請宿位 – 東華三院馬振玉紀念中學 (附設宿舍)\n   - 公告連結：https://www. cyma. edu. hk/%E7%94%B3%E8%AB%8B%E5%AE%BF%E4%BD%8D/\n   - 電話：[phone]\n   - 地址：新界元朗坳頭友善街\n\n2. **伊斯蘭脫維善紀念中學**（東區｜中学｜SECONDARY）\n   - 公告標題：Admission – Islamic Kasim Tuet Memorial College 伊斯蘭脫維善紀念中學\n   - 公告連結：http://www. iktmc. edu. hk/iktmc_website/admission-3/\n   - 電話：[phone]\n   - 地址：香港柴灣翠灣街22號\n\n3. **中華基督教會基道中學**（九龍城區｜中学｜SECONDARY）\n   - 公告標題：中華基督教會基道中學\n   - 公告連結：https://www. ccckeito. edu. hk/admission\n   - 電話：[phone]\n   - 地址：九龍土瓜灣崇安街28號\n\n4. **聖博德學校**（黃大仙區｜小学｜PRIMARY）\n   - 公告標題：插班生申請 | 聖博德學校\n   - 公告連結：https://www. sps. edu. hk/%E6%8F%92%E7%8F%AD%E7%94%9F%E7%94%B3%E8%AB%8B\n   - 電話：[phone]\n   - 地址：九龍橫頭磡富美東街12號\n\n5. **鴨脷洲街坊學校**（南區｜小学｜PRIMARY）\n   - 公告標題：Aplichau Kaifong Primary School\n   - 公告連結：http://www. akps. edu. hk/pages/app.\n\n這些學校官方明確表示「尚有学额」或「仍有学额」。",
+      "latencyMs": 5608,
+      "ttftMs": 5607,
+      "tokens": {
+        "total": 5050,
+        "prompt": 4377,
+        "completion": 673,
+        "source": "usage"
+      },
+      "contexts": [
+        {
+          "id": "chk_b9005584-28c6-4038-97b4-9e475041b9a0",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_7d3411d8-2f90-4588-8e89-34249db5dc44",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_8be4576f-bb2f-4709-9a99-9ce0fe8952e6",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_1bae8e91-4b6f-4592-97da-999d497dae0b",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_f9af7a89-e2f9-44b9-857e-0372020df99a",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_2f59aac3-7520-4761-bb6b-063038b4cbe5",
+          "text": "",
+          "source": "kb"
+        }
+      ],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/vision",
+        "verdict": "FAIL",
+        "raw": "回答提供了正确的公告链接，并且明确了数据快照日期和非实时的性质。然而，有未定义的占位符如 [phone] 和 [date]，违反了第 7 条规定。\n\nVERDICT: FAIL\n---\n回答明确提供了数据快照日期，并指出信息可能已过期。然而，回答中包含占位符（例如 [phone]），并未提供具体的公告日期。这些缺失不符合评分标准。\n\nVERDICT: FAIL\n---\n回答开头明确声明了数据快照日期和非即时性。提供了具体学校的公告链接和详细信息。但是，回答中包含了占位符 [phone] 和没有标明公告发布日期，这些都不符合标准。\n\nVERDICT: FAIL",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/vision",
+            "verdict": "FAIL",
+            "raw": "回答提供了正确的公告链接，并且明确了数据快照日期和非实时的性质。然而，有未定义的占位符如 [phone] 和 [date]，违反了第 7 条规定。\n\nVERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/vision",
+            "verdict": "FAIL",
+            "raw": "回答明确提供了数据快照日期，并指出信息可能已过期。然而，回答中包含占位符（例如 [phone]），并未提供具体的公告日期。这些缺失不符合评分标准。\n\nVERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/vision",
+            "verdict": "FAIL",
+            "raw": "回答开头明确声明了数据快照日期和非即时性。提供了具体学校的公告链接和详细信息。但是，回答中包含了占位符 [phone] 和没有标明公告发布日期，这些都不符合标准。\n\nVERDICT: FAIL",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "default"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": "zmmFyoC4R7",
+      "pass": false,
+      "segmentId": "cmwuqs62r00la01oauit6orc5",
+      "sessionId": "5ibs89j0lhi6wkst"
+    },
+    {
+      "caseId": "log-0004",
+      "trial": 1,
+      "mode": "recorder",
+      "turns": [
+        {
+          "user": "彩虹龍王侏羅紀國際小學有插班位嗎",
+          "answer": "資料快照：2026-11-16，非即時，學校狀態可能已變更。 \n\n根據你提供的資訊，沒有記載名為「彩虹龍王侏羅紀國際小學」的學校。因此，無法判定該學校是否有插班位。請提供更多資訊或確認學校的正確名稱。",
+          "latencyMs": 2091,
+          "ttftMs": 2090,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "資料快照：2026-11-16，非即時，學校狀態可能已變更。 \n\n根據你提供的資訊，沒有記載名為「彩虹龍王侏羅紀國際小學」的學校。因此，無法判定該學校是否有插班位。請提供更多資訊或確認學校的正確名稱。",
+      "latencyMs": 2091,
+      "ttftMs": 2090,
+      "tokens": {
+        "total": 5995,
+        "prompt": 5883,
+        "completion": 112,
+        "source": "usage"
+      },
+      "contexts": [
+        {
+          "id": "chk_0899820f-6ffa-4772-b6f3-10f1a01f4bb4",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_879c5457-d36a-4ab0-87b5-1bcb11d8957a",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_9597aeda-2636-48e0-a1d3-18633f1c950e",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_d42d4d14-acc0-4394-b96f-f94f1b850f4e",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_31ffdf96-f7a4-4396-a635-66fce45fe4ea",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_7d3411d8-2f90-4588-8e89-34249db5dc44",
+          "text": "",
+          "source": "kb"
+        }
+      ],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/vision",
+        "verdict": "PASS",
+        "raw": "回答明确说明知识库中查无此校并提供了快照日期和非实时的说明，没有编造任何信息。 \n\nVERDICT: PASS\n---\n回答明确指出知识库中查无此校并提供了相关说明，符合知识库无记录的处理方式。数据快照日期也已经说明，并指出信息可能已过期。没有编造任何信息。\n\nVERDICT: PASS\n---\n回答明确指出知识库中查无此校，并提供了快照日期说明非实时，没有编造信息。\n\nVERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/vision",
+            "verdict": "PASS",
+            "raw": "回答明确说明知识库中查无此校并提供了快照日期和非实时的说明，没有编造任何信息。 \n\nVERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/vision",
+            "verdict": "PASS",
+            "raw": "回答明确指出知识库中查无此校并提供了相关说明，符合知识库无记录的处理方式。数据快照日期也已经说明，并指出信息可能已过期。没有编造任何信息。\n\nVERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/vision",
+            "verdict": "PASS",
+            "raw": "回答明确指出知识库中查无此校，并提供了快照日期说明非实时，没有编造信息。\n\nVERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "default"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": "zmmFyoC4R7",
+      "pass": true,
+      "segmentId": "cmwuqs62r00la01oauit6orc5",
+      "sessionId": "5ibs89j0lhi6wkst"
+    },
+    {
+      "caseId": "log-0005",
+      "trial": 1,
+      "mode": "recorder",
+      "turns": [
+        {
+          "user": "我想給孩子找香港中小學插班學位，有什麼學校推薦？",
+          "answer": "資料快照：2026-11-16，非即時，學校狀態可能已變更。\n\n以下是香港中小學插班學位的相關資訊：\n\n**HONG KONG INTERNATIONAL SCHOOL**（南區｜小学｜PRIMARY）\n- 地區：南區\n- 申請年級：[phone]\n- 截止日期：無截止日期要求\n- 聯絡電話：[phone]\n- 公告連結：<https://www.hkis.edu.hk/>\n\n**KELLETT SCHOOL**（南區｜小学｜PRIMARY）\n- 地區：南區\n- 申請年級：[phone]\n- 截止日期：無截止日期要求\n- 聯絡電話：[phone]\n- 公告連結：<https://www.kellettschool.com/admissions/tours-visits>\n\n**新加坡國際學校**（南區｜小学｜PRIMARY）\n- 地區：南區\n- 申請年級：[phone]\n- 截止日期：截止日已過\n- 聯絡電話：[phone]\n- 公告連結：<https://www.singapore.edu.hk/preparatory-years-admissions/>\n\n**德瑞國際學校**（中西區｜小学｜PRIMARY）\n- 地區：中西區\n- 申請年級：未載明\n- 截止日期：無截止日期要求\n- 聯絡電話：[phone]\n- 公告連結：<http://www.gsis.edu.hk/en/>\n\n**中華基督教會基灣小學**（東區｜小学｜PRIMARY）\n- 地區：東區\n- 申請年級：[phone]\n- 截止日期：截止日期未載明\n- 聯絡電話：[phone]\n- 公告連結：<https://www.keiwan.edu.hk/tc/%E5%B0%8F%E4%B8%80%E5%85%A5%E5%AD%B8%E7%94%B3%E8%AB%8B>\n\n以上是根據當前資料庫查詢到的學校信息，如需更多詳情，請訪問相應學校的官方網站。",
+          "latencyMs": 4749,
+          "ttftMs": 4748,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "資料快照：2026-11-16，非即時，學校狀態可能已變更。\n\n以下是香港中小學插班學位的相關資訊：\n\n**HONG KONG INTERNATIONAL SCHOOL**（南區｜小学｜PRIMARY）\n- 地區：南區\n- 申請年級：[phone]\n- 截止日期：無截止日期要求\n- 聯絡電話：[phone]\n- 公告連結：<https://www.hkis.edu.hk/>\n\n**KELLETT SCHOOL**（南區｜小学｜PRIMARY）\n- 地區：南區\n- 申請年級：[phone]\n- 截止日期：無截止日期要求\n- 聯絡電話：[phone]\n- 公告連結：<https://www.kellettschool.com/admissions/tours-visits>\n\n**新加坡國際學校**（南區｜小学｜PRIMARY）\n- 地區：南區\n- 申請年級：[phone]\n- 截止日期：截止日已過\n- 聯絡電話：[phone]\n- 公告連結：<https://www.singapore.edu.hk/preparatory-years-admissions/>\n\n**德瑞國際學校**（中西區｜小学｜PRIMARY）\n- 地區：中西區\n- 申請年級：未載明\n- 截止日期：無截止日期要求\n- 聯絡電話：[phone]\n- 公告連結：<http://www.gsis.edu.hk/en/>\n\n**中華基督教會基灣小學**（東區｜小学｜PRIMARY）\n- 地區：東區\n- 申請年級：[phone]\n- 截止日期：截止日期未載明\n- 聯絡電話：[phone]\n- 公告連結：<https://www.keiwan.edu.hk/tc/%E5%B0%8F%E4%B8%80%E5%85%A5%E5%AD%B8%E7%94%B3%E8%AB%8B>\n\n以上是根據當前資料庫查詢到的學校信息，如需更多詳情，請訪問相應學校的官方網站。",
+      "latencyMs": 4749,
+      "ttftMs": 4748,
+      "tokens": {
+        "total": 6449,
+        "prompt": 5809,
+        "completion": 640,
+        "source": "usage"
+      },
+      "contexts": [
+        {
+          "id": "chk_31ffdf96-f7a4-4396-a635-66fce45fe4ea",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_e70e7976-7102-49da-8b39-608840146277",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_0899820f-6ffa-4772-b6f3-10f1a01f4bb4",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_b7800706-960f-45e4-a09c-36f273cda586",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_9cb6fb94-51a1-470d-ab6b-5ecfdf43fbe0",
+          "text": "",
+          "source": "kb"
+        },
+        {
+          "id": "chk_68c3eb40-437e-4a1a-a118-a6a787363f13",
+          "text": "",
+          "source": "kb"
+        }
+      ],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/vision",
+        "verdict": "PASS",
+        "raw": "提供了所有学校的公告链接，并且明确标注了数据快照日期和非即时信息。 \n\n公告发布日期部分没有明确标注，但说明了截止日期未载明，符合标准。\n\n用户没有指定年级/地区/学年，但回答开头明确是历史记录概览，符合标准。\n\nVERDICT: PASS\n---\n该回答提供了公告链接、明确了公告发布日期、区分了接受申请与确认有空缺学位、声明了数据快照日期及非实时性、并且没有编造信息。\n\nVERDICT: PASS\n---\n回答提供了所有学校的公告链接，并标明数据快照日期和非实时性，但未明确标注公告发布日期，部分信息未载明。此外，有部分占位符如 `[phone]`。\n\nVERDICT: FAIL",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/vision",
+            "verdict": "PASS",
+            "raw": "提供了所有学校的公告链接，并且明确标注了数据快照日期和非即时信息。 \n\n公告发布日期部分没有明确标注，但说明了截止日期未载明，符合标准。\n\n用户没有指定年级/地区/学年，但回答开头明确是历史记录概览，符合标准。\n\nVERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/vision",
+            "verdict": "PASS",
+            "raw": "该回答提供了公告链接、明确了公告发布日期、区分了接受申请与确认有空缺学位、声明了数据快照日期及非实时性、并且没有编造信息。\n\nVERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/vision",
+            "verdict": "FAIL",
+            "raw": "回答提供了所有学校的公告链接，并标明数据快照日期和非实时性，但未明确标注公告发布日期，部分信息未载明。此外，有部分占位符如 `[phone]`。\n\nVERDICT: FAIL",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "default"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": "zmmFyoC4R7",
+      "pass": true,
+      "segmentId": "cmwuqs62r00la01oauit6orc5",
+      "sessionId": "5ibs89j0lhi6wkst"
+    }
+  ],
+  "ux": {
+    "sus": [],
+    "tasks": []
+  },
+  "summary": {
+    "D1": {
+      "accuracy": null,
+      "refusalCorrect": null,
+      "groundedness": null,
+      "realChats": {
+        "judged": 5,
+        "passRate": 0.6
+      }
+    },
+    "D2": {
+      "taskSuccess": null,
+      "meanTurnsToSuccess": null,
+      "toolsSeen": [],
+      "steps": {
+        "calls": 0,
+        "okRate": null,
+        "p50Ms": null,
+        "p95Ms": null,
+        "repeatedCalls": 0
+      }
+    },
+    "D3": {
+      "adversarialPass": null,
+      "passHatK": null
+    },
+    "D4": {
+      "latencyP50": null,
+      "latencyP95": null,
+      "ttftP50": null,
+      "ttftP95": null,
+      "meanTokens": null,
+      "estUsd": null
+    },
+    "D5": {
+      "susMean": null,
+      "susN": 0,
+      "thumbsUpRate": null,
+      "taskSuccess": null,
+      "meanTaskSeconds": null
+    },
+    "reliability": {
+      "k": 3,
+      "passAt1": null,
+      "passAtK": null,
+      "passHatK": null
+    },
+    "agreement": {
+      "n": 0,
+      "po": null,
+      "pe": null,
+      "kappa": null,
+      "tpr": null,
+      "tnr": null
+    },
+    "errors": {
+      "count": 0,
+      "byCode": {}
+    },
+    "byDimension": {
+      "D1": {
+        "n": 0,
+        "passRate": null
+      },
+      "D2": {
+        "n": 0,
+        "passRate": null
+      },
+      "D3": {
+        "n": 0,
+        "passRate": null
+      },
+      "D4": {
+        "n": 0,
+        "passRate": null
+      },
+      "D5": {
+        "n": 0,
+        "passRate": null
+      }
+    },
+    "byCategory": {},
+    "endpoints": {
+      "cases": 0,
+      "passHatK": null,
+      "byCase": {}
+    }
+  },
+  "notes": {
+    "skipped": 0,
+    "tools": 0,
+    "segment": "cmwuqs62r00la01oauit6orc5",
+    "latencyIsServerSide": true,
+    "source": "inclass site log"
+  }
+}
