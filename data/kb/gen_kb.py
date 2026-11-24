@@ -115,17 +115,8 @@ if vac:
         nm=r['name_cn'] or f"学校{r['school_id']}"
         secs.append(f"**{nm}**（{r['district_cn'] or '未分區'}｜{LV.get(r['level'],'中小学')}｜{r['level'] or ''}）")
         secs.append('- 学位情况：官方原文明确写出「尚有学额」或「仍有学额」（条件句亦照录，不等于现在有位）')
-        secs.append(f"- 申请状态：{ST.get(r['application_status'],r['application_status'] or '未载明')}")
-        secs.append(f"- 学年：{r['academic_year'] or '未载明'}")
-        g=clean(gf.get(r['ann_id']))
-        if g: secs.append(f"- 申请年级：{g}")
-        secs.append(f"- 截止日期：{DS.get(r['deadline_state'],r['deadline_state'] or '未载明')}")
-        if r['phone'] and str(r['phone']).strip(): secs.append(f"- 电话：{r['phone']}")
-        if r['address_cn']: secs.append(f"- 地址：{clean(r['address_cn'])}")
-        secs.append(f"- 公告标题：{clean(r['title'],80) or '未载明'}")
-        secs.append(f"- 公告链接：{r['source_url'] or '未载明'}")
-        secs.append(f"- 公告日期：{clean(r['publish_date_raw'],35) or '未载明（官网未标注发布日期）'}")
-        secs.append(f"- 数据快照：{str(snap)[:10]}（非实时，学校状态可能已变）")
+        secs.append(f"- 申请状态：{ST.get(r['application_status'],r['application_status'] or '未载明')}｜截止日期：{DS.get(r['deadline_state'],r['deadline_state'] or '未载明')}")
+        secs.append(f"- 公告日期：{clean(r['publish_date_raw'],35) or '未载明（官网未标注发布日期）'}｜公告链接：{r['source_url'] or '未载明'}")
         secs.append('')
     secs.append('')
 
@@ -141,20 +132,13 @@ for d in sorted(groups):
         head=f"**{nm}**（{d}｜{LV.get(r['level'],'中小学')}｜{r['level'] or ''}）"
         if r['vacancy_status']=='VACANCY_CONFIRMED': head+=' ★有学额'
         secs.append(head)
+        # 仅保留回答所需的六项；电话/地址/学年/英文名/标题不再输出到知识库，
+        # 避免模型逐项照抄导致回答冗长（详见 P13 迭代 R5）
+        secs.append('- 学位情况：'+('官方明确写出「尚有学额」或「仍有学额」' if r['vacancy_status']=='VACANCY_CONFIRMED' else '官方未载明是否有空缺学位'))
         if r['name_en']:
             secs.append(f"- 英文名：{clean(r['name_en'],90)}（用于区分同名学校，回答时不得替换或混用中文名）")
-        secs.append('- 学位情况：'+('官方明确写出「尚有学额」或「仍有学额」' if r['vacancy_status']=='VACANCY_CONFIRMED' else '官方未载明是否有空缺学位'))
-        secs.append(f"- 申请状态：{ST.get(r['application_status'],r['application_status'] or '未载明')}")
-        secs.append(f"- 学年：{r['academic_year'] or '未载明'}")
-        g=clean(gf.get(r['ann_id']))
-        if g: secs.append(f"- 申请年级：{g}")
-        secs.append(f"- 截止日期：{DS.get(r['deadline_state'],r['deadline_state'] or '未载明')}")
-        if r['phone'] and str(r['phone']).strip(): secs.append(f"- 电话：{r['phone']}")
-        if r['address_cn']: secs.append(f"- 地址：{clean(r['address_cn'])}")
-        secs.append(f"- 公告标题：{clean(r['title'],80) or '未载明'}")
-        secs.append(f"- 公告链接：{r['source_url'] or '未载明'}")
-        secs.append(f"- 公告日期：{clean(r['publish_date_raw'],35) or '未载明（官网未标注发布日期）'}")
-        secs.append(f"- 数据快照：{str(snap)[:10]}（非实时，学校状态可能已变）")
+        secs.append(f"- 申请状态：{ST.get(r['application_status'],r['application_status'] or '未载明')}｜截止日期：{DS.get(r['deadline_state'],r['deadline_state'] or '未载明')}")
+        secs.append(f"- 公告日期：{clean(r['publish_date_raw'],35) or '未载明（官网未标注发布日期）'}｜公告链接：{r['source_url'] or '未载明'}")
         secs.append('')
 
 md='\n'.join(secs)
