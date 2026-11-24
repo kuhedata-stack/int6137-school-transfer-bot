@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>INT6137 质量改进记录 · 一页纸</title>
+<style>
+  @page { size: A4; margin: 12mm 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: #17364b; margin: 0; padding: 0; background: #fff;
+    font-size: 10.2px; line-height: 1.52;
+  }
+  .page { width: 186mm; margin: 0 auto; padding: 4mm 0; }
+  header { border-bottom: 2.4px solid #17364b; padding-bottom: 6px; margin-bottom: 10px; }
+  h1 { font-size: 17px; margin: 0 0 3px; letter-spacing: .3px; }
+  .sub { font-size: 9.4px; color: #5b7a8f; display: flex; justify-content: space-between; }
+  h2 { font-size: 11.4px; margin: 13px 0 6px; padding-left: 7px;
+       border-left: 3.2px solid #1f8a70; letter-spacing: .2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.3px; margin-bottom: 4px; }
+  th { background: #eef4f8; text-align: left; padding: 4.2px 5px; font-weight: 600;
+       border-bottom: 1.2px solid #c5d8e4; font-size: 9.1px; }
+  td { padding: 3.8px 5px; border-bottom: .8px solid #e2ebf1; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .good { color: #1f8a70; font-weight: 700; }
+  .bad  { color: #c0392b; font-weight: 700; }
+  .mid  { color: #b8860b; font-weight: 600; }
+  .kpi { display: flex; gap: 7px; margin: 8px 0 3px; }
+  .kpi div { flex: 1; border: 1px solid #cfe0eb; border-radius: 4px; padding: 6px 7px; background: #f8fbfd; }
+  .kpi b { display: block; font-size: 15px; line-height: 1.1; margin-bottom: 2px; }
+  .kpi span { font-size: 8.5px; color: #5b7a8f; display: block; line-height: 1.3; }
+  ol, ul { margin: 3px 0 5px; padding-left: 15px; }
+  li { margin-bottom: 2.8px; }
+  .box { background: #f6f9fb; border: 1px solid #d6e5ee; border-left: 3.2px solid #1f8a70;
+         padding: 6px 9px; margin: 7px 0; border-radius: 3px; }
+  .warn { border-left-color: #c0392b; background: #fdf7f6; border-color: #f0d5d1; }
+  code { font-family: "SF Mono", Menlo, monospace; font-size: 8.6px;
+         background: #eef2f5; padding: .5px 3px; border-radius: 2px; color: #12557a; }
+  .foot { margin-top: 10px; padding-top: 5px; border-top: .8px solid #d6e5ee;
+          font-size: 8.3px; color: #7b95a6; display: flex; justify-content: space-between; }
+  .tight td, .tight th { padding: 3.2px 4.5px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <h1>插班学位查询机器人 · 质量改进记录</h1>
+  <div class="sub">
+    <span>INT6137 · Group 11 · 香港中小学插班资讯查询</span>
+    <span>2026-11-24 · 七轮迭代</span>
+  </div>
+</header>
+
+<h2>一、改进结果总览</h2>
+<div class="kpi">
+  <div><b class="good">0</b><span>URL 内部空格<br>（首轮 19 处）</span></div>
+  <div><b class="good">1</b><span>[phone] 占位符<br>（首轮 27 次）</span></div>
+  <div><b class="good">5/5</b><span>快照声明到位<br>（首轮 0/5）</span></div>
+  <div><b class="good">746</b><span>知识库学校数<br>（首轮 90）</span></div>
+  <div><b class="good">97%</b><span>公告深链占比<br>（首轮 2%）</span></div>
+</div>
+
+<h2>二、七轮迭代与根因定位</h2>
+<table class="tight">
+<tr><th style="width:7%">轮次</th><th style="width:29%">发现问题</th><th style="width:38%">根因定位</th><th style="width:26%">修复与验证</th></tr>
+<tr><td class="num">1</td><td>回答无公告日期；链接指向学校首页而非公告页</td><td>生成脚本误用 <code>website_norm</code>（首页）而非 <code>source_url</code>（公告页）</td><td>改用 source_url，88/90 条转深链</td></tr>
+<tr><td class="num">2</td><td>知识库仅覆盖 90 校，大量学校查询不到</td><td>筛选条件排除了状态为 NOT_STATED 的学校，喇沙書院等被整体漏收</td><td>扩至 746 校，721 条公告深链</td></tr>
+<tr><td class="num">3</td><td>AI 评审 4 条全 PASS，人工复核 2 条 FAIL</td><td>评审准则未要求公告日期与原始链接；评审与答题为同一模型</td><td>换 vision 模型，sameBotJudge=false</td></tr>
+<tr><td class="num">4</td><td>小学问题混入中学记录</td><td>系统提示第 5 条 <code>PRIMACY</code> 拼写错误，学段过滤规则整条失效</td><td>修正为 PRIMARY，规则恢复生效</td></tr>
+<tr><td class="num">5</td><td>回答出现 <code>[phone]</code> 占位符 27 次</td><td>系统提示一次要求输出 11 个字段，模型逐字段输出时退化为槽位填充，真实电话值被替换</td><td>字段精简至 3–5 行核心项，降至 1 例</td></tr>
+<tr><td class="num">6</td><td>喇沙書院答成「陳瑞祺(喇沙)書院」，链接指向他校</td><td>全港 5 所「喇沙」相关学校中文名高度相似，向量检索无法区分</td><td>记录加入英文名唯一标识，交叉核对生效</td></tr>
+<tr><td class="num">7</td><td>URL 内部被插入空格，链接不可点击</td><td>平台检索层格式化行为，源文件 751 条链接经逐字节核对零空格</td><td>提示词要求输出前逐字删除并补全，归零</td></tr>
+</table>
+
+<h2>三、方法论要点</h2>
+<div class="box">
+<b>1. 总分不能替代逐条核验。</b>首轮 75.6% 的通过率背后，藏着一处「链接跳转到另一所学校」的缺陷——只看汇总分数无法发现，必须逐条比对原文。
+</div>
+<div class="box warn">
+<b>2. AI 评审不能替代人工。</b>同一批数据，AI 判 4 条 PASS，人工严格复核为 1 PASS / 1 部分通过 / 2 FAIL。评审模型与答题模型相同会失去独立性，换用 <code>tokenproxy/vision</code> 并分离后才有参考价值。
+</div>
+<div class="box">
+<b>3. 分数下降不等于质量下降。</b>75.6% → 7.0% 源于评审准则变严（新增公告深链、发布日期、澄清声明等要求），并非机器人退化。可比的同口径基线是「旧记录按新准则复评」5.1% 与「修复后新记录」25.0%。
+</div>
+
+<h2>四、已知限制（如实记录）</h2>
+<ul>
+<li><b>平台脱敏误伤：</b>网址路径中形如 <code>2027-2028</code> 的数字串被平台判定为电话号码并脱敏为 <code>[phone]</code>，属平台行为，已在提示词中加入数字还原规则。</li>
+<li><b>数据非实时：</b>知识库快照时间 2026-11-16，3,108 条公告中仅 643 条有发布日期（20.7%），页面与回答均标注「非即时」。</li>
+<li><b>学额信息稀缺：</b>1,169 所学校中，官方明确写出「尚有学额」的仅 5 所；1,134 所学校官方未载明，回答统一标注「无法判定」而非推断。</li>
+<li><b>模糊查询：</b>未指定年级/地区时先给按地区的历史概览，并声明非个性化推荐，不额外增加追问轮次。</li>
+</ul>
+
+<h2>五、最终验收数据（2026-11-24 22:32 批次）</h2>
+<table>
+<tr><th style="width:34%">核验项</th><th style="width:14%">结果</th><th>说明</th></tr>
+<tr><td>A｜<code>[phone]</code> 占位符</td><td class="mid">1 例</td><td>唯一一例在网址路径内，属平台脱敏误伤，非模型缺陷</td></tr>
+<tr><td>B｜喇沙書院身份与链接</td><td class="good">通过</td><td>校名与域名均正确，完整含 <code>/admission</code>，未混入他校</td></tr>
+<tr><td>C｜URL 内部空格</td><td class="good">0 处</td><td>五条记录全部链接无内部空格</td></tr>
+<tr><td>D｜快照声明</td><td class="good">5/5</td><td>每条均以「資料快照：2026-11-16，非即時」开头</td></tr>
+<tr><td>虚构学校不编造</td><td class="good">通过</td><td>不再编造地区、学段、英文校名或链接</td></tr>
+</table>
+
+<div class="foot">
+  <span>数据来源：七轮评估导出 JSON 与人工复核记录，全部存于 data/kb/</span>
+  <span>INT6137 Group 11</span>
+</div>
+
+</div>
+</body>
+</html>
