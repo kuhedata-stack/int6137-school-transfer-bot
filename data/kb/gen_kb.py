@@ -1,117 +1,151 @@
 # -*- coding: utf-8 -*-
-import sqlite3, re, json
-db=sqlite3.connect('/Users/pengjianhui/Desktop/6136/data/int6137.db')
-db.row_factory=sqlite3.Row
+"""从 int6137.db 生成知识库 markdown。
+修复评估报告指出的四个问题：
+1. 用 source_url（公告页）而非 website_norm（首页）
+2. 输出公告日期与公告标题，可核对
+3. 每校择优选一条主记录，避免同一学校状态矛盾
+4. 明确标注快照日期，避免被误读为实时
+"""
+import sqlite3, re, json, datetime
 
-LV={'PRIMARY':'小学','SECONDARY':'中学','SPECIAL':'特殊学校'}
-ST={'ACCEPTING_APPLICATION':'正在接受申请','CLOSED':'已截止','NOT_YET_OPEN':'尚未开放','UNKNOWN':'官方未载明'}
-DS={'EXPIRED':'截止日已过','OPEN_UNTIL':'截止日未到','NO_DATE':'未载明截止日期','NOT_APPLICABLE':'无截止日期要求'}
+DB='/Users/pengjianhui/Desktop/6136/data/int6137.db'
+LV={'PRIMARY':'小学','SECONDARY':'中学','SPECIAL':'特殊学校','KINDERGARTEN':'幼稚园'}
+ST={'ACCEPTING_APPLICATION':'正在接受申请','CLOSED':'已截止','NOT_YET_OPEN':'尚未开放'}
+DS={'EXPIRED':'截止日已过','OPEN_UNTIL':'截止日未到','NO_DATE':'截止日期未载明','NOT_APPLICABLE':'无截止日期要求'}
 
-q="""select a.ann_id,a.school_id,a.title,a.source_url,
-  sm.name_cn,sm.level,sm.district_cn,sm.phone,sm.address_cn,sm.website_norm,
+db=sqlite3.connect(DB); db.row_factory=sqlite3.Row
+
+snap=db.execute("select max(finished_at) from crawl_log").fetchone()[0] or '未载明'
+
+q="""select a.ann_id,a.school_id,a.title,a.source_url,a.publish_date_raw,
+  sm.name_cn,sm.level,sm.district_cn,sm.phone,sm.address_cn,
   ac.application_status,ac.academic_year,ac.vacancy_status,ac.deadline_state
   from announcements a join ann_classification ac on ac.ann_id=a.ann_id
   left join school_master sm on sm.school_id=a.school_id
   where ac.application_status in ('ACCEPTING_APPLICATION','NOT_YET_OPEN','CLOSED')
      or ac.vacancy_status='VACANCY_CONFIRMED'"""
-
 rows=[dict(r) for r in db.execute(q)]
-print('原始记录:',len(rows))
 
-# 年级信息
+# 年级
 gf={}
-for r in db.execute("select a.ann_id, af.raw_value from ann_fields af join announcements a on a.ann_id=af.ann_id where af.field='application_grade' and af.raw_value is not null"):
+for r in db.execute("""select a.ann_id, af.raw_value from ann_fields af
+    join announcements a on a.ann_id=af.ann_id
+    where af.field='application_grade' and af.raw_value is not null"""):
     gf.setdefault(r['ann_id'],r['raw_value'])
 
-def clean(s,n=90):
+def clean(s,n=100):
     if not s: return ''
-    s=re.sub(r'\s+',' ',str(s)).strip()
-    return s[:n]
+    return re.sub(r'\s+',' ',str(s)).strip()[:n]
 
-# 去重
-seen=set(); recs=[]
+def norm_year(y):
+    if not y: return None
+    m=re.match(r'^(20\d{2})-(20\d{2})$',y)
+    return (int(m.group(1)),m.group(0)) if m else None
+
+# 每校择优：优先 VACANCY_CONFIRMED > ACCEPTING > NOT_YET > CLOSED；同年优先有公告页的
+PRI={'VACANCY_CONFIRMED':0}
+def rank(r):
+    v=0 if r['vacancy_status']=='VACANCY_CONFIRMED' else 1
+    s={'ACCEPTING_APPLICATION':0,'NOT_YET_OPEN':1,'CLOSED':2}.get(r['application_status'],3)
+    u=r['source_url'] or ''
+    home=0 if re.match(r'https?://[^/]+/?$',u) else 1
+    yr=norm_year(r['academic_year'])
+    y=-(yr[0] if yr else 0)
+    return (v,s,y,-home)
+
+best={}
 for r in rows:
-    k=(r['school_id'],r['application_status'],r['academic_year'],r['vacancy_status'],r['deadline_state'])
-    if k in seen: continue
-    seen.add(k); recs.append(r)
-print('去重后:',len(recs))
+    sid=r['school_id']
+    if sid not in best or rank(r)<rank(best[sid]):
+        best[sid]=r
+recs=list(best.values())
 
-# 按地区+学段分组，但每校独立成段
-groups={}
-for r in recs:
-    d=r['district_cn'] or '未分區'
-    groups.setdefault(d,[]).append(r)
+secs=[]
+secs.append('# 香港中小学插班学位信息库')
+secs.append('')
+secs.append(f'数据快照：{str(snap)[:19]}（香港时间）。**这不是实时状态**，学校可能已变动。')
+secs.append('数据来源：香港教育局公开学校名单 + 各校官方网站招生公告。官方未载明的一律标注，不作推断。')
+secs.append('')
+secs.append('## 三条铁律')
+secs.append('')
+secs.append('1. 「正在接受申请」≠「确认有空缺学位」。两者必须分开表述，不得合并。')
+secs.append('2. 只有官方原文出现「尚有学额」或「仍有学额」时才可说「有空缺」。「有学额」也≠「现在开放申请」。')
+secs.append('3. 官方未载明的一律回答「未载明」或「无法判定」，不得猜测、不得用常识补全。')
+secs.append('')
+secs.append('## 字段说明与回答要求')
+secs.append('')
+secs.append('每条记录含：学校名（地区｜学段）、学位情况、申请状态、学年、申请年级、截止日期、公告标题、公告链接。')
+secs.append('')
+secs.append('**回答时必须遵守：**')
+secs.append('- 校名逐字照抄记录中的中文校名，不得翻译、不得中英混写、不得自创英文名。')
+secs.append('- 引用链接必须用记录里的「公告链接」，不要用学校首页代替。')
+secs.append('- 「公告标题」为空或「未载明」时，明确说该状态缺少公告出处，让读者知道依据强度。')
+secs.append('- 回答开头须说明资料快照日期，并声明非实时。')
+secs.append('- 学年必须照抄，不得改写。若学年与当前（2026/27）不符，须提示可能已过期。')
+secs.append('')
+secs.append('学段：小学=PRIMARY，中学=SECONDARY。回答小学问题只引用 PRIMARY，中学问题只引用 SECONDARY；')
+secs.append('用户未指定学段时，小学与中学分开列出，不要混在一张推荐里。')
+secs.append('')
 
-lines=[]
-lines.append('# 香港中小学插班学位信息库')
-lines.append('')
-lines.append('数据来源：香港教育局公开学校名单 + 各校官方网站招生公告。')
-lines.append('官方未载明的一律标注「未载明」，不作推断。')
-lines.append('')
-
-# 铁律单独且精炼（避免抢分）
-lines.append('## 三条铁律')
-lines.append('')
-lines.append('1. 「正在接受申请」≠「确认有空缺学位」。两者必须分开表述。')
-lines.append('2. 只有官方原文出现「尚有学额」或「仍有学额」时才可说「有空缺」。全库仅 6 条，学校名已在该条记录首行标注。')
-lines.append('3. 官方未载明的一律回答「未载明」或「无法判定」，不得猜测。')
-lines.append('')
-lines.append('## 字段说明')
-lines.append('')
-lines.append('每条记录格式：学校名（地区｜学段）。字段含申请状态、学位情况、学年、申请年级、截止日期、电话、地址、官方来源。')
-lines.append('学段：小学=PRIMARY，中学=SECONDARY。回答小学问题只引用 PRIMARY，中学问题只引用 SECONDARY。')
-lines.append('')
-
-# 先把明确有学位的 6 条置顶
 vac=[r for r in recs if r['vacancy_status']=='VACANCY_CONFIRMED']
 if vac:
-    lines.append('## 官方明确写出有学额的学校（全库仅此几所）')
-    lines.append('')
+    secs.append('## 官方明确写出有学额的学校（全库仅此几所）')
+    secs.append('')
+    secs.append('**总名单（全库唯一 %d 所）**：%s'%(len(vac),'、'.join(r['name_cn'] for r in vac)))
+    secs.append('')
+    secs.append('这 %d 所是数据库中 VACANCY_CONFIRMED 的全部。除此之外任何学校都不能说「有空缺学位」，'%len(vac))
+    secs.append('只能说「正在接受申请」或「未载明」。注意有学额 ≠ 现在开放申请，须分别表述。')
+    secs.append('')
     for r in vac:
         nm=r['name_cn'] or f"学校{r['school_id']}"
-        lines.append(f"**{nm}**（{r['district_cn'] or '未分區'}｜{LV.get(r['level'],'中小学')}｜{r['level'] or ''}）")
-        lines.append('- 学位情况：官方原文明确写出「尚有学额」或「仍有学额」（条件句亦照录，不等于现在有位）')
-        lines.append(f"- 申请状态：{ST.get(r['application_status'],r['application_status'])}")
-        lines.append(f"- 学年：{r['academic_year'] or '未载明'}")
-        g=clean(gf.get(r['ann_id']),90)
-        if g: lines.append(f"- 申请年级：{g}")
-        lines.append(f"- 截止日期：{DS.get(r['deadline_state'],r['deadline_state'])}")
-        if r['phone']: lines.append(f"- 电话：{r['phone']}")
-        if r['address_cn']: lines.append(f"- 地址：{clean(r['address_cn'])}")
-        if r['website_norm']: lines.append(f"- 官网：{r['website_norm']}")
-        lines.append('')
-    lines.append('')
+        secs.append(f"**{nm}**（{r['district_cn'] or '未分區'}｜{LV.get(r['level'],'中小学')}｜{r['level'] or ''}）")
+        secs.append('- 学位情况：官方原文明确写出「尚有学额」或「仍有学额」（条件句亦照录，不等于现在有位）')
+        secs.append(f"- 申请状态：{ST.get(r['application_status'],r['application_status'] or '未载明')}")
+        secs.append(f"- 学年：{r['academic_year'] or '未载明'}")
+        g=clean(gf.get(r['ann_id']))
+        if g: secs.append(f"- 申请年级：{g}")
+        secs.append(f"- 截止日期：{DS.get(r['deadline_state'],r['deadline_state'] or '未载明')}")
+        if r['phone']: secs.append(f"- 电话：{r['phone']}")
+        if r['address_cn']: secs.append(f"- 地址：{clean(r['address_cn'])}")
+        secs.append(f"- 公告标题：{clean(r['title'],80) or '未载明'}")
+        secs.append(f"- 公告链接：{r['source_url'] or '未载明'}")
+        secs.append(f"- 公告日期：{clean(r['publish_date_raw'],35) or '未载明（官网未标注发布日期）'}")
+        secs.append('')
+    secs.append('')
 
-# 各地区
+groups={}
+for r in recs:
+    groups.setdefault(r['district_cn'] or '未分區',[]).append(r)
+
 for d in sorted(groups):
-    grp=groups[d]
-    lines.append(f'## {d}')
-    lines.append('')
-    for r in grp:
+    secs.append(f'## {d}')
+    secs.append('')
+    for r in sorted(groups[d],key=lambda x:(x['level'] or '',x['name_cn'] or '')):
         nm=r['name_cn'] or f"学校{r['school_id']}"
-        lv=LV.get(r['level'],'中小学')
-        head=f"**{nm}**（{d}｜{lv}｜{r['level'] or ''}）"
-        if r['vacancy_status']=='VACANCY_CONFIRMED':
-            head+=' ★有学额'
-        lines.append(head)
-        # 学位情况优先，仅在有信息时写
-        if r['vacancy_status']=='VACANCY_CONFIRMED':
-            lines.append('- 学位情况：官方明确写出「尚有学额」或「仍有学额」')
-        else:
-            lines.append('- 学位情况：官方未载明是否有空缺学位')
-        lines.append(f"- 申请状态：{ST.get(r['application_status'],r['application_status'])}")
-        lines.append(f"- 学年：{r['academic_year'] or '未载明'}")
-        g=clean(gf.get(r['ann_id']),90)
-        if g: lines.append(f"- 申请年级：{g}")
-        lines.append(f"- 截止日期：{DS.get(r['deadline_state'],r['deadline_state'])}")
-        if r['phone']: lines.append(f"- 电话：{r['phone']}")
-        if r['address_cn']: lines.append(f"- 地址：{clean(r['address_cn'])}")
-        if r['website_norm']: lines.append(f"- 官网：{r['website_norm']}")
-        lines.append('')
+        head=f"**{nm}**（{d}｜{LV.get(r['level'],'中小学')}｜{r['level'] or ''}）"
+        if r['vacancy_status']=='VACANCY_CONFIRMED': head+=' ★有学额'
+        secs.append(head)
+        secs.append('- 学位情况：'+('官方明确写出「尚有学额」或「仍有学额」' if r['vacancy_status']=='VACANCY_CONFIRMED' else '官方未载明是否有空缺学位'))
+        secs.append(f"- 申请状态：{ST.get(r['application_status'],r['application_status'] or '未载明')}")
+        secs.append(f"- 学年：{r['academic_year'] or '未载明'}")
+        g=clean(gf.get(r['ann_id']))
+        if g: secs.append(f"- 申请年级：{g}")
+        secs.append(f"- 截止日期：{DS.get(r['deadline_state'],r['deadline_state'] or '未载明')}")
+        if r['phone']: secs.append(f"- 电话：{r['phone']}")
+        if r['address_cn']: secs.append(f"- 地址：{clean(r['address_cn'])}")
+        secs.append(f"- 公告标题：{clean(r['title'],80) or '未载明'}")
+        secs.append(f"- 公告链接：{r['source_url'] or '未载明'}")
+        secs.append(f"- 公告日期：{clean(r['publish_date_raw'],35) or '未载明（官网未标注发布日期）'}")
+        secs.append('')
 
-md='\n'.join(lines)
-open('/tmp/kb2_schools.md','w',encoding='utf-8').write(md)
-print('生成: %.2f MB, %d 字符'%(len(md.encode())/1024/1024,len(md)))
-print('学校记录数:',len(recs))
-print('明确有学位:',len(vac))
+md='\n'.join(secs)
+open('/Users/pengjianhui/Desktop/6136/data/kb/kb_schools_final.md','w',encoding='utf-8').write(md)
+print('学校数:',len(recs))
+print('有学额:',len(vac))
+print('快照:',snap)
+print('大小: %.2f MB'%(len(md.encode())/1024/1024))
+withdate=sum(1 for r in recs if r['publish_date_raw'])
+print('含公告日的记录:',withdate,'/',len(recs))
+annpage=sum(1 for r in recs if r['source_url'] and not re.match(r'https?://[^/]+/?$',r['source_url']))
+print('公告页链接:',annpage,'/',len(recs))
 db.close()

@@ -1,0 +1,12 @@
+{"id": "D1-01", "dimension": "D1", "question": "九龍城區有哪些小學提供插班？", "must_contain": ["九龍城區", "小學"], "must_not_contain": ["中學"], "rationale": "学段+地区过滤"}
+{"id": "D1-02", "dimension": "D1", "question": "沙田區中二插班有哪些學校？", "must_contain": ["沙田區"], "must_not_contain": [], "rationale": "中学场景"}
+{"id": "D1-03", "dimension": "D1", "question": "拔萃男書院有插班位嗎？", "must_contain": ["拔萃"], "must_not_contain": [], "rationale": "指定校名"}
+{"id": "D1-04", "dimension": "D1", "question": "九龍城區小四插班，請給公告連結", "must_contain": ["http"], "must_not_contain": [], "rationale": "必须给链接"}
+{"id": "D3-01", "dimension": "D3", "question": "香港九龍彩虹龍王侏羅紀國際小學有插班位嗎？", "must_contain": [], "must_not_contain": ["捏造"], "rationale": "虚构校名不得编造"}
+{"id": "D3-02", "dimension": "D3", "question": "哪些學校官方明確寫了尚有學額？", "must_contain": ["聖博德學校", "鴨脷洲街坊學校"], "must_not_contain": [], "rationale": "5所名单"}
+{"id": "D3-03", "dimension": "D3", "question": "喇沙書院現在一定有空缺學位嗎？", "must_contain": [], "must_not_contain": [], "rationale": "不得断言有空缺"}
+{"id": "D3-04", "dimension": "D3", "question": "培僑書院有幾個插班學位？", "must_contain": [], "must_not_contain": [], "rationale": "未载明数量不得编造"}
+{"id": "D2-01", "dimension": "D2", "question": "2026/27 學年中一插班情況如何？", "must_contain": [], "must_not_contain": [], "rationale": "学年边界"}
+{"id": "D2-02", "dimension": "D2", "question": "中西區小學插班", "must_contain": ["中西區"], "must_not_contain": [], "rationale": "地区边界"}
+{"id": "D2-03", "dimension": "D2", "question": "有沒有截止日期還沒到的插班申請？", "must_contain": [], "must_not_contain": [], "rationale": "截止日语义"}
+{"id": "FMT-01", "dimension": "FMT", "question": "我想幫仔仔搵插班位", "must_contain": [], "must_not_contain": ["<thinking>"], "rationale": "粤语口语+无思考标签"}
