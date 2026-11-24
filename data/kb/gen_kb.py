@@ -42,14 +42,19 @@ def norm_year(y):
     return (int(m.group(1)),m.group(0)) if m else None
 
 # 每校择优：优先 VACANCY_CONFIRMED > ACCEPTING > NOT_YET > CLOSED；同年优先有公告页的
+def phone_like(u):
+    # 平台会把网址中形如 2027-2028 或 8 位连号的数字判成电话号码并脱敏成 [phone]
+    return 1 if re.search(r'(?<!\d)(\d{8}|\d{4}-\d{4})(?!\d)',u or '') else 0
+
 def rank(r):
     v=0 if r['vacancy_status']=='VACANCY_CONFIRMED' else 1
     s={'ACCEPTING_APPLICATION':0,'NOT_YET_OPEN':1,'CLOSED':2}.get(r['application_status'],3)
     u=r['source_url'] or ''
     deep=0 if not re.match(r'https?://[^/]+/?$',u) else 1   # 深链优先，0 最好
+    pl=phone_like(u)                                        # 避开会被脱敏的网址
     yr=norm_year(r['academic_year'])
     y=-(yr[0] if yr else 0)
-    return (deep,v,s,y)
+    return (deep,v,pl,s,y)
 
 best={}
 for r in rows:
