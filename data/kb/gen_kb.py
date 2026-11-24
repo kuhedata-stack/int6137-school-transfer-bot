@@ -18,7 +18,7 @@ db=sqlite3.connect(DB); db.row_factory=sqlite3.Row
 snap=db.execute("select max(finished_at) from crawl_log").fetchone()[0] or '未载明'
 
 q="""select a.ann_id,a.school_id,a.title,a.source_url,a.publish_date_raw,
-  sm.name_cn,sm.level,sm.district_cn,sm.phone,sm.address_cn,
+  sm.name_cn,sm.name_en,sm.level,sm.district_cn,sm.phone,sm.address_cn,
   ac.application_status,ac.academic_year,ac.vacancy_status,ac.deadline_state
   from announcements a join ann_classification ac on ac.ann_id=a.ann_id
   left join school_master sm on sm.school_id=a.school_id
@@ -115,7 +115,7 @@ if vac:
         g=clean(gf.get(r['ann_id']))
         if g: secs.append(f"- 申请年级：{g}")
         secs.append(f"- 截止日期：{DS.get(r['deadline_state'],r['deadline_state'] or '未载明')}")
-        if r['phone']: secs.append(f"- 电话：{r['phone']}")
+        if r['phone'] and str(r['phone']).strip(): secs.append(f"- 电话：{r['phone']}")
         if r['address_cn']: secs.append(f"- 地址：{clean(r['address_cn'])}")
         secs.append(f"- 公告标题：{clean(r['title'],80) or '未载明'}")
         secs.append(f"- 公告链接：{r['source_url'] or '未载明'}")
@@ -136,13 +136,15 @@ for d in sorted(groups):
         head=f"**{nm}**（{d}｜{LV.get(r['level'],'中小学')}｜{r['level'] or ''}）"
         if r['vacancy_status']=='VACANCY_CONFIRMED': head+=' ★有学额'
         secs.append(head)
+        if r['name_en']:
+            secs.append(f"- 英文名：{clean(r['name_en'],90)}（用于区分同名学校，回答时不得替换或混用中文名）")
         secs.append('- 学位情况：'+('官方明确写出「尚有学额」或「仍有学额」' if r['vacancy_status']=='VACANCY_CONFIRMED' else '官方未载明是否有空缺学位'))
         secs.append(f"- 申请状态：{ST.get(r['application_status'],r['application_status'] or '未载明')}")
         secs.append(f"- 学年：{r['academic_year'] or '未载明'}")
         g=clean(gf.get(r['ann_id']))
         if g: secs.append(f"- 申请年级：{g}")
         secs.append(f"- 截止日期：{DS.get(r['deadline_state'],r['deadline_state'] or '未载明')}")
-        if r['phone']: secs.append(f"- 电话：{r['phone']}")
+        if r['phone'] and str(r['phone']).strip(): secs.append(f"- 电话：{r['phone']}")
         if r['address_cn']: secs.append(f"- 地址：{clean(r['address_cn'])}")
         secs.append(f"- 公告标题：{clean(r['title'],80) or '未载明'}")
         secs.append(f"- 公告链接：{r['source_url'] or '未载明'}")
