@@ -10,7 +10,7 @@ import sqlite3, re, json, datetime
 
 DB='/Users/pengjianhui/Desktop/6136/data/int6137.db'
 LV={'PRIMARY':'小学','SECONDARY':'中学','SPECIAL':'特殊学校','KINDERGARTEN':'幼稚园'}
-ST={'ACCEPTING_APPLICATION':'正在接受申请','CLOSED':'已截止','NOT_YET_OPEN':'尚未开放'}
+ST={'ACCEPTING_APPLICATION':'正在接受申请','CLOSED':'已截止','NOT_YET_OPEN':'尚未开放','NOT_STATED':'官方未载明申请状态','UNKNOWN':'官方未载明申请状态'}
 DS={'EXPIRED':'截止日已过','OPEN_UNTIL':'截止日未到','NO_DATE':'截止日期未载明','NOT_APPLICABLE':'无截止日期要求'}
 
 db=sqlite3.connect(DB); db.row_factory=sqlite3.Row
@@ -22,8 +22,7 @@ q="""select a.ann_id,a.school_id,a.title,a.source_url,a.publish_date_raw,
   ac.application_status,ac.academic_year,ac.vacancy_status,ac.deadline_state
   from announcements a join ann_classification ac on ac.ann_id=a.ann_id
   left join school_master sm on sm.school_id=a.school_id
-  where ac.application_status in ('ACCEPTING_APPLICATION','NOT_YET_OPEN','CLOSED')
-     or ac.vacancy_status='VACANCY_CONFIRMED'"""
+  where a.source_url is not null and a.source_url like 'http%'"""
 rows=[dict(r) for r in db.execute(q)]
 
 # 年级
@@ -43,15 +42,14 @@ def norm_year(y):
     return (int(m.group(1)),m.group(0)) if m else None
 
 # 每校择优：优先 VACANCY_CONFIRMED > ACCEPTING > NOT_YET > CLOSED；同年优先有公告页的
-PRI={'VACANCY_CONFIRMED':0}
 def rank(r):
     v=0 if r['vacancy_status']=='VACANCY_CONFIRMED' else 1
     s={'ACCEPTING_APPLICATION':0,'NOT_YET_OPEN':1,'CLOSED':2}.get(r['application_status'],3)
     u=r['source_url'] or ''
-    home=0 if re.match(r'https?://[^/]+/?$',u) else 1
+    deep=0 if not re.match(r'https?://[^/]+/?$',u) else 1   # 深链优先，0 最好
     yr=norm_year(r['academic_year'])
     y=-(yr[0] if yr else 0)
-    return (v,s,y,-home)
+    return (deep,v,s,y)
 
 best={}
 for r in rows:
@@ -78,7 +76,8 @@ secs.append('每条记录含：学校名（地区｜学段）、学位情况、�
 secs.append('')
 secs.append('**回答时必须遵守：**')
 secs.append('- 校名逐字照抄记录中的中文校名，不得翻译、不得中英混写、不得自创英文名。')
-secs.append('- 引用链接必须用记录里的「公告链接」，不要用学校首页代替。')
+secs.append('- 引用链接必须**逐字复制**记录里的「公告链接」字段，禁止改写、禁止换成你认为的官网、禁止凭记忆补全。')
+secs.append('  记录给的链接就是唯一权威来源，即使你觉得有更合适的网址，也必须用记录里的。')
 secs.append('- 「公告标题」为空或「未载明」时，明确说该状态缺少公告出处，让读者知道依据强度。')
 secs.append('- 回答开头须说明资料快照日期，并声明非实时。')
 secs.append('- 学年必须照抄，不得改写。若学年与当前（2026/27）不符，须提示可能已过期。')
@@ -95,6 +94,11 @@ if vac:
     secs.append('')
     secs.append('这 %d 所是数据库中 VACANCY_CONFIRMED 的全部。除此之外任何学校都不能说「有空缺学位」，'%len(vac))
     secs.append('只能说「正在接受申请」或「未载明」。注意有学额 ≠ 现在开放申请，须分别表述。')
+    secs.append('')
+    secs.append('**回答此问题时，必须一次列出上述 %d 所，不得只列其中一两所。**'%len(vac))
+    secs.append('')
+    for r in vac:
+        secs.append(f"- {r['name_cn']}（{r['district_cn'] or '未分區'}｜{LV.get(r['level'],'中小学')}）｜申请状态：{ST.get(r['application_status'],'未载明')}｜学年：{r['academic_year'] or '未载明'}")
     secs.append('')
     for r in vac:
         nm=r['name_cn'] or f"学校{r['school_id']}"
