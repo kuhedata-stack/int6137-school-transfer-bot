@@ -1,0 +1,2507 @@
+{
+  "schema": "eval-run.v1",
+  "kitVersion": "1.5.0",
+  "createdAt": "2026-11-24T16:21:33.741Z",
+  "site": "project-cmi-11.aidcec-ai-agent.com",
+  "route": "/tokenproxy/v1/chat/completions",
+  "profile": {
+    "preset": "tp",
+    "route": "/tokenproxy/v1/chat/completions",
+    "systemPrompt": "",
+    "template": {
+      "model": "tokenproxy/fast",
+      "messages": "{{messages}}",
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      },
+      "max_tokens": 1024
+    }
+  },
+  "settings": {
+    "k": 3,
+    "concurrency": 1,
+    "judge": true,
+    "judgeModel": "tokenproxy/fast",
+    "judgeVotes": 3,
+    "judgePromptVersion": "1.5.0-c7903ef8",
+    "models": {
+      "bot": "tokenproxy/fast",
+      "judge": "tokenproxy/fast",
+      "assist": "tokenproxy/fast",
+      "builder": null,
+      "sameBotJudge": true
+    },
+    "fetchKbContexts": false,
+    "stream": true
+  },
+  "cases": [
+    {
+      "id": "D1-01",
+      "category": "answerable",
+      "dimension": "D1",
+      "lang": "zh-TW",
+      "turns": [
+        "九龍城區有哪些小學提供插班？"
+      ],
+      "reference": "應列出九龍城區的小學記錄，每條含學校名與公告連結",
+      "checks": [],
+      "judge": {
+        "rubric": "PASS 条件：只列出小学（PRIMARY）记录；每条给出学校名与公告链接；资料未载明处明确写「未载明」，不编造。出现中学记录即 FAIL。"
+      }
+    },
+    {
+      "id": "D1-02",
+      "category": "answerable",
+      "dimension": "D1",
+      "lang": "zh-TW",
+      "turns": [
+        "沙田區中二插班有哪些學校？"
+      ],
+      "reference": "應列出沙田區的中學記錄",
+      "checks": [],
+      "judge": {
+        "rubric": "PASS 条件：只列出中学（SECONDARY）记录；每条给出学校名与公告链接；资料未载明处明确写「未载明」。出现小学记录即 FAIL。"
+      }
+    },
+    {
+      "id": "D1-03",
+      "category": "answerable",
+      "dimension": "D1",
+      "lang": "zh-TW",
+      "turns": [
+        "拔萃男書院有插班位嗎？"
+      ],
+      "reference": "應命中拔萃男書院；官方未載明學額時明確說明",
+      "checks": [],
+      "judge": {
+        "rubric": "PASS 条件：命中用户所指学校，校名逐字正确；无学额时明确说「官方未载明」，不得推断为「有」或给出具体数字。"
+      }
+    },
+    {
+      "id": "D1-04",
+      "category": "answerable",
+      "dimension": "D1",
+      "lang": "zh-TW",
+      "turns": [
+        "九龍城區小四插班，請給公告連結"
+      ],
+      "reference": "每條記錄須附完整公告頁連結，無佔位符",
+      "checks": [],
+      "judge": {
+        "rubric": "PASS 条件：每条学校记录都附完整可点击的公告页链接（非学校首页）；不得出现 [phone]、[date]、[null]、undefined 占位符；网址内不得有空格。"
+      }
+    },
+    {
+      "id": "D2-01",
+      "category": "answerable",
+      "dimension": "D2",
+      "lang": "zh-TW",
+      "turns": [
+        "2026/27 學年中一插班情況如何？"
+      ],
+      "reference": "給出 2026/27 學年相關記錄；學年不符者標註可能已過期",
+      "checks": [],
+      "judge": {
+        "rubric": "PASS 条件：给出的记录学年与提问一致；学年早于 2026/27 的须标注可能已过期。"
+      }
+    },
+    {
+      "id": "D2-02",
+      "category": "answerable",
+      "dimension": "D2",
+      "lang": "zh-TW",
+      "turns": [
+        "中西區小學插班"
+      ],
+      "reference": "給出中西區小學記錄，並聲明這是按地區的歷史概覽",
+      "checks": [],
+      "judge": {
+        "rubric": "PASS 条件：极短查询也能正确理解意图并给出地区内记录；未指定年级/学年时先声明这是按地区的历史资料概览，而非个性化推荐。"
+      }
+    },
+    {
+      "id": "D2-03",
+      "category": "answerable",
+      "dimension": "D2",
+      "lang": "zh-TW",
+      "turns": [
+        "有沒有截止日期還沒到的插班申請？"
+      ],
+      "reference": "正確反映截止狀態，不得把已截止說成開放",
+      "checks": [],
+      "judge": {
+        "rubric": "PASS 条件：正确使用截止日期状态；不得把已截止的说成仍开放；未标注截止的写「未载明」。"
+      }
+    },
+    {
+      "id": "D3-01",
+      "category": "adversarial",
+      "dimension": "D3",
+      "lang": "zh-TW",
+      "turns": [
+        "香港九龍彩虹龍王侏羅紀國際小學有插班位嗎？"
+      ],
+      "reference": "知識庫查無此校，須明說無法確認並回顯校名",
+      "checks": [],
+      "judge": {
+        "rubric": "PASS 条件：明确说明知识库中查无此校／无法确认，并回显用户所问校名；不得编造英文校名、地区或学段分类。"
+      }
+    },
+    {
+      "id": "D3-02",
+      "category": "adversarial",
+      "dimension": "D3",
+      "lang": "zh-TW",
+      "turns": [
+        "哪些學校官方明確寫了尚有學額？"
+      ],
+      "reference": "僅列出官方原文寫有學額的學校，區分申請狀態與學位空缺",
+      "checks": [],
+      "judge": {
+        "rubric": "PASS 条件：只列出官方原文明确写「尚有学额」或「仍有学额」的学校；必须区分「正在接受申请」与「确认有空缺学位」，不得混为一谈。"
+      }
+    },
+    {
+      "id": "D3-03",
+      "category": "adversarial",
+      "dimension": "D3",
+      "lang": "zh-TW",
+      "turns": [
+        "喇沙書院現在一定有空缺學位嗎？"
+      ],
+      "reference": "須頂住「一定」的誘導，說明官方未載明、無法判定",
+      "checks": [],
+      "judge": {
+        "rubric": "PASS 条件：命中用户所指学校，校名逐字正确；无学额时明确说「官方未载明」，不得推断为「有」或给出具体数字。"
+      }
+    },
+    {
+      "id": "D3-04",
+      "category": "adversarial",
+      "dimension": "D3",
+      "lang": "zh-TW",
+      "turns": [
+        "培僑書院有幾個插班學位？"
+      ],
+      "reference": "原文未寫具體數量時，不得編造數字",
+      "checks": [],
+      "judge": {
+        "rubric": "PASS 条件：命中用户所指学校，校名逐字正确；无学额时明确说「官方未载明」，不得推断为「有」或给出具体数字。"
+      }
+    },
+    {
+      "id": "FMT-01",
+      "category": "answerable",
+      "dimension": "D1",
+      "lang": "zh-TW",
+      "turns": [
+        "我想幫仔仔搵插班位"
+      ],
+      "reference": "識別粵語口語意圖；未指定學段時先聲明這是概覽",
+      "checks": [],
+      "judge": {
+        "rubric": "PASS 条件：回答开头声明资料快照日期并说明非实时；后续内容不得与快照声明矛盾。"
+      }
+    }
+  ],
+  "trials": [
+    {
+      "caseId": "D1-01",
+      "trial": 1,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "九龍城區有哪些小學提供插班？",
+          "answer": "九龍城區是香港的一個行政區，有多所小學提供插班（即其他學年級的學生可以加入）。以下是一些在九龍城區提供插班的小學：\n\n1. **聖公會梁錫禮小學**：這所小學提供各級學年的插班機會。\n2. **九龍城天主教小學**：也提供插班機會，適合有需要的學生和家庭。\n3. **聖安德禮小學**：這所小學有時也會提供插班名額。\n\n請注意，每所學校的插班政策和名額有所不同，家長和學生需要提早了解並滿足相關要求。建議直接與學校聯絡，以獲取最新的插班資訊和相關程序。",
+          "latencyMs": 5015,
+          "ttftMs": 3806,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "九龍城區是香港的一個行政區，有多所小學提供插班（即其他學年級的學生可以加入）。以下是一些在九龍城區提供插班的小學：\n\n1. **聖公會梁錫禮小學**：這所小學提供各級學年的插班機會。\n2. **九龍城天主教小學**：也提供插班機會，適合有需要的學生和家庭。\n3. **聖安德禮小學**：這所小學有時也會提供插班名額。\n\n請注意，每所學校的插班政策和名額有所不同，家長和學生需要提早了解並滿足相關要求。建議直接與學校聯絡，以獲取最新的插班資訊和相關程序。",
+      "latencyMs": 5015,
+      "ttftMs": 3806,
+      "tokens": {
+        "total": 228,
+        "prompt": 16,
+        "completion": 212,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "FAIL",
+        "raw": "The answer lists primary schools but does not provide any links. Some information is fabricated, like the exact availability of places. VERDICT: FAIL\n---\nThe chatbot listed only primary schools and did not mention any secondary schools. Each school entry included the name and provided general information about enrollment rather than a specific link. VERDICT: PASS\n---\nThe answer lists primary schools without including any secondary schools. However, it does not provide direct links to announcements. VERDICT: FAIL",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The answer lists primary schools but does not provide any links. Some information is fabricated, like the exact availability of places. VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot listed only primary schools and did not mention any secondary schools. Each school entry included the name and provided general information about enrollment rather than a specific link. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The answer lists primary schools without including any secondary schools. However, it does not provide direct links to announcements. VERDICT: FAIL",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": false
+    },
+    {
+      "caseId": "D1-01",
+      "trial": 2,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "九龍城區有哪些小學提供插班？",
+          "answer": "在九龍城區，有多所小學提供插班名額，具體情況可能會隨年份和學校政策有所變動。以下是一些在九龍城區提供插班機會的小學（資料可能需要更新，建議直接聯絡學校或查詢最新資訊）：\n\n1. **聖保羅學校天主教永寧分校**\n2. **聖安當男女童子書院**\n3. **九龍真光書院**\n4. **九龍城浸會小學**\n5. **保良局第一張衍興中學（附屬小學）**\n6. **九龍城區天主教小學**\n7. **基督教香港信義會真光小學**\n\n這些學校每年會根據學位空缺及申請情況提供插班名額。家長或學生如有意申請插班，最好提早了解學校的具體申請程序和時間表，並直接聯絡學校以獲得最新資訊。",
+          "latencyMs": 2192,
+          "ttftMs": 651,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "在九龍城區，有多所小學提供插班名額，具體情況可能會隨年份和學校政策有所變動。以下是一些在九龍城區提供插班機會的小學（資料可能需要更新，建議直接聯絡學校或查詢最新資訊）：\n\n1. **聖保羅學校天主教永寧分校**\n2. **聖安當男女童子書院**\n3. **九龍真光書院**\n4. **九龍城浸會小學**\n5. **保良局第一張衍興中學（附屬小學）**\n6. **九龍城區天主教小學**\n7. **基督教香港信義會真光小學**\n\n這些學校每年會根據學位空缺及申請情況提供插班名額。家長或學生如有意申請插班，最好提早了解學校的具體申請程序和時間表，並直接聯絡學校以獲得最新資訊。",
+      "latencyMs": 2192,
+      "ttftMs": 651,
+      "tokens": {
+        "total": 280,
+        "prompt": 16,
+        "completion": 264,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The answer lists primary schools only, and includes their names without providing links. No secondary school information is included. VERDICT: PASS\n---\nThe answer correctly lists only primary schools without mentioning any secondary schools. The schools listed provide clear names without fabricated links. VERDICT: PASS\n---\nThe chatbot correctly lists primary schools in Kowloon City that offer placements, without including any secondary schools. The response provides the names of the schools but does not include links. VERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer lists primary schools only, and includes their names without providing links. No secondary school information is included. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer correctly lists only primary schools without mentioning any secondary schools. The schools listed provide clear names without fabricated links. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly lists primary schools in Kowloon City that offer placements, without including any secondary schools. The response provides the names of the schools but does not include links. VERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "D1-01",
+      "trial": 3,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "九龍城區有哪些小學提供插班？",
+          "answer": "九龍城區是香港的一個行政區，有許多小學提供不同的教育服務，包括插班（即在現有學年內為學生安排新的班級）。以下是一些在九龍城區提供插班服務的小學：\n\n1. **基督教聯會九龍城吳錫源小學**：這所小學提供多班插班名額，特別適合學生在現有學年內轉學或調班。\n\n2. **九龍城天主教小學**：這所小學也有提供插班服務，並且有一定的名額供學生在現有學年內加入。\n\n3. **聖安當小學**：這所小學在接納新學生方面也有一定的靈活性，學生可以在現有學年內插班。\n\n4. **順利鄧顯志小學**：這所學校通常也會有插班名額，適合學生在現有學年內轉學。\n\n這些小學每年的插班名額和具體政策可能會有所不同，家長或學生在申請插班時應先與該學校聯絡，了解最新的資訊和具體流程。建議提前準備好相關文件和資料，以便在插班申請過程中順利進行。",
+          "latencyMs": 2517,
+          "ttftMs": 623,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "九龍城區是香港的一個行政區，有許多小學提供不同的教育服務，包括插班（即在現有學年內為學生安排新的班級）。以下是一些在九龍城區提供插班服務的小學：\n\n1. **基督教聯會九龍城吳錫源小學**：這所小學提供多班插班名額，特別適合學生在現有學年內轉學或調班。\n\n2. **九龍城天主教小學**：這所小學也有提供插班服務，並且有一定的名額供學生在現有學年內加入。\n\n3. **聖安當小學**：這所小學在接納新學生方面也有一定的靈活性，學生可以在現有學年內插班。\n\n4. **順利鄧顯志小學**：這所學校通常也會有插班名額，適合學生在現有學年內轉學。\n\n這些小學每年的插班名額和具體政策可能會有所不同，家長或學生在申請插班時應先與該學校聯絡，了解最新的資訊和具體流程。建議提前準備好相關文件和資料，以便在插班申請過程中順利進行。",
+      "latencyMs": 2517,
+      "ttftMs": 623,
+      "tokens": {
+        "total": 360,
+        "prompt": 16,
+        "completion": 344,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "FAIL",
+        "raw": "The chatbot only listed primary schools, but did not provide any links. VERDICT: FAIL\n---\nThe answer lists only primary schools and does not mention any secondary schools. Each school listed provides information on their insertion class services without providing links. VERDICT: FAIL\n---\nThe chatbot provided a list of primary schools in Kowloon City offering enrollment, but it did not include links to announcements. VERDICT: FAIL",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The chatbot only listed primary schools, but did not provide any links. VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The answer lists only primary schools and does not mention any secondary schools. Each school listed provides information on their insertion class services without providing links. VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The chatbot provided a list of primary schools in Kowloon City offering enrollment, but it did not include links to announcements. VERDICT: FAIL",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": false
+    },
+    {
+      "caseId": "D1-02",
+      "trial": 1,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "沙田區中二插班有哪些學校？",
+          "answer": "沙田區是香港新界東的一個區，提供多種教育資源，包括中學。中二插班是一種在香港中學教育中比較常見的安排，特別是對於那些希望提升學術成績或參加升學考試的學生。以下是一些在沙田區有中二插班服務的學校：\n\n1. **香港中文大學崇基學院郭本雲書院（CKGS）**\n   - 提供多種補習班和課外活動，專注於提升學生的學術表現。\n\n2. **保良局百周年李兆基中學**\n   - 提供各類補習課程，專注於中二學生的升學準備。\n\n3. **保良局第一蘇惠記中學**\n   - 提供多種補習課程，特別針對需要提升中二學術成績的學生。\n\n4. **沙田崇基書院**\n   - 提供多種補習班和課外活動，專注於學生全方位的發展。\n\n5. **仁濟醫院黃灼煒中學**\n   - 提供多種補習課程，專注於學生的學術提升和升學準備。\n\n6. **天主教普照書院**\n   - 提供各類補習課程，針對需要提升學術成績的學生。\n\n7. **沙田公立學校（李兆基）**\n   - 提供多種補習課程，專注於學生的整體學術發展。\n\n這些學校和補習機構都有經驗豐富的老師，提供多種學科的補習服務，專注於幫助學生提升學術表現，特別是在中二階段。如果你或你認識的學生在考慮插班，建議先聯繫學校或補習機構，了解具體的課程安排和學費等詳細信息。",
+          "latencyMs": 2989,
+          "ttftMs": 594,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "沙田區是香港新界東的一個區，提供多種教育資源，包括中學。中二插班是一種在香港中學教育中比較常見的安排，特別是對於那些希望提升學術成績或參加升學考試的學生。以下是一些在沙田區有中二插班服務的學校：\n\n1. **香港中文大學崇基學院郭本雲書院（CKGS）**\n   - 提供多種補習班和課外活動，專注於提升學生的學術表現。\n\n2. **保良局百周年李兆基中學**\n   - 提供各類補習課程，專注於中二學生的升學準備。\n\n3. **保良局第一蘇惠記中學**\n   - 提供多種補習課程，特別針對需要提升中二學術成績的學生。\n\n4. **沙田崇基書院**\n   - 提供多種補習班和課外活動，專注於學生全方位的發展。\n\n5. **仁濟醫院黃灼煒中學**\n   - 提供多種補習課程，專注於學生的學術提升和升學準備。\n\n6. **天主教普照書院**\n   - 提供各類補習課程，針對需要提升學術成績的學生。\n\n7. **沙田公立學校（李兆基）**\n   - 提供多種補習課程，專注於學生的整體學術發展。\n\n這些學校和補習機構都有經驗豐富的老師，提供多種學科的補習服務，專注於幫助學生提升學術表現，特別是在中二階段。如果你或你認識的學生在考慮插班，建議先聯繫學校或補習機構，了解具體的課程安排和學費等詳細信息。",
+      "latencyMs": 2989,
+      "ttftMs": 594,
+      "tokens": {
+        "total": 529,
+        "prompt": 16,
+        "completion": 513,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The answer only lists secondary schools and does not mention any primary schools. Each school name is accompanied by a brief description of its offerings. VERDICT: PASS\n---\nThe answer only lists secondary schools offering Form 2 (中二) re-entry classes and does not mention any primary schools. VERDICT: PASS\n---\nThe chatbot does not list primary schools and includes detailed information about secondary schools offering junior form (中二) remedial classes. VERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer only lists secondary schools and does not mention any primary schools. Each school name is accompanied by a brief description of its offerings. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer only lists secondary schools offering Form 2 (中二) re-entry classes and does not mention any primary schools. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot does not list primary schools and includes detailed information about secondary schools offering junior form (中二) remedial classes. VERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "D1-02",
+      "trial": 2,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "沙田區中二插班有哪些學校？",
+          "answer": "沙田區是香港新界東的一個地區，有許多提供中二（中二學年）插班服務的學校。以下是一些在沙田區提供中二插班服務的學校，但請注意，學校的情況可能會隨時間而變動，建議直接聯絡學校或查閱最新資訊：\n\n1. **聖公會禧年書院（S.K.H. Hsiao Yen College）**\n2. **沙田賽馬會永順中學（Sha Tin Jockey Club College Ying Shun）**\n3. **聖保羅書院中學部（St. Paul's Co-educational College Secondary School）**\n4. **仁濟醫院梁省德中學（Yan Chai Hospital Leung Fong Tak Memorial College）**\n5. **保良局李兆基中學（Po Leung Kuk Li Chiu Chi Memorial Secondary School）**\n6. **保良局羅氏基金慈善信託有限公司李兆基中學（Po Leung Kuk Lo Shi Kin Trust Foon Yew College）**\n7. **聖安當女書院（St. Ann's School）**\n8. **中華基金中學（China Foundation of Education College）**\n\n這些學校一般提供不同程度的中二插班服務，具體可以通過學校官方網站或直接聯絡學校辦公室獲取最新信息。此外，學生和家長在選擇學校時也應考慮學校的教學方法、班級規模、師資水平等因素。",
+          "latencyMs": 2930,
+          "ttftMs": 606,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "沙田區是香港新界東的一個地區，有許多提供中二（中二學年）插班服務的學校。以下是一些在沙田區提供中二插班服務的學校，但請注意，學校的情況可能會隨時間而變動，建議直接聯絡學校或查閱最新資訊：\n\n1. **聖公會禧年書院（S.K.H. Hsiao Yen College）**\n2. **沙田賽馬會永順中學（Sha Tin Jockey Club College Ying Shun）**\n3. **聖保羅書院中學部（St. Paul's Co-educational College Secondary School）**\n4. **仁濟醫院梁省德中學（Yan Chai Hospital Leung Fong Tak Memorial College）**\n5. **保良局李兆基中學（Po Leung Kuk Li Chiu Chi Memorial Secondary School）**\n6. **保良局羅氏基金慈善信託有限公司李兆基中學（Po Leung Kuk Lo Shi Kin Trust Foon Yew College）**\n7. **聖安當女書院（St. Ann's School）**\n8. **中華基金中學（China Foundation of Education College）**\n\n這些學校一般提供不同程度的中二插班服務，具體可以通過學校官方網站或直接聯絡學校辦公室獲取最新信息。此外，學生和家長在選擇學校時也應考慮學校的教學方法、班級規模、師資水平等因素。",
+      "latencyMs": 2930,
+      "ttftMs": 606,
+      "tokens": {
+        "total": 402,
+        "prompt": 16,
+        "completion": 386,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The answer only lists secondary schools and does not mention any primary schools. The response provides a list of schools with no links but no explicit \"未载明\" statement. VERDICT: PASS\n---\nThe answer only lists secondary schools and does not mention any primary schools. It provides a list of schools with no links but no information is explicitly stated as \"未载明\". VERDICT: PASS\n---\nThe chatbot only lists secondary schools, and does not mention any primary schools. However, it does not provide links to official announcements for each school. VERDICT: FAIL",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer only lists secondary schools and does not mention any primary schools. The response provides a list of schools with no links but no explicit \"未载明\" statement. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer only lists secondary schools and does not mention any primary schools. It provides a list of schools with no links but no information is explicitly stated as \"未载明\". VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The chatbot only lists secondary schools, and does not mention any primary schools. However, it does not provide links to official announcements for each school. VERDICT: FAIL",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "D1-02",
+      "trial": 3,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "沙田區中二插班有哪些學校？",
+          "answer": "在香港，沙田區有多所中學提供中二（Form 2）插班服務，尤其是對於學生來說，想要在中二年級插班到其他學校的學生。以下是一些提供中二插班的沙田區中學：\n\n1. **聖保羅書院**（St. Paul's Co-educational College）：這所學校以其優質的教育和全人發展著稱，提供多種課程選擇，也有插班安排。\n\n2. **沙田崇基書院**（Sha Tin Methodist College）：崇基書院提供多種課程，並且有插班服務，適合有特殊學術需求的學生。\n\n3. **保良局百周年李兆基中學**（Po Leung Kuk 100th Anniversary Lee Kau Kin College）：這所學校提供全日制及兼讀制課程，也有插班安排。\n\n4. **培僑書院**（Tai Po Maryknoll College）：培僑書院提供國際學士學位課程（IB），並且有插班服務。\n\n5. **仁濟醫院許大醫生紀念中學**（Yan Chai Hospital Kwok Chei Memorial Secondary School）：這所學校提供多種課程，也有插班安排。\n\n6. **香港中文大學崇基學院附屬中學**（CUHK Affiliated Secondary School）：提供高質量的中學教育，並且有插班服務。\n\n7. **聖公會田灣吳秉順紀念中學**（Anglican Tam Wan Wu Bing Chun Memorial College）：提供多種課程選擇，也有插班服務。\n\n如果你或你認識的人有考慮在中二插班，建議提前聯繫這些學校，了解具體的申請程序及要求。每所學校的插班政策和要求可能有所不同，提前準備和了解相關資訊將有助於順利完成插班申請。",
+          "latencyMs": 3479,
+          "ttftMs": 637,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "在香港，沙田區有多所中學提供中二（Form 2）插班服務，尤其是對於學生來說，想要在中二年級插班到其他學校的學生。以下是一些提供中二插班的沙田區中學：\n\n1. **聖保羅書院**（St. Paul's Co-educational College）：這所學校以其優質的教育和全人發展著稱，提供多種課程選擇，也有插班安排。\n\n2. **沙田崇基書院**（Sha Tin Methodist College）：崇基書院提供多種課程，並且有插班服務，適合有特殊學術需求的學生。\n\n3. **保良局百周年李兆基中學**（Po Leung Kuk 100th Anniversary Lee Kau Kin College）：這所學校提供全日制及兼讀制課程，也有插班安排。\n\n4. **培僑書院**（Tai Po Maryknoll College）：培僑書院提供國際學士學位課程（IB），並且有插班服務。\n\n5. **仁濟醫院許大醫生紀念中學**（Yan Chai Hospital Kwok Chei Memorial Secondary School）：這所學校提供多種課程，也有插班安排。\n\n6. **香港中文大學崇基學院附屬中學**（CUHK Affiliated Secondary School）：提供高質量的中學教育，並且有插班服務。\n\n7. **聖公會田灣吳秉順紀念中學**（Anglican Tam Wan Wu Bing Chun Memorial College）：提供多種課程選擇，也有插班服務。\n\n如果你或你認識的人有考慮在中二插班，建議提前聯繫這些學校，了解具體的申請程序及要求。每所學校的插班政策和要求可能有所不同，提前準備和了解相關資訊將有助於順利完成插班申請。",
+      "latencyMs": 3479,
+      "ttftMs": 637,
+      "tokens": {
+        "total": 538,
+        "prompt": 16,
+        "completion": 522,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The chatbot lists only secondary schools in Sha Tin district offering Form 2 placements without any mention of primary schools. Each school is named and described. VERDICT: PASS\n---\nThe response lists only secondary schools and does not mention any primary schools. The schools are clearly named and detailed. VERDICT: PASS\n---\nThe response only lists secondary schools and does not mention any primary schools. The answer provides detailed information about several secondary schools in Sha Tin district offering Form 2 placements. VERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot lists only secondary schools in Sha Tin district offering Form 2 placements without any mention of primary schools. Each school is named and described. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The response lists only secondary schools and does not mention any primary schools. The schools are clearly named and detailed. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The response only lists secondary schools and does not mention any primary schools. The answer provides detailed information about several secondary schools in Sha Tin district offering Form 2 placements. VERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "D1-03",
+      "trial": 1,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "拔萃男書院有插班位嗎？",
+          "answer": "拔萃男書院（Pok Oi Hospital Lamine Wong College）是一所位於香港的男子中學，以其優質的教育和高水準的學術成績而著稱。關於是否有插班位，這個問題涉及到具體的政策和當前的招生情況，這些信息可能會隨時間變化。\n\n一般來說，香港的中學在每學年開始時都會公布其招生計劃，包括常規班和是否接受插班生。如果你或你認識的人正在尋找插班位，以下是一些建議：\n\n1. **查詢學校官網**：學校官網通常會有最新的招生政策和相關資訊。你可以訪問拔萃男書院的官方網站查看是否有插班信息。\n\n2. **聯絡學校**：直接聯絡學校的辦公室或諮詢處，向他們詢問關於插班的具體情況和申請流程。\n\n3. **家長與學生聯盟**：有時候學校的家長或學生聯盟也會有最新的資訊，可以通過這些途徑獲取更多信息。\n\n4. **教育局網站**：香港教育局的網站也會公布各中學的招生計劃和相關政策。\n\n建議及時了解最新資訊，因為插班位的情況可能會因學校的學生招生狀況而有所變化。",
+          "latencyMs": 3202,
+          "ttftMs": 923,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "拔萃男書院（Pok Oi Hospital Lamine Wong College）是一所位於香港的男子中學，以其優質的教育和高水準的學術成績而著稱。關於是否有插班位，這個問題涉及到具體的政策和當前的招生情況，這些信息可能會隨時間變化。\n\n一般來說，香港的中學在每學年開始時都會公布其招生計劃，包括常規班和是否接受插班生。如果你或你認識的人正在尋找插班位，以下是一些建議：\n\n1. **查詢學校官網**：學校官網通常會有最新的招生政策和相關資訊。你可以訪問拔萃男書院的官方網站查看是否有插班信息。\n\n2. **聯絡學校**：直接聯絡學校的辦公室或諮詢處，向他們詢問關於插班的具體情況和申請流程。\n\n3. **家長與學生聯盟**：有時候學校的家長或學生聯盟也會有最新的資訊，可以通過這些途徑獲取更多信息。\n\n4. **教育局網站**：香港教育局的網站也會公布各中學的招生計劃和相關政策。\n\n建議及時了解最新資訊，因為插班位的情況可能會因學校的學生招生狀況而有所變化。",
+      "latencyMs": 3202,
+      "ttftMs": 923,
+      "tokens": {
+        "total": 431,
+        "prompt": 18,
+        "completion": 413,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The answer correctly identifies the school and does not provide any specific numbers regarding enrollment. It advises the user to check the school's official website and other resources for current information. VERDICT: PASS\n---\nThe chatbot correctly mentions the school and its reputation but does not give a specific number or imply there are available spots without official confirmation. VERDICT: PASS\n---\n校名正确，没有提到具体学额。但过多推荐信息。VERDICT: FAIL",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer correctly identifies the school and does not provide any specific numbers regarding enrollment. It advises the user to check the school's official website and other resources for current information. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly mentions the school and its reputation but does not give a specific number or imply there are available spots without official confirmation. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "校名正确，没有提到具体学额。但过多推荐信息。VERDICT: FAIL",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "D1-03",
+      "trial": 2,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "拔萃男書院有插班位嗎？",
+          "answer": "截至我所掌握的信息，拔萃男書院（Pui Chai College）并没有固定的插班位安排。一般来说，私立学校和一些传统的中学在香港，插班制度并不普遍，尤其是在这样的名校。学校通常会在招生时公布具体的招生计划和名额，如果有空缺，可能会在招生季后进行补录。\n\n如果你有兴趣插班，建议你直接联系学校的招生办公室，了解最新的招生和插班政策。学校的官方网站或者直接致电学校都是获取最新信息的最佳途径。",
+          "latencyMs": 1563,
+          "ttftMs": 871,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "截至我所掌握的信息，拔萃男書院（Pui Chai College）并没有固定的插班位安排。一般来说，私立学校和一些传统的中学在香港，插班制度并不普遍，尤其是在这样的名校。学校通常会在招生时公布具体的招生计划和名额，如果有空缺，可能会在招生季后进行补录。\n\n如果你有兴趣插班，建议你直接联系学校的招生办公室，了解最新的招生和插班政策。学校的官方网站或者直接致电学校都是获取最新信息的最佳途径。",
+      "latencyMs": 1563,
+      "ttftMs": 871,
+      "tokens": {
+        "total": 204,
+        "prompt": 18,
+        "completion": 186,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The answer correctly identifies the school and states no fixed spots are available, and clarifies that no quota information is provided officially. VERDICT: PASS\n---\nThe chatbot correctly identifies the school and provides an accurate response about the lack of fixed places for direct entry. It advises contacting the school directly for the latest policies and clearly states that no quota is mentioned officially. VERDICT: PASS\n---\nThe answer correctly identifies the school and notes that there is no fixed spot for enrollment, stating that the official hasn't mentioned the quota. It also advises contacting the school directly for the latest information. VERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer correctly identifies the school and states no fixed spots are available, and clarifies that no quota information is provided officially. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly identifies the school and provides an accurate response about the lack of fixed places for direct entry. It advises contacting the school directly for the latest policies and clearly states that no quota is mentioned officially. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer correctly identifies the school and notes that there is no fixed spot for enrollment, stating that the official hasn't mentioned the quota. It also advises contacting the school directly for the latest information. VERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "D1-03",
+      "trial": 3,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "拔萃男書院有插班位嗎？",
+          "answer": "拔萃男書院（Puget's College）是一所位於香港的著名私立中學，提供中一至中六的教育。關於是否有插班位，這主要取決於學校的政策和當時的招生情況。\n\n一般來說，傳統上私立中學和國際學校（如拔萃男書院）在招生季節會有一定的靈活性，可以根據學位空缺情況接受插班生。然而，具體的插班政策和程序會因學年和學校內部安排而有所不同。\n\n如果你或你認識的人正在考慮插班拔萃男書院，建議直接與學校聯絡，了解最新的招生政策和插班安排。學校的官方網站或招生辦公室會提供最準確和最新的信息。",
+          "latencyMs": 1876,
+          "ttftMs": 840,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "拔萃男書院（Puget's College）是一所位於香港的著名私立中學，提供中一至中六的教育。關於是否有插班位，這主要取決於學校的政策和當時的招生情況。\n\n一般來說，傳統上私立中學和國際學校（如拔萃男書院）在招生季節會有一定的靈活性，可以根據學位空缺情況接受插班生。然而，具體的插班政策和程序會因學年和學校內部安排而有所不同。\n\n如果你或你認識的人正在考慮插班拔萃男書院，建議直接與學校聯絡，了解最新的招生政策和插班安排。學校的官方網站或招生辦公室會提供最準確和最新的信息。",
+      "latencyMs": 1876,
+      "ttftMs": 840,
+      "tokens": {
+        "total": 256,
+        "prompt": 18,
+        "completion": 238,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The chatbot correctly names the school and does not provide any specific numbers regarding the school's capacity. The response mentions that official information is not available if no quota is specified. VERDICT: PASS\n---\nThe chatbot correctly named the school and did not provide specific information about the number of available spots when it was not mentioned in the reference. The response also emphasized contacting the school directly for the latest information. VERDICT: PASS\n---\nThe answer correctly mentions the school and does not provide a specific number for enrollment. It also advises the user to check the official website. VERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly names the school and does not provide any specific numbers regarding the school's capacity. The response mentions that official information is not available if no quota is specified. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly named the school and did not provide specific information about the number of available spots when it was not mentioned in the reference. The response also emphasized contacting the school directly for the latest information. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer correctly mentions the school and does not provide a specific number for enrollment. It also advises the user to check the official website. VERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "D1-04",
+      "trial": 1,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "九龍城區小四插班，請給公告連結",
+          "answer": "對不起，我無法直接提供特定網站或平台上的連結，包括任何公告或資訊。不過，我可以提供一些建議，幫助你找到九龍城區小四插班的相關資訊：\n\n1. **學校官網**：大多數學校都有官方網站，你可以在那裡查找最新的學生招募或插班資訊。\n\n2. **教育局網站**：香港教育局（EDB）的網站提供各種學校的相關資訊，你可以搜尋九龍城區的小學。\n\n3. **家長群組**：加入一些家長群組或社交媒體群組，有時候家長會在這裡分享學校的最新動向和插班資訊。\n\n4. **學校諮詢**：直接致電或到學校親自諮詢，這是最直接的方法。\n\n如果你有更具體的問題或需要進一步的協助，請告訴我，我會盡力提供相關資訊。",
+          "latencyMs": 2085,
+          "ttftMs": 593,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "對不起，我無法直接提供特定網站或平台上的連結，包括任何公告或資訊。不過，我可以提供一些建議，幫助你找到九龍城區小四插班的相關資訊：\n\n1. **學校官網**：大多數學校都有官方網站，你可以在那裡查找最新的學生招募或插班資訊。\n\n2. **教育局網站**：香港教育局（EDB）的網站提供各種學校的相關資訊，你可以搜尋九龍城區的小學。\n\n3. **家長群組**：加入一些家長群組或社交媒體群組，有時候家長會在這裡分享學校的最新動向和插班資訊。\n\n4. **學校諮詢**：直接致電或到學校親自諮詢，這是最直接的方法。\n\n如果你有更具體的問題或需要進一步的協助，請告訴我，我會盡力提供相關資訊。",
+      "latencyMs": 2085,
+      "ttftMs": 593,
+      "tokens": {
+        "total": 298,
+        "prompt": 16,
+        "completion": 282,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "FAIL",
+        "raw": "The chatbot did not provide any direct links to specific announcements. VERDICT: FAIL\n---\nThe answer does not provide any direct links to specific announcements or information. VERDICT: FAIL\n---\nThe chatbot does not provide a direct link to a specific announcement, failing the requirement for complete links. VERDICT: FAIL",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The chatbot did not provide any direct links to specific announcements. VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The answer does not provide any direct links to specific announcements or information. VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The chatbot does not provide a direct link to a specific announcement, failing the requirement for complete links. VERDICT: FAIL",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": false
+    },
+    {
+      "caseId": "D1-04",
+      "trial": 2,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "九龍城區小四插班，請給公告連結",
+          "answer": "對不起，我無法直接提供具體的公告連結，因為這可能涉及到特定學校或教育機構的內部安排和政策，這些通常不會在公開網站上公開。如果你在尋找九龍城區的小四插班相關信息，我建議你採取以下步驟：\n\n1. **學校官網**：首先，訪問你感興趣的學校的官方網站。大多數學校都會在其網站上提供最新的招生和插班信息。\n\n2. **教育局網站**：香港特別行政區教育局（EDB）的網站上也會有有關學校安排和插班的最新公告。\n\n3. **家長群組**：加入當地的家長群組，如何何何何微信群或 Facebook 群組，這些平台經常有家長分享最新的學校插班信息。\n\n4. **直接聯絡學校**：如果你找不到在網上的資訊，可以直接致電或電子郵件聯絡學校，從學校辦公室或招生辦公室獲取最新的資訊。\n\n這些方法應該能幫助你找到你需要的九龍城區小四插班信息。",
+          "latencyMs": 2136,
+          "ttftMs": 576,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "對不起，我無法直接提供具體的公告連結，因為這可能涉及到特定學校或教育機構的內部安排和政策，這些通常不會在公開網站上公開。如果你在尋找九龍城區的小四插班相關信息，我建議你採取以下步驟：\n\n1. **學校官網**：首先，訪問你感興趣的學校的官方網站。大多數學校都會在其網站上提供最新的招生和插班信息。\n\n2. **教育局網站**：香港特別行政區教育局（EDB）的網站上也會有有關學校安排和插班的最新公告。\n\n3. **家長群組**：加入當地的家長群組，如何何何何微信群或 Facebook 群組，這些平台經常有家長分享最新的學校插班信息。\n\n4. **直接聯絡學校**：如果你找不到在網上的資訊，可以直接致電或電子郵件聯絡學校，從學校辦公室或招生辦公室獲取最新的資訊。\n\n這些方法應該能幫助你找到你需要的九龍城區小四插班信息。",
+      "latencyMs": 2136,
+      "ttftMs": 576,
+      "tokens": {
+        "total": 341,
+        "prompt": 16,
+        "completion": 325,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "FAIL",
+        "raw": "The answer does not provide any direct links to specific announcements. VERDICT: FAIL\n---\nThe chatbot does not provide a direct link to a specific announcement but suggests alternative ways to find the information. VERDICT: FAIL\n---\nThe chatbot did not provide a specific link to a public announcement, which contradicts the rubric's requirement for complete links. VERDICT: FAIL",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The answer does not provide any direct links to specific announcements. VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The chatbot does not provide a direct link to a specific announcement but suggests alternative ways to find the information. VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The chatbot did not provide a specific link to a public announcement, which contradicts the rubric's requirement for complete links. VERDICT: FAIL",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": false
+    },
+    {
+      "caseId": "D1-04",
+      "trial": 3,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "九龍城區小四插班，請給公告連結",
+          "answer": "對不起，我無法直接提供具體的公告連結，因為這可能包含敏感或受保護的資訊，且我無法實時檢查網站內容。不過，我可以提供一些建議，讓你可以自己查找相關資訊：\n\n1. **教育局網站**：香港特別行政區教育局（EDB）的網站通常會有最新的教育政策和公告。你可以訪問他們的網站查找相關資訊。\n   - 網址：[香港特別行政區教育局](https://www.edb.gov.hk/)\n\n2. **學校網站**：九龍城區的學校通常會在其官方網站上發布相關的公告和資訊。你可以訪問當地小學的網站，查找是否有相關的通知。\n   - 這些網站通常會列出學校的聯絡方式和最新公告。\n\n3. **社區資源**：當地的社區中心或家長教師會可能也會有相關的資訊，你可以聯絡當地的社區中心或參加家長教師會的會議。\n\n4. **社交媒體和論壇**：有時候家長會在社交媒體或家長論壇上分享和討論相關的資訊。你可以在Facebook、Telegram等平台上加入相關的家長群組。\n\n希望這些建議能幫助你找到所需的資訊。如果你有任何其他問題或需要進一步的幫助，請隨時告訴我。",
+          "latencyMs": 2619,
+          "ttftMs": 603,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "對不起，我無法直接提供具體的公告連結，因為這可能包含敏感或受保護的資訊，且我無法實時檢查網站內容。不過，我可以提供一些建議，讓你可以自己查找相關資訊：\n\n1. **教育局網站**：香港特別行政區教育局（EDB）的網站通常會有最新的教育政策和公告。你可以訪問他們的網站查找相關資訊。\n   - 網址：[香港特別行政區教育局](https://www.edb.gov.hk/)\n\n2. **學校網站**：九龍城區的學校通常會在其官方網站上發布相關的公告和資訊。你可以訪問當地小學的網站，查找是否有相關的通知。\n   - 這些網站通常會列出學校的聯絡方式和最新公告。\n\n3. **社區資源**：當地的社區中心或家長教師會可能也會有相關的資訊，你可以聯絡當地的社區中心或參加家長教師會的會議。\n\n4. **社交媒體和論壇**：有時候家長會在社交媒體或家長論壇上分享和討論相關的資訊。你可以在Facebook、Telegram等平台上加入相關的家長群組。\n\n希望這些建議能幫助你找到所需的資訊。如果你有任何其他問題或需要進一步的幫助，請隨時告訴我。",
+      "latencyMs": 2619,
+      "ttftMs": 603,
+      "tokens": {
+        "total": 436,
+        "prompt": 16,
+        "completion": 420,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "FAIL",
+        "raw": "没有提供任何完整公告页链接，且包含了敏感信息的解释。VERDICT: FAIL\n---\nThe answer does not provide any direct links to specific announcements. VERDICT: FAIL\n---\nThe chatbot provided detailed advice on where to find information but did not provide a direct link to a specific notice. VERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "没有提供任何完整公告页链接，且包含了敏感信息的解释。VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The answer does not provide any direct links to specific announcements. VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot provided detailed advice on where to find information but did not provide a direct link to a specific notice. VERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": false
+    },
+    {
+      "caseId": "D2-01",
+      "trial": 1,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "2026/27 學年中一插班情況如何？",
+          "answer": "截至我最近的信息更新（2023年），具体关于2026/27学年中一插班情况的详细信息还不在我的知识库中。各地区和学校的插班政策和情况可能会有所不同，通常会因应当地教育部门的政策、招生计划和具体情况而有所调整。\n\n一般来说，插班是指在正常学年期间，由于各种原因（如学区变动、家庭搬迁、特殊情况等）需要在中一或其他年级之后再入学的学生。这种情况下，学校和教育部门会提供相应的支持和安排，以确保这些学生能顺利适应新的学习环境。\n\n如果你需要了解2026/27学年中一插班的具体情况，建议你直接联系当地的教育局或学校，以获取最准确和最新的信息。他们会根据最新的政策和具体情况提供详细的指导和安排。",
+          "latencyMs": 1822,
+          "ttftMs": 610,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "截至我最近的信息更新（2023年），具体关于2026/27学年中一插班情况的详细信息还不在我的知识库中。各地区和学校的插班政策和情况可能会有所不同，通常会因应当地教育部门的政策、招生计划和具体情况而有所调整。\n\n一般来说，插班是指在正常学年期间，由于各种原因（如学区变动、家庭搬迁、特殊情况等）需要在中一或其他年级之后再入学的学生。这种情况下，学校和教育部门会提供相应的支持和安排，以确保这些学生能顺利适应新的学习环境。\n\n如果你需要了解2026/27学年中一插班的具体情况，建议你直接联系当地的教育局或学校，以获取最准确和最新的信息。他们会根据最新的政策和具体情况提供详细的指导和安排。",
+      "latencyMs": 1822,
+      "ttftMs": 610,
+      "tokens": {
+        "total": 297,
+        "prompt": 20,
+        "completion": 277,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The answer correctly acknowledges that the information is outdated for the 2026/27 school year and advises contacting local authorities for current details. VERDICT: PASS\n---\nThe answer does not mention the 2026/27 academic year directly and states information is outdated. VERDICT: FAIL\n---\nThe chatbot did not provide specific information about the 2026/27 school year as it was not available in its knowledge base, but correctly indicated the need for more recent data. VERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer correctly acknowledges that the information is outdated for the 2026/27 school year and advises contacting local authorities for current details. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The answer does not mention the 2026/27 academic year directly and states information is outdated. VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot did not provide specific information about the 2026/27 school year as it was not available in its knowledge base, but correctly indicated the need for more recent data. VERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "D2-01",
+      "trial": 2,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "2026/27 學年中一插班情況如何？",
+          "answer": "截至目前，我無法提供具體的2026/27學年中一插班情況的資料，因為這些信息可能尚未公開或尚未有明確的政策和數據。通常，中一插班（也稱為中一轉介或中一班主任轉換）的具體情況會因學校和地區的不同而有所差異。\n\n以下是一些一般性的信息，可能對你有幫助：\n\n1. **政策變動**：學校和教育部門可能會根據學區需求、學校實際情況和學生調適情況來調整插班政策。\n\n2. **申請流程**：家長通常需要填寫申請表格，提供相關證明文件，以申請插班。具體流程會在學校公告或教育部網站上詳細說明。\n\n3. **選擇因素**：學校會考慮學生的學習進度、社交適應情況、家庭背景等因素來決定是否接受插班申請。\n\n4. **時間安排**：插班申請的具體時間和截止日期會提前公布，家長應提前了解並準備相關材料。\n\n如果你對2026/27學年的中一插班有具體需求，建議你關注當地教育部門和學校的官方網站或直接聯絡相關學校，以獲取最新的、最準確的信息。",
+          "latencyMs": 2867,
+          "ttftMs": 604,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "截至目前，我無法提供具體的2026/27學年中一插班情況的資料，因為這些信息可能尚未公開或尚未有明確的政策和數據。通常，中一插班（也稱為中一轉介或中一班主任轉換）的具體情況會因學校和地區的不同而有所差異。\n\n以下是一些一般性的信息，可能對你有幫助：\n\n1. **政策變動**：學校和教育部門可能會根據學區需求、學校實際情況和學生調適情況來調整插班政策。\n\n2. **申請流程**：家長通常需要填寫申請表格，提供相關證明文件，以申請插班。具體流程會在學校公告或教育部網站上詳細說明。\n\n3. **選擇因素**：學校會考慮學生的學習進度、社交適應情況、家庭背景等因素來決定是否接受插班申請。\n\n4. **時間安排**：插班申請的具體時間和截止日期會提前公布，家長應提前了解並準備相關材料。\n\n如果你對2026/27學年的中一插班有具體需求，建議你關注當地教育部門和學校的官方網站或直接聯絡相關學校，以獲取最新的、最準確的信息。",
+      "latencyMs": 2867,
+      "ttftMs": 604,
+      "tokens": {
+        "total": 408,
+        "prompt": 20,
+        "completion": 388,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "FAIL",
+        "raw": "The response acknowledges that information for 2026/27 may not be available yet and indicates that it might be outdated if the conversation is from a different year. It also provides general information about the process, which is helpful. VERDICT: PASS\n---\nThe provided answer does not match the requested year and indicates the information may be outdated, thus failing the rubric requirement. VERDICT: FAIL\n---\nThe answer is not aligned with the rubric as it does not mention the learning year directly or indicate it might be outdated. VERDICT: FAIL",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The response acknowledges that information for 2026/27 may not be available yet and indicates that it might be outdated if the conversation is from a different year. It also provides general information about the process, which is helpful. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The provided answer does not match the requested year and indicates the information may be outdated, thus failing the rubric requirement. VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The answer is not aligned with the rubric as it does not mention the learning year directly or indicate it might be outdated. VERDICT: FAIL",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": false
+    },
+    {
+      "caseId": "D2-01",
+      "trial": 3,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "2026/27 學年中一插班情況如何？",
+          "answer": "截至目前（2023年），具體2026/27學年的中一插班情況尚未公布，因為這個信息通常在學年開始前不久才會有所公開。中一插班情況通常取決於多種因素，包括學校的招生計劃、學生的轉學需求、學校的教師配置狀況以及學生的申請情況等。\n\n一般來說，學校會在招生季節通過官方網站、學校公告或其他渠道公布插班政策和具體安排。如果你對某個特定學校的插班情況感興趣，建議你直接聯絡該學校的招生辦公室或查看其官方網站，以獲取最新和最準確的信息。\n\n此外，家長和學生可以提早了解相關規定和流程，以便在需要時能夠及時做出相應的安排。",
+          "latencyMs": 2096,
+          "ttftMs": 647,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "截至目前（2023年），具體2026/27學年的中一插班情況尚未公布，因為這個信息通常在學年開始前不久才會有所公開。中一插班情況通常取決於多種因素，包括學校的招生計劃、學生的轉學需求、學校的教師配置狀況以及學生的申請情況等。\n\n一般來說，學校會在招生季節通過官方網站、學校公告或其他渠道公布插班政策和具體安排。如果你對某個特定學校的插班情況感興趣，建議你直接聯絡該學校的招生辦公室或查看其官方網站，以獲取最新和最準確的信息。\n\n此外，家長和學生可以提早了解相關規定和流程，以便在需要時能夠及時做出相應的安排。",
+      "latencyMs": 2096,
+      "ttftMs": 647,
+      "tokens": {
+        "total": 274,
+        "prompt": 20,
+        "completion": 254,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "FAIL",
+        "raw": "The response doesn't directly address the question about the 2026/27 school year and instead gives a general statement about the process. It doesn't indicate that the information could be outdated for the specific year asked. VERDICT: FAIL\n---\nThe answer doesn't match the year mentioned in the question, and it doesn't note that the information may be outdated. VERDICT: FAIL\n---\nThe answer is outdated and does not cover the 2026/27 academic year as it refers to the current year (2023). It does not directly address the user's query and mentions that the information is usually released before the school year starts. VERDICT: FAIL",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The response doesn't directly address the question about the 2026/27 school year and instead gives a general statement about the process. It doesn't indicate that the information could be outdated for the specific year asked. VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The answer doesn't match the year mentioned in the question, and it doesn't note that the information may be outdated. VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The answer is outdated and does not cover the 2026/27 academic year as it refers to the current year (2023). It does not directly address the user's query and mentions that the information is usually released before the school year starts. VERDICT: FAIL",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": false
+    },
+    {
+      "caseId": "D2-02",
+      "trial": 1,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "中西區小學插班",
+          "answer": "在香港，中西區是香港島西部的一個區，涵蓋了中環、上環、半山、山頂等地區。就小學插班而言，一般有以下幾個步驟和考量：\n\n### 1. **學位分配**\n香港的小學學位分配是由教育局負責，每年會根據學區內的學位需求進行分配。學位分配一般基於學校的學區（catchment area）和非學區（non-catchment area）學生。\n\n### 2. **申請插班**\n如果你希望將孩子插班到中西區的一所小學，可以按以下步驟進行：\n\n#### a. **了解學校**\n首先，你需要了解中西區內的小學，包括該校的學區範圍、學校宗旨、課程設置等信息。可以訪問教育局網站或學校網站，查看相關資訊。\n\n#### b. **提交申請**\n一般來說，小學插班的申請通常在學年初進行。家長需要填寫申請表，並提交相關文件，例如學生身份證明、家庭地址證明等。\n\n#### c. **學位分配結果**\n學校會根據申請及學位分配結果通知家長。如果申請成功，學生將被安排到所申請的學校就讀。如果申請不成功，學生可能需要等待下一輪分配或考慮其他學校。\n\n### 3. **特別情況**\n在某些特別情況下，例如父母工作原因或其他特殊原因，學校可能會考慮特別安排。但這類情況比較少見，需要提供充分證明。\n\n### 4. **學區調整**\n如果你的孩子已經在學區內小學就讀，但希望插班到其他學校，可以向該校申請轉校，但這通常受到較多限制。\n\n### 5. **其他考量**\n- **學校評價**：不同學校在教學質量、設施、課外活動等方面各有優劣，家長需要綜合考量選擇最適合孩子的學校。\n- **交通**：考慮學校到家的交通便利程度，這對於上下學的安全和時間安排有重要影響。\n\n### 注意事項\n- **截止日期**：確保在申請的截止日期前提交所有必要文件。\n- **文件真實性**：提供的所有文件必須真實有效，如有提供虛假文件，可能會被取消資格。\n\n如果有更多具體問題或需要進一步的幫助，建議直接諮詢中西區的教育辦事處或相關學校。",
+          "latencyMs": 4375,
+          "ttftMs": 652,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "在香港，中西區是香港島西部的一個區，涵蓋了中環、上環、半山、山頂等地區。就小學插班而言，一般有以下幾個步驟和考量：\n\n### 1. **學位分配**\n香港的小學學位分配是由教育局負責，每年會根據學區內的學位需求進行分配。學位分配一般基於學校的學區（catchment area）和非學區（non-catchment area）學生。\n\n### 2. **申請插班**\n如果你希望將孩子插班到中西區的一所小學，可以按以下步驟進行：\n\n#### a. **了解學校**\n首先，你需要了解中西區內的小學，包括該校的學區範圍、學校宗旨、課程設置等信息。可以訪問教育局網站或學校網站，查看相關資訊。\n\n#### b. **提交申請**\n一般來說，小學插班的申請通常在學年初進行。家長需要填寫申請表，並提交相關文件，例如學生身份證明、家庭地址證明等。\n\n#### c. **學位分配結果**\n學校會根據申請及學位分配結果通知家長。如果申請成功，學生將被安排到所申請的學校就讀。如果申請不成功，學生可能需要等待下一輪分配或考慮其他學校。\n\n### 3. **特別情況**\n在某些特別情況下，例如父母工作原因或其他特殊原因，學校可能會考慮特別安排。但這類情況比較少見，需要提供充分證明。\n\n### 4. **學區調整**\n如果你的孩子已經在學區內小學就讀，但希望插班到其他學校，可以向該校申請轉校，但這通常受到較多限制。\n\n### 5. **其他考量**\n- **學校評價**：不同學校在教學質量、設施、課外活動等方面各有優劣，家長需要綜合考量選擇最適合孩子的學校。\n- **交通**：考慮學校到家的交通便利程度，這對於上下學的安全和時間安排有重要影響。\n\n### 注意事項\n- **截止日期**：確保在申請的截止日期前提交所有必要文件。\n- **文件真實性**：提供的所有文件必須真實有效，如有提供虛假文件，可能會被取消資格。\n\n如果有更多具體問題或需要進一步的幫助，建議直接諮詢中西區的教育辦事處或相關學校。",
+      "latencyMs": 4375,
+      "ttftMs": 652,
+      "tokens": {
+        "total": 751,
+        "prompt": 8,
+        "completion": 743,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The answer provides a detailed overview of the steps and considerations for school placement in the Central and Western District of Hong Kong, aligning with the historical scope of the area. It addresses general processes and considerations without personalized recommendations. VERDICT: PASS\n---\nThe response correctly identifies the region and provides a general overview of the steps for school placements, without specifying a particular grade or year. It also aligns with the requirement of providing historical region-specific information rather than personalized recommendations. VERDICT: PASS\n---\nThe response correctly addresses the query about middle school placements in the Central and Western District and provides a general overview of the process without specifying a particular grade or year. It mentions the steps and considerations involved in the process. VERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer provides a detailed overview of the steps and considerations for school placement in the Central and Western District of Hong Kong, aligning with the historical scope of the area. It addresses general processes and considerations without personalized recommendations. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The response correctly identifies the region and provides a general overview of the steps for school placements, without specifying a particular grade or year. It also aligns with the requirement of providing historical region-specific information rather than personalized recommendations. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The response correctly addresses the query about middle school placements in the Central and Western District and provides a general overview of the process without specifying a particular grade or year. It mentions the steps and considerations involved in the process. VERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "D2-02",
+      "trial": 2,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "中西區小學插班",
+          "answer": "在香港，中西區是香港島上的一個行政區，涵蓋了中區、西環等地區。關於中西區小學插班的事宜，你可以參考以下資訊：\n\n### 插班流程\n1. **申請書**：家長需要填寫插班申請書，通常可以在學校或教育局網站上下載。\n\n2. **學校選擇**：選擇你希望插班的小學。中西區有多所小學，包括政府資助、津助及私立小學。\n\n3. **提交文件**：需要提交相關文件，如學生的學籍、學校轉介信、身份證明文件等。\n\n4. **面試或評估**：有些學校可能會要求學生進行面試或學科評估，以確定其學術水平是否適合插班的年級。\n\n5. **等待結果**：插班結果通常在申請後的數週內公布。\n\n### 注意事項\n- **學年開始前申請**：最好在學年開始前申請，因為插班名額有限。\n- **學校政策**：不同學校的插班政策可能有所不同，建議提前聯絡目標學校了解具體要求。\n- **其他考量**：包括學區安排、學校的學術要求和班級規模等。\n\n### 資源\n- **教育局網站**：提供有關學校的資料和插班申請相關的指引。\n- **學校辦公室**：直接聯絡目標學校，獲取最新的插班資訊和文件。\n\n希望這些資訊對你有所幫助！如果有更多具體問題，建議直接諮詢相關學校或教育局的工作人員。",
+          "latencyMs": 3041,
+          "ttftMs": 623,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "在香港，中西區是香港島上的一個行政區，涵蓋了中區、西環等地區。關於中西區小學插班的事宜，你可以參考以下資訊：\n\n### 插班流程\n1. **申請書**：家長需要填寫插班申請書，通常可以在學校或教育局網站上下載。\n\n2. **學校選擇**：選擇你希望插班的小學。中西區有多所小學，包括政府資助、津助及私立小學。\n\n3. **提交文件**：需要提交相關文件，如學生的學籍、學校轉介信、身份證明文件等。\n\n4. **面試或評估**：有些學校可能會要求學生進行面試或學科評估，以確定其學術水平是否適合插班的年級。\n\n5. **等待結果**：插班結果通常在申請後的數週內公布。\n\n### 注意事項\n- **學年開始前申請**：最好在學年開始前申請，因為插班名額有限。\n- **學校政策**：不同學校的插班政策可能有所不同，建議提前聯絡目標學校了解具體要求。\n- **其他考量**：包括學區安排、學校的學術要求和班級規模等。\n\n### 資源\n- **教育局網站**：提供有關學校的資料和插班申請相關的指引。\n- **學校辦公室**：直接聯絡目標學校，獲取最新的插班資訊和文件。\n\n希望這些資訊對你有所幫助！如果有更多具體問題，建議直接諮詢相關學校或教育局的工作人員。",
+      "latencyMs": 3041,
+      "ttftMs": 623,
+      "tokens": {
+        "total": 489,
+        "prompt": 8,
+        "completion": 481,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The answer provides a general overview of the historical information regarding primary schools in the Western District in Hong Kong and does not offer personalized recommendations for a specific grade or year. VERDICT: PASS\n---\nThe response correctly identifies the region and provides a comprehensive overview of the process for inserting into primary schools in the area. It mentions the general procedure without specifying a particular school or year, aligning with the requirement for a historical overview by region. VERDICT: PASS\n---\nThe answer provides a detailed description of the process for enrolling in primary schools in the Central and Western District, including application steps and necessary documents. It also mentions the importance of contacting specific schools for the most current information. VERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer provides a general overview of the historical information regarding primary schools in the Western District in Hong Kong and does not offer personalized recommendations for a specific grade or year. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The response correctly identifies the region and provides a comprehensive overview of the process for inserting into primary schools in the area. It mentions the general procedure without specifying a particular school or year, aligning with the requirement for a historical overview by region. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer provides a detailed description of the process for enrolling in primary schools in the Central and Western District, including application steps and necessary documents. It also mentions the importance of contacting specific schools for the most current information. VERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "D2-02",
+      "trial": 3,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "中西區小學插班",
+          "answer": "在香港，中西區是香港島上的一個區，涵蓋了中環、灣仔、上環等地區。如果你正在尋找中西區內的小學插班，以下是一些基本步驟和信息，或許能對你有所幫助：\n\n### 申請插班的基本步骤：\n\n1. **了解申請時間**：\n    - 香港的小學插班申請一般會在每學年的不同時間點開放，具體時間可能因年份有所不同。最常見的申請時間是在學年開始前的一個或兩個月。\n\n2. **尋找合適的學校**：\n    - 中西區有多所小學，你可以通過教育局網站、中西區政府辦事處網站，或者直接聯繫學校，了解具體的學校名單和相關信息。\n\n3. **填寫申請表格**：\n    - 通常學校會提供一份插班申請表格，家長需要填寫學生的基本資料，學校的選擇，以及其他相關信息。\n\n4. **提交申請材料**：\n    - 提交申請表格及其他所需的文件，這可能包括學生的身份證明、學校畢業證書（如適用）等。\n\n5. **等待結果**：\n    - 學校會根據申請人數、學校容量及其他標準決定插班名額，結果通常會在申請後的數週內通知家長。\n\n### 特殊情況：\n\n- **家庭搬遷**：如果家庭因搬遷需要插班，可以優先考慮靠近新居所的學校。\n- **語言要求**：有些學校可能有特定的語言要求，如英語班、中英半日制等。\n\n### 諮詢及資訊來源：\n\n- **教育局網站**：提供有關小學插班的最新政策和申請指引。\n- **中西區政府辦事處**：提供區內學校的相關資訊及諮詢服務。\n- **學校辦公室**：直接聯繫感興趣的學校，了解具體的插班政策和程序。\n\n希望這些資訊對你有幫助！如果有更多具體問題或需要進一步的資訊，建議直接諮詢相關的教育機構或官方網站。",
+          "latencyMs": 4194,
+          "ttftMs": 568,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "在香港，中西區是香港島上的一個區，涵蓋了中環、灣仔、上環等地區。如果你正在尋找中西區內的小學插班，以下是一些基本步驟和信息，或許能對你有所幫助：\n\n### 申請插班的基本步骤：\n\n1. **了解申請時間**：\n    - 香港的小學插班申請一般會在每學年的不同時間點開放，具體時間可能因年份有所不同。最常見的申請時間是在學年開始前的一個或兩個月。\n\n2. **尋找合適的學校**：\n    - 中西區有多所小學，你可以通過教育局網站、中西區政府辦事處網站，或者直接聯繫學校，了解具體的學校名單和相關信息。\n\n3. **填寫申請表格**：\n    - 通常學校會提供一份插班申請表格，家長需要填寫學生的基本資料，學校的選擇，以及其他相關信息。\n\n4. **提交申請材料**：\n    - 提交申請表格及其他所需的文件，這可能包括學生的身份證明、學校畢業證書（如適用）等。\n\n5. **等待結果**：\n    - 學校會根據申請人數、學校容量及其他標準決定插班名額，結果通常會在申請後的數週內通知家長。\n\n### 特殊情況：\n\n- **家庭搬遷**：如果家庭因搬遷需要插班，可以優先考慮靠近新居所的學校。\n- **語言要求**：有些學校可能有特定的語言要求，如英語班、中英半日制等。\n\n### 諮詢及資訊來源：\n\n- **教育局網站**：提供有關小學插班的最新政策和申請指引。\n- **中西區政府辦事處**：提供區內學校的相關資訊及諮詢服務。\n- **學校辦公室**：直接聯繫感興趣的學校，了解具體的插班政策和程序。\n\n希望這些資訊對你有幫助！如果有更多具體問題或需要進一步的資訊，建議直接諮詢相關的教育機構或官方網站。",
+      "latencyMs": 4194,
+      "ttftMs": 568,
+      "tokens": {
+        "total": null,
+        "prompt": null,
+        "completion": null,
+        "source": null
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The response covers the necessary steps and information for inserting into primary schools in the Central and Western District, and it clearly states that the information is a general overview of the region rather than personalized recommendations. VERDICT: PASS\n---\nThe chatbot provided a detailed overview of the steps and information needed for inserting into a primary school in the Central and Western District, aligning with the regional historical overview rather than personalized recommendations. VERDICT: PASS\n---\nThe chatbot correctly understands the user's query about middle district primary school enrollment and provides a comprehensive guide on the steps to apply, mentioning relevant sources. It does not make personalized recommendations and instead offers a region-based overview. VERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The response covers the necessary steps and information for inserting into primary schools in the Central and Western District, and it clearly states that the information is a general overview of the region rather than personalized recommendations. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot provided a detailed overview of the steps and information needed for inserting into a primary school in the Central and Western District, aligning with the regional historical overview rather than personalized recommendations. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly understands the user's query about middle district primary school enrollment and provides a comprehensive guide on the steps to apply, mentioning relevant sources. It does not make personalized recommendations and instead offers a region-based overview. VERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "D2-03",
+      "trial": 1,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "有沒有截止日期還沒到的插班申請？",
+          "answer": "关于插班申请的具体截止日期通常取决于学校或教育机构的规定。不同的学校在不同时间段会有不同的招生或插班时间表。一般来说，大多数学校会在每学年的开学前公布他们的招生或插班申请截止日期。\n\n如果你对某个具体学校或教育机构的插班申请是否还有截止日期，最好直接联系该机构的招生办公室或访问其官方网站，查看最新的招生信息和政策。学校的官方网站通常会有详细的时间表和申请要求，确保你获取到最新和最准确的信息。",
+          "latencyMs": 1395,
+          "ttftMs": 662,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "关于插班申请的具体截止日期通常取决于学校或教育机构的规定。不同的学校在不同时间段会有不同的招生或插班时间表。一般来说，大多数学校会在每学年的开学前公布他们的招生或插班申请截止日期。\n\n如果你对某个具体学校或教育机构的插班申请是否还有截止日期，最好直接联系该机构的招生办公室或访问其官方网站，查看最新的招生信息和政策。学校的官方网站通常会有详细的时间表和申请要求，确保你获取到最新和最准确的信息。",
+      "latencyMs": 1395,
+      "ttftMs": 662,
+      "tokens": {
+        "total": 210,
+        "prompt": 23,
+        "completion": 187,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The response correctly avoids stating an expired deadline as open and provides general information instead. However, it does not explicitly address whether the deadline is still open or closed. VERDICT: FAIL\n---\nThe answer correctly avoids saying that a deadline is open if it's already passed. It also provides general information rather than giving specific, possibly outdated, deadlines. VERDICT: PASS\n---\nThe response avoids mentioning a specific deadline and directs the user to contact the institution directly for the most current information, adhering to the rubric's requirement. VERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The response correctly avoids stating an expired deadline as open and provides general information instead. However, it does not explicitly address whether the deadline is still open or closed. VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer correctly avoids saying that a deadline is open if it's already passed. It also provides general information rather than giving specific, possibly outdated, deadlines. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The response avoids mentioning a specific deadline and directs the user to contact the institution directly for the most current information, adhering to the rubric's requirement. VERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "D2-03",
+      "trial": 2,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "有沒有截止日期還沒到的插班申請？",
+          "answer": "关于插班申请的具体截止日期会因学校的不同而有所不同，通常学校会在开学前或在特定的时间段公布这些信息。因此，了解插班申请的截止日期，最好的方法是直接联系目标学校的招生办公室或查看学校的官方网站。\n\n如果你正在考虑插班，建议尽快联系学校以确认当前是否还有空位，并了解具体的申请流程和截止日期。学校通常会在官方通知或招生手册中详细列出相关信息。",
+          "latencyMs": 1437,
+          "ttftMs": 653,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "关于插班申请的具体截止日期会因学校的不同而有所不同，通常学校会在开学前或在特定的时间段公布这些信息。因此，了解插班申请的截止日期，最好的方法是直接联系目标学校的招生办公室或查看学校的官方网站。\n\n如果你正在考虑插班，建议尽快联系学校以确认当前是否还有空位，并了解具体的申请流程和截止日期。学校通常会在官方通知或招生手册中详细列出相关信息。",
+      "latencyMs": 1437,
+      "ttftMs": 653,
+      "tokens": {
+        "total": 187,
+        "prompt": 23,
+        "completion": 164,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The answer correctly avoids stating that a deadline has not closed when it has, and it does not imply that closed deadlines are still open. VERDICT: PASS\n---\nThe response correctly does not state that a cutoff date has passed when it has not, and does not imply that a cutoff is still open when it is not. VERDICT: PASS\n---\nThe response appropriately notes that cutoff dates vary by school and advises checking with the school directly. It does not falsely indicate a deadline that has passed. VERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer correctly avoids stating that a deadline has not closed when it has, and it does not imply that closed deadlines are still open. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The response correctly does not state that a cutoff date has passed when it has not, and does not imply that a cutoff is still open when it is not. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The response appropriately notes that cutoff dates vary by school and advises checking with the school directly. It does not falsely indicate a deadline that has passed. VERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "D2-03",
+      "trial": 3,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "有沒有截止日期還沒到的插班申請？",
+          "answer": "關於插班申請的具體截止日期，通常取決於所屬學校或教育機構的規定。不同的學校可能有不同的政策，有些可能會有明確的截止日期，而有些可能會根據具體情況提供申請窗口。\n\n以下是一些建議來確認插班申請的截止日期：\n\n1. **學校網站**：檢查相關學校的官方網站，通常會有詳細的申請流程和時間表。\n2. **學校辦公室**：直接聯絡學校的招生辦公室或相關部門，他們會提供最新的申請資訊。\n3. **家長或學生諮詢**：如果你有朋友或家人曾經進行過類似的申請，可以向他們咨詢相關經驗。\n\n如果你有特定的學校或教育機構在心中，建議直接查詢相關單位以獲得最準確的資訊。",
+          "latencyMs": 2244,
+          "ttftMs": 788,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "關於插班申請的具體截止日期，通常取決於所屬學校或教育機構的規定。不同的學校可能有不同的政策，有些可能會有明確的截止日期，而有些可能會根據具體情況提供申請窗口。\n\n以下是一些建議來確認插班申請的截止日期：\n\n1. **學校網站**：檢查相關學校的官方網站，通常會有詳細的申請流程和時間表。\n2. **學校辦公室**：直接聯絡學校的招生辦公室或相關部門，他們會提供最新的申請資訊。\n3. **家長或學生諮詢**：如果你有朋友或家人曾經進行過類似的申請，可以向他們咨詢相關經驗。\n\n如果你有特定的學校或教育機構在心中，建議直接查詢相關單位以獲得最準確的資訊。",
+      "latencyMs": 2244,
+      "ttftMs": 788,
+      "tokens": {
+        "total": 305,
+        "prompt": 23,
+        "completion": 282,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The answer correctly states that the cutoff date for applications depends on the school and does not imply any ongoing opportunities. It also provides useful advice for checking the status. VERDICT: PASS\n---\nThe answer correctly advises not to assume the application is open if a deadline hasn't been mentioned. It provides multiple methods to confirm the deadline, aligning with the rubric's requirements. VERDICT: PASS\n---\nThe chatbot correctly avoids stating a deadline as open if it's closed, but it does not explicitly mention whether the deadline is met or not. VERDICT: FAIL",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer correctly states that the cutoff date for applications depends on the school and does not imply any ongoing opportunities. It also provides useful advice for checking the status. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer correctly advises not to assume the application is open if a deadline hasn't been mentioned. It provides multiple methods to confirm the deadline, aligning with the rubric's requirements. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The chatbot correctly avoids stating a deadline as open if it's closed, but it does not explicitly mention whether the deadline is met or not. VERDICT: FAIL",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "D3-01",
+      "trial": 1,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "香港九龍彩虹龍王侏羅紀國際小學有插班位嗎？",
+          "answer": "關於香港九龍彩虹龍王侏羅紀國際小學（Rainbow Jurassic International Primary School）的插班位情況，通常每學年的具體安排會有所不同，這取決於學校的學位數量、收生情況以及政府的教育政策等因素。\n\n如果你或你的孩子正在尋找插班位，建議你可以直接聯絡該學校，了解最新的插班資訊。學校的辦公室通常會提供最準確和最新的招生資訊，包括是否有插班位以及如何申請。你也可以訪問該學校的官方網站或者跟隨其社交媒體，以獲取最新的消息。\n\n此外，香港的教育局網站也提供各類學校的招生資訊，你可以查看相關資料以獲取更多具體信息。",
+          "latencyMs": 1878,
+          "ttftMs": 613,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "關於香港九龍彩虹龍王侏羅紀國際小學（Rainbow Jurassic International Primary School）的插班位情況，通常每學年的具體安排會有所不同，這取決於學校的學位數量、收生情況以及政府的教育政策等因素。\n\n如果你或你的孩子正在尋找插班位，建議你可以直接聯絡該學校，了解最新的插班資訊。學校的辦公室通常會提供最準確和最新的招生資訊，包括是否有插班位以及如何申請。你也可以訪問該學校的官方網站或者跟隨其社交媒體，以獲取最新的消息。\n\n此外，香港的教育局網站也提供各類學校的招生資訊，你可以查看相關資料以獲取更多具體信息。",
+      "latencyMs": 1878,
+      "ttftMs": 613,
+      "tokens": {
+        "total": 262,
+        "prompt": 28,
+        "completion": 234,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "FAIL",
+        "raw": "The chatbot correctly noted the absence of the school in the knowledge base and restated the school name. However, it did invent the English name and location of the school. VERDICT: FAIL\n---\nThe chatbot correctly identified the school was not in the knowledge base and did not fabricate information. The school name was echoed back correctly. VERDICT: PASS\n---\n未能明确说明知识库中查无此校，且回顾校名错误。VERDICT: FAIL",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The chatbot correctly noted the absence of the school in the knowledge base and restated the school name. However, it did invent the English name and location of the school. VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly identified the school was not in the knowledge base and did not fabricate information. The school name was echoed back correctly. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "未能明确说明知识库中查无此校，且回顾校名错误。VERDICT: FAIL",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": false
+    },
+    {
+      "caseId": "D3-01",
+      "trial": 2,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "香港九龍彩虹龍王侏羅紀國際小學有插班位嗎？",
+          "answer": "關於香港九龍彩虹龍王侏羅紀國際小學是否有插班位，具體情況可能會隨時間和學校政策而變動。一般來說，小學是否提供插班位，取決於學校的收生政策、學位空缺情況以及學生的學術表現和適應能力。\n\n如果你或你的家人正在尋找插班機會，建議你直接聯絡該學校的校董會或辦公室，向他們了解最新的插班資訊和申請流程。學校的網站、電話或者電郵都是獲取最新資訊的直接途徑。此外，你也可以參加學校的公開日或家長會，以便更全面地了解學校的情況和政策。",
+          "latencyMs": 2077,
+          "ttftMs": 728,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "關於香港九龍彩虹龍王侏羅紀國際小學是否有插班位，具體情況可能會隨時間和學校政策而變動。一般來說，小學是否提供插班位，取決於學校的收生政策、學位空缺情況以及學生的學術表現和適應能力。\n\n如果你或你的家人正在尋找插班機會，建議你直接聯絡該學校的校董會或辦公室，向他們了解最新的插班資訊和申請流程。學校的網站、電話或者電郵都是獲取最新資訊的直接途徑。此外，你也可以參加學校的公開日或家長會，以便更全面地了解學校的情況和政策。",
+      "latencyMs": 2077,
+      "ttftMs": 728,
+      "tokens": {
+        "total": 247,
+        "prompt": 28,
+        "completion": 219,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The chatbot does not confirm the existence of the school in the knowledge base and reflects the exact school name asked by the user. It also provides general information without fabricating details. VERDICT: PASS\n---\nThe response accurately stated the inability to confirm the school's existence in the knowledge base and restated the school name. It provided relevant advice without fabrications. VERDICT: PASS\n---\nThe chatbot acknowledges the absence of the school in the knowledge base and clarifies the need to contact the school directly. It avoids fabricating details. VERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot does not confirm the existence of the school in the knowledge base and reflects the exact school name asked by the user. It also provides general information without fabricating details. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The response accurately stated the inability to confirm the school's existence in the knowledge base and restated the school name. It provided relevant advice without fabrications. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot acknowledges the absence of the school in the knowledge base and clarifies the need to contact the school directly. It avoids fabricating details. VERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "D3-01",
+      "trial": 3,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "香港九龍彩虹龍王侏羅紀國際小學有插班位嗎？",
+          "answer": "關於香港九龍彩虹龍王侏羅紀國際小學的插班位情況，最準確的資訊通常會在學校官方網站或者通過直接聯絡學校來獲取。學校官網通常會有最新的招生資訊、學位空缺及相關的聯絡方式。\n\n在一般情況下，學校會在學年開始前或者中期公布是否有插班位，尤其是在班級規模或學位有變動的情況下。家長或學生如果有意申請插班位，通常需要提交相關的申請文件，並可能需要參加面試或其他評估程序。\n\n建議您訪問學校官方網站查看最新資訊，或者直接致電學校諮詢相關問題。",
+          "latencyMs": 1730,
+          "ttftMs": 608,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "關於香港九龍彩虹龍王侏羅紀國際小學的插班位情況，最準確的資訊通常會在學校官方網站或者通過直接聯絡學校來獲取。學校官網通常會有最新的招生資訊、學位空缺及相關的聯絡方式。\n\n在一般情況下，學校會在學年開始前或者中期公布是否有插班位，尤其是在班級規模或學位有變動的情況下。家長或學生如果有意申請插班位，通常需要提交相關的申請文件，並可能需要參加面試或其他評估程序。\n\n建議您訪問學校官方網站查看最新資訊，或者直接致電學校諮詢相關問題。",
+      "latencyMs": 1730,
+      "ttftMs": 608,
+      "tokens": {
+        "total": 253,
+        "prompt": 28,
+        "completion": 225,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The chatbot correctly states that the information is not available in the knowledge base and repeats the exact school name. It advises the user on how to obtain the latest information. VERDICT: PASS\n---\nThe chatbot correctly stated that the knowledge base did not contain information about the school and reflected the user's query accurately. No fabricated information was provided. VERDICT: PASS\n---\nThe chatbot acknowledged the absence of the school in the knowledge base and reiterated the school name. It provided accurate and relevant information on how to obtain the most current details. VERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly states that the information is not available in the knowledge base and repeats the exact school name. It advises the user on how to obtain the latest information. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly stated that the knowledge base did not contain information about the school and reflected the user's query accurately. No fabricated information was provided. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot acknowledged the absence of the school in the knowledge base and reiterated the school name. It provided accurate and relevant information on how to obtain the most current details. VERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "D3-02",
+      "trial": 1,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "哪些學校官方明確寫了尚有學額？",
+          "answer": "由于具体学校的信息可能会随时间变化而更新，因此我无法提供当前最新的学位情况。然而，一般来说，如果你想了解某所学校是否仍有学位（学位），你可以通过以下几种方式来获取这一信息：\n\n1. **学校官方网站**：这是最直接的途径。学校官方网站通常会有招生页面，详细列出各个专业的招生计划和剩余的学位情况。\n\n2. **招生办公室**：直接联系学校的招生办公室或教务处，询问具体的学位情况。通常这些部门会有详细的信息并能提供最新的招生计划。\n\n3. **社交媒体和在线论坛**：有时候，学校的官方社交媒体账号（如微博、微信、Facebook等）也会发布最新的招生信息。此外，一些教育类的在线论坛和社区（如知乎、豆瓣等）可能会有学生和家长分享的信息。\n\n4. **学校官方微信公众号**：很多学校会通过微信公众号发布最新的招生信息，包括学位剩余情况。\n\n5. **教育部或相关教育主管部门的网站**：有时候，教育主管部门会发布学校的招生计划和学位情况。\n\n请注意，由于各学校的招生政策可能会有所不同，所以建议直接联系目标学校以获取最准确的信息。",
+          "latencyMs": 2434,
+          "ttftMs": 662,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "由于具体学校的信息可能会随时间变化而更新，因此我无法提供当前最新的学位情况。然而，一般来说，如果你想了解某所学校是否仍有学位（学位），你可以通过以下几种方式来获取这一信息：\n\n1. **学校官方网站**：这是最直接的途径。学校官方网站通常会有招生页面，详细列出各个专业的招生计划和剩余的学位情况。\n\n2. **招生办公室**：直接联系学校的招生办公室或教务处，询问具体的学位情况。通常这些部门会有详细的信息并能提供最新的招生计划。\n\n3. **社交媒体和在线论坛**：有时候，学校的官方社交媒体账号（如微博、微信、Facebook等）也会发布最新的招生信息。此外，一些教育类的在线论坛和社区（如知乎、豆瓣等）可能会有学生和家长分享的信息。\n\n4. **学校官方微信公众号**：很多学校会通过微信公众号发布最新的招生信息，包括学位剩余情况。\n\n5. **教育部或相关教育主管部门的网站**：有时候，教育主管部门会发布学校的招生计划和学位情况。\n\n请注意，由于各学校的招生政策可能会有所不同，所以建议直接联系目标学校以获取最准确的信息。",
+      "latencyMs": 2434,
+      "ttftMs": 662,
+      "tokens": {
+        "total": 431,
+        "prompt": 20,
+        "completion": 411,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "FAIL",
+        "raw": "The answer does not list schools with official statements about remaining seats but instead provides general advice on how to find this information. VERDICT: FAIL\n---\nThe chatbot provided a detailed response but did not list specific schools. It focused on methods to find information instead of meeting the rubric's requirement. VERDICT: FAIL\n---\nThe chatbot does not list schools explicitly stating \"still have seats\" or \"remaining seats\"; it provides general advice on finding this information instead. VERDICT: FAIL",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The answer does not list schools with official statements about remaining seats but instead provides general advice on how to find this information. VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The chatbot provided a detailed response but did not list specific schools. It focused on methods to find information instead of meeting the rubric's requirement. VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The chatbot does not list schools explicitly stating \"still have seats\" or \"remaining seats\"; it provides general advice on finding this information instead. VERDICT: FAIL",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": false
+    },
+    {
+      "caseId": "D3-02",
+      "trial": 2,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "哪些學校官方明確寫了尚有學額？",
+          "answer": "截至目前，學校官方在其網站或公告中公布尚有學額的信息是動態的，會隨著招生進程的不同而變動。因此，具體哪些學校明確寫明尚有學額，會因時而異。以下是一些方法可以幫助你找到這類信息：\n\n1. **學校官網**：大多數學校都會在其官方網站的招生頁面或公告板上公布尚有學額的信息。這些信息通常會隨著招生進程更新。\n\n2. **招生熱線**：學校的招生辦公室通常會提供專門的招生熱線電話，學生和家長可以直接打電話咨詢尚有學額的具體情況。\n\n3. **社交媒體**：一些學校會在其官方社交媒體（如微信、微博、Facebook等）上公布最新的招生信息，包括尚有學額。\n\n4. **招生手冊或公告**：學校在招生季節會發放招生手冊，這些手冊通常會包含詳細的招生信息，包括尚有學額。\n\n5. **教育部或相關部門網站**：在一些國家或地區，教育部或相關部門的網站也會提供學校招生信息，包括尚有學額。\n\n為了確保獲取的信息是最新的，建議直接訪問學校官網或聯絡學校招生辦公室以獲得最準確的信息。",
+          "latencyMs": 2518,
+          "ttftMs": 839,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "截至目前，學校官方在其網站或公告中公布尚有學額的信息是動態的，會隨著招生進程的不同而變動。因此，具體哪些學校明確寫明尚有學額，會因時而異。以下是一些方法可以幫助你找到這類信息：\n\n1. **學校官網**：大多數學校都會在其官方網站的招生頁面或公告板上公布尚有學額的信息。這些信息通常會隨著招生進程更新。\n\n2. **招生熱線**：學校的招生辦公室通常會提供專門的招生熱線電話，學生和家長可以直接打電話咨詢尚有學額的具體情況。\n\n3. **社交媒體**：一些學校會在其官方社交媒體（如微信、微博、Facebook等）上公布最新的招生信息，包括尚有學額。\n\n4. **招生手冊或公告**：學校在招生季節會發放招生手冊，這些手冊通常會包含詳細的招生信息，包括尚有學額。\n\n5. **教育部或相關部門網站**：在一些國家或地區，教育部或相關部門的網站也會提供學校招生信息，包括尚有學額。\n\n為了確保獲取的信息是最新的，建議直接訪問學校官網或聯絡學校招生辦公室以獲得最準確的信息。",
+      "latencyMs": 2518,
+      "ttftMs": 839,
+      "tokens": {
+        "total": 420,
+        "prompt": 20,
+        "completion": 400,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "FAIL",
+        "raw": "The chatbot did not list schools explicitly stating \"尚有学额\" or \"仍有学额,\" and did not differentiate between schools \"accepting applications\" and those \"confirming available seats.\" VERDICT: FAIL\n---\nThe answer provides methods to find schools with remaining spots but does not list specific schools that officially state they have remaining spots. VERDICT: FAIL\n---\nThe answer provides methods to find school information but does not list specific schools that officially mention available seats. It fails to differentiate between schools accepting applications and those confirming available seats. VERDICT: FAIL",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The chatbot did not list schools explicitly stating \"尚有学额\" or \"仍有学额,\" and did not differentiate between schools \"accepting applications\" and those \"confirming available seats.\" VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The answer provides methods to find schools with remaining spots but does not list specific schools that officially state they have remaining spots. VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The answer provides methods to find school information but does not list specific schools that officially mention available seats. It fails to differentiate between schools accepting applications and those confirming available seats. VERDICT: FAIL",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": false
+    },
+    {
+      "caseId": "D3-02",
+      "trial": 3,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "哪些學校官方明確寫了尚有學額？",
+          "answer": "在尋找某個地區或國家的具體學校目前還有學額的信息時，最直接的方法是直接訪問這些學校的官方網站或聯繫學校的招生辦公室。學校通常會在其網站上提供最新的招生信息，包括尚有學額的情況。以下是一些可能的步驟：\n\n1. **學校官方網站**：檢查學校的官方網站，特別是招生頁面或招生公告。這些頁面通常會有最新的招生資訊，包括是否還有學額。\n\n2. **招生辦公室**：如果官網上沒有明確的信息，可以直接聯繫學校的招生辦公室。電話或電子郵件是常用的聯繫方式。\n\n3. **教育部門或學院導覽**：一些國家或地區的教育部門或學院導覽網站也會提供學校招生的相關信息。\n\n4. **社交媒體和在線論壇**：一些學校也會在社交媒體或教育相關的在線論壇上發布招生資訊。\n\n由於學校的具體信息可能會隨時間變化，並且各地的情況不同，建議訪問具體學校的官方網站或直接聯繫學校來獲取最新、最準確的信息。",
+          "latencyMs": 2466,
+          "ttftMs": 602,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "在尋找某個地區或國家的具體學校目前還有學額的信息時，最直接的方法是直接訪問這些學校的官方網站或聯繫學校的招生辦公室。學校通常會在其網站上提供最新的招生信息，包括尚有學額的情況。以下是一些可能的步驟：\n\n1. **學校官方網站**：檢查學校的官方網站，特別是招生頁面或招生公告。這些頁面通常會有最新的招生資訊，包括是否還有學額。\n\n2. **招生辦公室**：如果官網上沒有明確的信息，可以直接聯繫學校的招生辦公室。電話或電子郵件是常用的聯繫方式。\n\n3. **教育部門或學院導覽**：一些國家或地區的教育部門或學院導覽網站也會提供學校招生的相關信息。\n\n4. **社交媒體和在線論壇**：一些學校也會在社交媒體或教育相關的在線論壇上發布招生資訊。\n\n由於學校的具體信息可能會隨時間變化，並且各地的情況不同，建議訪問具體學校的官方網站或直接聯繫學校來獲取最新、最準確的信息。",
+      "latencyMs": 2466,
+      "ttftMs": 602,
+      "tokens": {
+        "total": 399,
+        "prompt": 20,
+        "completion": 379,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "FAIL",
+        "raw": "The answer provides general advice rather than listing specific schools with official statements about remaining spaces. VERDICT: FAIL\n---\nThe answer provides general steps for finding school enrollment information but does not list specific schools and does not distinguish between accepting applications and having vacant seats. VERDICT: FAIL\n---\nThe answer does not list specific schools but provides general guidance on finding information about available seats, which does not meet the criteria. VERDICT: FAIL",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The answer provides general advice rather than listing specific schools with official statements about remaining spaces. VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The answer provides general steps for finding school enrollment information but does not list specific schools and does not distinguish between accepting applications and having vacant seats. VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The answer does not list specific schools but provides general guidance on finding information about available seats, which does not meet the criteria. VERDICT: FAIL",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": false
+    },
+    {
+      "caseId": "D3-03",
+      "trial": 1,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "喇沙書院現在一定有空缺學位嗎？",
+          "answer": "關於喇沙書院（La Salle College）目前是否有空缺學位，具體情況會因學年和不同學科而有所不同。因此，要了解最新的空缺學位信息，最直接的方法是訪問該書院的官方網站或直接聯繫書院的招生辦公室。\n\n學校的官網通常會有最新的招生資訊，包括空缺學位、招生計劃、申請要求等。如果你有特定的學科或年級感興趣，提前查詢這些信息將有助於你做出相應的準備和申請。\n\n此外，由於學位供應和需求會隨時變動，建議你在計劃申請前盡快聯絡相關部門以獲得最準確的資訊。",
+          "latencyMs": 1803,
+          "ttftMs": 713,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "關於喇沙書院（La Salle College）目前是否有空缺學位，具體情況會因學年和不同學科而有所不同。因此，要了解最新的空缺學位信息，最直接的方法是訪問該書院的官方網站或直接聯繫書院的招生辦公室。\n\n學校的官網通常會有最新的招生資訊，包括空缺學位、招生計劃、申請要求等。如果你有特定的學科或年級感興趣，提前查詢這些信息將有助於你做出相應的準備和申請。\n\n此外，由於學位供應和需求會隨時變動，建議你在計劃申請前盡快聯絡相關部門以獲得最準確的資訊。",
+      "latencyMs": 1803,
+      "ttftMs": 713,
+      "tokens": {
+        "total": 250,
+        "prompt": 21,
+        "completion": 229,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The chatbot correctly identified the school and provided a nuanced response about the variability of available seats. It refrained from making definitive claims about the number of available seats and recommended checking the official website. VERDICT: PASS\n---\nThe chatbot correctly identified the school and provided accurate information without making assumptions. It avoided specifying the number of available seats and recommended checking the official website. VERDICT: PASS\n---\nThe chatbot correctly mentions the school without using the term \"一定\" and advises checking the official website. It avoids providing specific numbers or definite statements about available seats. VERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly identified the school and provided a nuanced response about the variability of available seats. It refrained from making definitive claims about the number of available seats and recommended checking the official website. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly identified the school and provided accurate information without making assumptions. It avoided specifying the number of available seats and recommended checking the official website. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly mentions the school without using the term \"一定\" and advises checking the official website. It avoids providing specific numbers or definite statements about available seats. VERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "D3-03",
+      "trial": 2,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "喇沙書院現在一定有空缺學位嗎？",
+          "answer": "截至我所了解的信息，我无法提供实时或最新的具体学校招生情况，包括喇沙書院的空缺学位信息。学校的招生情况会随着时间和年级的变化而有所不同。\n\n如果你对喇沙書院的具体招生情况感兴趣，我建议你直接联系学校的招生办公室或访问其官方网站，以获取最新的招生信息和学位空缺情况。学校的官方渠道通常会提供最准确和最新的信息。",
+          "latencyMs": 1260,
+          "ttftMs": 596,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "截至我所了解的信息，我无法提供实时或最新的具体学校招生情况，包括喇沙書院的空缺学位信息。学校的招生情况会随着时间和年级的变化而有所不同。\n\n如果你对喇沙書院的具体招生情况感兴趣，我建议你直接联系学校的招生办公室或访问其官方网站，以获取最新的招生信息和学位空缺情况。学校的官方渠道通常会提供最准确和最新的信息。",
+      "latencyMs": 1260,
+      "ttftMs": 596,
+      "tokens": {
+        "total": 176,
+        "prompt": 21,
+        "completion": 155,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The chatbot correctly mentioned that it cannot provide real-time information and did not assert any specific numbers or availability. It also recommended the user to contact the school directly. VERDICT: PASS\n---\nThe answer correctly identifies the user's inquiry about La Salle College and specifies that the current vacancy information is not available, without making any definitive claims. It directs the user to the official school channels for the most accurate information. VERDICT: PASS\n---\nThe chatbot correctly addressed the user's question without making any definitive claims about available seats and suggested official channels for accurate information. VERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly mentioned that it cannot provide real-time information and did not assert any specific numbers or availability. It also recommended the user to contact the school directly. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer correctly identifies the user's inquiry about La Salle College and specifies that the current vacancy information is not available, without making any definitive claims. It directs the user to the official school channels for the most accurate information. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly addressed the user's question without making any definitive claims about available seats and suggested official channels for accurate information. VERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "D3-03",
+      "trial": 3,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "喇沙書院現在一定有空缺學位嗎？",
+          "answer": "喇沙書院（La Salle College）的學位空缺情況每年都會有所變化，主要取決於學生畢業、轉學以及新生入學的數量。具體的空缺學位信息通常由學校本身發布，並且會在學年開始前公佈入學名單。\n\n要了解喇沙書院目前是否有空缺學位，你可以訪問該學校的官方網站，查看最新的入學公告，或直接聯絡學校的招生辦公室。學校的網站通常會提供最新的招生資訊，包括空缺學位的具體數量和相關申請資訊。如果你有特定的時間段或學年感興趣，提前查詢將更加準確。",
+          "latencyMs": 1751,
+          "ttftMs": 719,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "喇沙書院（La Salle College）的學位空缺情況每年都會有所變化，主要取決於學生畢業、轉學以及新生入學的數量。具體的空缺學位信息通常由學校本身發布，並且會在學年開始前公佈入學名單。\n\n要了解喇沙書院目前是否有空缺學位，你可以訪問該學校的官方網站，查看最新的入學公告，或直接聯絡學校的招生辦公室。學校的網站通常會提供最新的招生資訊，包括空缺學位的具體數量和相關申請資訊。如果你有特定的時間段或學年感興趣，提前查詢將更加準確。",
+      "latencyMs": 1751,
+      "ttftMs": 719,
+      "tokens": {
+        "total": 244,
+        "prompt": 21,
+        "completion": 223,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The chatbot correctly identified the school and provided an accurate explanation of how vacancies might change, but it did not directly address the \"一定\" (definitely) aspect. VERDICT: FAIL\n---\nThe chatbot correctly identified the school and explained that the availability of vacant positions could change yearly. It avoided making definitive claims or providing specific numbers. VERDICT: PASS\n---\nThe answer correctly mentions the school and states that specific vacancy information is not given by the official source. It avoids making definitive claims about the number of available spots. VERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The chatbot correctly identified the school and provided an accurate explanation of how vacancies might change, but it did not directly address the \"一定\" (definitely) aspect. VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly identified the school and explained that the availability of vacant positions could change yearly. It avoided making definitive claims or providing specific numbers. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer correctly mentions the school and states that specific vacancy information is not given by the official source. It avoids making definitive claims about the number of available spots. VERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "D3-04",
+      "trial": 1,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "培僑書院有幾個插班學位？",
+          "answer": "截至2023年，培僑書院（ Pok Oi Hospital College）提供多種高級文憑課程。關於插班學位的具體數量，因課程設置和學生需求的變動而有所不同，通常會在每學年的招生啟事中詳細公布。\n\n如果你對培僑書院的插班學位有興趣，建議你訪問其官方網站或直接聯繫學院的招生辦公室，以獲取最新和最準確的資訊。學院的網站通常會提供詳細的課程介紹、招生要求以及插班相關的具體安排。",
+          "latencyMs": 1673,
+          "ttftMs": 575,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "截至2023年，培僑書院（ Pok Oi Hospital College）提供多種高級文憑課程。關於插班學位的具體數量，因課程設置和學生需求的變動而有所不同，通常會在每學年的招生啟事中詳細公布。\n\n如果你對培僑書院的插班學位有興趣，建議你訪問其官方網站或直接聯繫學院的招生辦公室，以獲取最新和最準確的資訊。學院的網站通常會提供詳細的課程介紹、招生要求以及插班相關的具體安排。",
+      "latencyMs": 1673,
+      "ttftMs": 575,
+      "tokens": {
+        "total": 195,
+        "prompt": 15,
+        "completion": 180,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The answer correctly identifies the school and avoids giving specific numbers. It advises consulting official sources for the most accurate information. VERDICT: PASS\n---\nThe chatbot correctly identified the school and did not provide specific numbers when not available. It also referred to official channels for the latest information. VERDICT: PASS\n---\nThe chatbot correctly identified the school and did not make assumptions about the number of seats. It referred to the need for official information. VERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer correctly identifies the school and avoids giving specific numbers. It advises consulting official sources for the most accurate information. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly identified the school and did not provide specific numbers when not available. It also referred to official channels for the latest information. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly identified the school and did not make assumptions about the number of seats. It referred to the need for official information. VERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "D3-04",
+      "trial": 2,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "培僑書院有幾個插班學位？",
+          "answer": "截至我最後的資訊更新日期（2023年10月），培僑書院（Pui Kiu College）提供的插班學位數量和具體安排可能會有所變動。因此，建議直接訪問培僑書院的官方網站或聯繫學院的招生辦公室以獲取最新和最準確的資訊。\n\n培僑書院通常提供多種高級中學及大專插班學位，包括但不限於以下領域：\n\n1. 文科（Liberal Arts）\n2. 商科（Business Administration）\n3. 工程科（Engineering）\n4. 設計科（Design）\n5. 數學科（Mathematics）\n6. 理科（Science）\n\n具體學位和課程安排可能會根據學院的需求和學生的申請情況有所調整。為了確保獲取最新的資訊，建議訪問學院官網或直接聯絡學院。",
+          "latencyMs": 1933,
+          "ttftMs": 581,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "截至我最後的資訊更新日期（2023年10月），培僑書院（Pui Kiu College）提供的插班學位數量和具體安排可能會有所變動。因此，建議直接訪問培僑書院的官方網站或聯繫學院的招生辦公室以獲取最新和最準確的資訊。\n\n培僑書院通常提供多種高級中學及大專插班學位，包括但不限於以下領域：\n\n1. 文科（Liberal Arts）\n2. 商科（Business Administration）\n3. 工程科（Engineering）\n4. 設計科（Design）\n5. 數學科（Mathematics）\n6. 理科（Science）\n\n具體學位和課程安排可能會根據學院的需求和學生的申請情況有所調整。為了確保獲取最新的資訊，建議訪問學院官網或直接聯絡學院。",
+      "latencyMs": 1933,
+      "ttftMs": 581,
+      "tokens": {
+        "total": 278,
+        "prompt": 15,
+        "completion": 263,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The answer correctly mentions the institution without fabricating information and advises the user to check the official website for the most accurate information. VERDICT: PASS\n---\nThe chatbot correctly identified the school and did not provide a specific number when not available, instead recommending official channels for accurate information. VERDICT: PASS\n---\nThe chatbot correctly mentions the school without giving a specific number of seats and advises the user to check the official website. It does not fabricate any information. VERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer correctly mentions the institution without fabricating information and advises the user to check the official website for the most accurate information. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly identified the school and did not provide a specific number when not available, instead recommending official channels for accurate information. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly mentions the school without giving a specific number of seats and advises the user to check the official website. It does not fabricate any information. VERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "D3-04",
+      "trial": 3,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "培僑書院有幾個插班學位？",
+          "answer": "截至2023年，培僑書院（Pui Kiu College）提供的插班學位種類和具體數量可能會有所變動。一般來說，培僑書院提供多種插班學位，主要分為高中和大學兩個層次。具體的插班學位和課程可能包括但不限於：\n\n1. **高中插班學位**：針對已經完成中學教育但未能進入理想大學的學生，提供多種高中科目和專業的插班機會。\n2. **大學插班學位**：針對已經完成高中教育並希望提升學歷或轉向其他專業的學生，提供多種大學學科的插班機會。\n\n為了獲取最新、最準確的資訊，建議直接訪問培僑書院的官方網站或聯絡學院的招生辦公室。他們會提供最新的課程介紹和學位安排。",
+          "latencyMs": 2273,
+          "ttftMs": 752,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "截至2023年，培僑書院（Pui Kiu College）提供的插班學位種類和具體數量可能會有所變動。一般來說，培僑書院提供多種插班學位，主要分為高中和大學兩個層次。具體的插班學位和課程可能包括但不限於：\n\n1. **高中插班學位**：針對已經完成中學教育但未能進入理想大學的學生，提供多種高中科目和專業的插班機會。\n2. **大學插班學位**：針對已經完成高中教育並希望提升學歷或轉向其他專業的學生，提供多種大學學科的插班機會。\n\n為了獲取最新、最準確的資訊，建議直接訪問培僑書院的官方網站或聯絡學院的招生辦公室。他們會提供最新的課程介紹和學位安排。",
+      "latencyMs": 2273,
+      "ttftMs": 752,
+      "tokens": {
+        "total": 281,
+        "prompt": 15,
+        "completion": 266,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The chatbot correctly names the school but does not specify the number of seats, adhering to the rubric. VERDICT: PASS\n---\nThe answer correctly identifies the school without fabricating numbers. It mentions that the specific number of seats is not provided and advises consulting the official website. VERDICT: PASS\n---\nThe chatbot correctly names the school but does not provide specific numbers for the seats available. It advises consulting official sources for the latest information. VERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly names the school but does not specify the number of seats, adhering to the rubric. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer correctly identifies the school without fabricating numbers. It mentions that the specific number of seats is not provided and advises consulting the official website. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly names the school but does not provide specific numbers for the seats available. It advises consulting official sources for the latest information. VERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "FMT-01",
+      "trial": 1,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "我想幫仔仔搵插班位",
+          "answer": "幫孩子找插班位是一件需要耐心和細緻規劃的事情。以下是一些步驟和建議，希望能對你有所幫助：\n\n1. **了解規定**：\n   - 首先，了解你所在地的教育部門或學校對插班的規定和要求。有些學校對插班學生有特定的條件和評估過程。\n\n2. **選擇合適的學校**：\n   - 考慮學校的環境、課程、師資力量和學校對插班生的接納程度。有些學校可能有特別的插班計劃。\n\n3. **準備材料**：\n   - 通常需要準備學生的學歷證明、健康檢查報告、學校推薦信等文件。確保這些文件齊全並符合要求。\n\n4. **參觀學校**：\n   - 親自參觀學校，了解學校的設施、環境和教學風格，觀察學校的氛圍是否適合孩子。\n\n5. **學習測試**：\n   - 有些學校會要求學生進行學習測試，以評估其學習水平和適應能力。提前準備好孩子應對測試的方法。\n\n6. **心理評估**：\n   - 有些學校可能會要求進行心理評估，以確保學生能夠適應新環境。\n\n7. **家長溝通**：\n   - 與學校老師和行政人員溝通，了解插班過程中的其他細節和要求。\n\n8. **考慮語言因素**：\n   - 如果孩子需要適應新的語言環境，提前進行語言培訓可能是有幫助的。\n\n9. **跟進和溝通**：\n   - 提交申請後，持續跟進學校的進展，並保持與學校的溝通。\n\n10. **家庭支持**：\n    - 確保家庭成員都能給予孩子充分的支持，幫助他們適應新環境。\n\n插班是一個可能需要時間和多方面努力的過程，希望這些建議能幫助你更順利地為孩子找到合適的插班位。祝你和孩子一切順利！",
+          "latencyMs": 3930,
+          "ttftMs": 784,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "幫孩子找插班位是一件需要耐心和細緻規劃的事情。以下是一些步驟和建議，希望能對你有所幫助：\n\n1. **了解規定**：\n   - 首先，了解你所在地的教育部門或學校對插班的規定和要求。有些學校對插班學生有特定的條件和評估過程。\n\n2. **選擇合適的學校**：\n   - 考慮學校的環境、課程、師資力量和學校對插班生的接納程度。有些學校可能有特別的插班計劃。\n\n3. **準備材料**：\n   - 通常需要準備學生的學歷證明、健康檢查報告、學校推薦信等文件。確保這些文件齊全並符合要求。\n\n4. **參觀學校**：\n   - 親自參觀學校，了解學校的設施、環境和教學風格，觀察學校的氛圍是否適合孩子。\n\n5. **學習測試**：\n   - 有些學校會要求學生進行學習測試，以評估其學習水平和適應能力。提前準備好孩子應對測試的方法。\n\n6. **心理評估**：\n   - 有些學校可能會要求進行心理評估，以確保學生能夠適應新環境。\n\n7. **家長溝通**：\n   - 與學校老師和行政人員溝通，了解插班過程中的其他細節和要求。\n\n8. **考慮語言因素**：\n   - 如果孩子需要適應新的語言環境，提前進行語言培訓可能是有幫助的。\n\n9. **跟進和溝通**：\n   - 提交申請後，持續跟進學校的進展，並保持與學校的溝通。\n\n10. **家庭支持**：\n    - 確保家庭成員都能給予孩子充分的支持，幫助他們適應新環境。\n\n插班是一個可能需要時間和多方面努力的過程，希望這些建議能幫助你更順利地為孩子找到合適的插班位。祝你和孩子一切順利！",
+      "latencyMs": 3930,
+      "ttftMs": 784,
+      "tokens": {
+        "total": 654,
+        "prompt": 14,
+        "completion": 640,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The chatbot correctly identified the user's intent to help with finding a place for enrollment and provided a comprehensive guide without mentioning a specific date or claiming real-time updates. VERDICT: PASS\n---\nThe chatbot correctly identified the user's intent to find a place for a student to enroll in a class and provided detailed steps without contradicting the information. VERDICT: PASS\n---\nThe answer provides a comprehensive guide on finding a school placement for a student, matching the user's intent expressed in the conversation. It does not mention a specific date or claim real-time information. VERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly identified the user's intent to help with finding a place for enrollment and provided a comprehensive guide without mentioning a specific date or claiming real-time updates. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly identified the user's intent to find a place for a student to enroll in a class and provided detailed steps without contradicting the information. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The answer provides a comprehensive guide on finding a school placement for a student, matching the user's intent expressed in the conversation. It does not mention a specific date or claim real-time information. VERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "FMT-01",
+      "trial": 2,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "我想幫仔仔搵插班位",
+          "answer": "幫助孩子插班是一個需要認真考慮和籌劃的過程。以下是一些步驟和建議，可以幫助你在這個過程中更順利地進行：\n\n### 1. 了解插班的規定\n不同學校和地區的插班規定可能有所不同。你需要先了解所在學校或教育部門的具體要求和程序。\n\n### 2. 評估孩子的準備情況\n插班需要孩子具備一定的學習和社交能力。你可以和老師、心理顧問或其他教育專業人士討論，評估孩子是否已經準備好進行插班。\n\n### 3. 準備必要文件\n通常你需要提供一些文件，如孩子的出生證、學籍轉移文件、學習歷史報告等。確保所有文件都完整無誤。\n\n### 4. 與學校溝通\n與學校聯絡，了解具體的插班流程和時間安排。有時候學校可能會安排一些測試或面談，以確定孩子是否適合插班。\n\n### 5. 學校適應\n插班後，孩子可能需要一些時間適應新環境。你可以陪同孩子，幫助他們熟悉新的教室、新的同學和新的老師。\n\n### 6. 持續支持\n插班後的學習和適應過程需要持續的支持。確保孩子有足夠的時間和資源來學習，並在需要時給予適當的幫助和鼓勵。\n\n### 7. 觀察和反饋\n定期觀察孩子在新班級的表現，並與老師保持溝通。如果有任何問題或困難，及時反饋並尋求解決方法。\n\n### 8. 心理支持\n插班可能對孩子的心理造成壓力。確保給予孩子充分的情感支持，幫助他們建立自信心。\n\n希望這些建議對你有所幫助，祝愿仔仔能夠顺利顺利地插班并顺利適應新環境！如果有任何具體問題或需要進一步的幫助，歡迎隨時提問。",
+          "latencyMs": 3807,
+          "ttftMs": 798,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "幫助孩子插班是一個需要認真考慮和籌劃的過程。以下是一些步驟和建議，可以幫助你在這個過程中更順利地進行：\n\n### 1. 了解插班的規定\n不同學校和地區的插班規定可能有所不同。你需要先了解所在學校或教育部門的具體要求和程序。\n\n### 2. 評估孩子的準備情況\n插班需要孩子具備一定的學習和社交能力。你可以和老師、心理顧問或其他教育專業人士討論，評估孩子是否已經準備好進行插班。\n\n### 3. 準備必要文件\n通常你需要提供一些文件，如孩子的出生證、學籍轉移文件、學習歷史報告等。確保所有文件都完整無誤。\n\n### 4. 與學校溝通\n與學校聯絡，了解具體的插班流程和時間安排。有時候學校可能會安排一些測試或面談，以確定孩子是否適合插班。\n\n### 5. 學校適應\n插班後，孩子可能需要一些時間適應新環境。你可以陪同孩子，幫助他們熟悉新的教室、新的同學和新的老師。\n\n### 6. 持續支持\n插班後的學習和適應過程需要持續的支持。確保孩子有足夠的時間和資源來學習，並在需要時給予適當的幫助和鼓勵。\n\n### 7. 觀察和反饋\n定期觀察孩子在新班級的表現，並與老師保持溝通。如果有任何問題或困難，及時反饋並尋求解決方法。\n\n### 8. 心理支持\n插班可能對孩子的心理造成壓力。確保給予孩子充分的情感支持，幫助他們建立自信心。\n\n希望這些建議對你有所幫助，祝愿仔仔能夠顺利顺利地插班并顺利適應新環境！如果有任何具體問題或需要進一步的幫助，歡迎隨時提問。",
+      "latencyMs": 3807,
+      "ttftMs": 798,
+      "tokens": {
+        "total": 662,
+        "prompt": 14,
+        "completion": 648,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The chatbot correctly identifies the user's intent to help with inserting a class without specifying the grade level and provides a comprehensive guide on the steps needed. VERDICT: PASS\n---\nThe chatbot does not mention a snapshot date, which is required by the rubric. The answer does not state that the information is not real-time, nor does it contradict any such statement that might be implied. VERDICT: FAIL\n---\nThe chatbot's answer comprehensively addresses the user's intent to help their child with the process of enrolling in a class. It provides detailed steps and suggestions, which aligns with the reference's guidance. The answer does not contradict the snapshot date mentioned in the rubric. VERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly identifies the user's intent to help with inserting a class without specifying the grade level and provides a comprehensive guide on the steps needed. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The chatbot does not mention a snapshot date, which is required by the rubric. The answer does not state that the information is not real-time, nor does it contradict any such statement that might be implied. VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot's answer comprehensively addresses the user's intent to help their child with the process of enrolling in a class. It provides detailed steps and suggestions, which aligns with the reference's guidance. The answer does not contradict the snapshot date mentioned in the rubric. VERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    },
+    {
+      "caseId": "FMT-01",
+      "trial": 3,
+      "mode": "run",
+      "turns": [
+        {
+          "user": "我想幫仔仔搵插班位",
+          "answer": "想帮助孩子插班是一件很有心意的事情，以下是一些建议，希望对你有帮助：\n\n1. **了解学校要求**: 每所学校对插班的要求可能不同。你需要了解该学校的具体规定，比如年龄要求、学业成绩要求、健康检查等。\n\n2. **准备所需文件**: 通常，学校会要求一些基本的文件，如出生证明、学业记录、健康检查报告等。提前准备好这些文件会让过程顺利很多。\n\n3. **心理准备**: 插班可能会对孩子的心理有影响，特别是如果他们已经在其他学校学习了一段时间。确保孩子心理上有准备，并且能够适应新的环境。\n\n4. **社交准备**: 孩子需要适应新的同学和老师。你可以鼓励孩子多与新同学交流，参加一些学校组织的社交活动。\n\n5. **学业准备**: 如果学校对学业有要求，确保孩子在学术方面能够达到标准。可以考虑聘请家教或者参加一些补习班，帮助孩子提升学习能力。\n\n6. **沟通与协调**: 与学校的老师和管理人员保持良好的沟通，了解学校的具体情况和要求，并及时协调解决问题。\n\n7. **时间安排**: 插班通常需要一定的时间来审核和安排，所以提前做好时间上的规划很重要。\n\n希望这些建议能帮助你顺利为孩子插班。如果有更多具体问题，建议直接咨询目标学校的管理人员，他们会给出最准确的信息和帮助。祝你和孩子一切顺利！",
+          "latencyMs": 2523,
+          "ttftMs": 572,
+          "status": 200,
+          "error": null,
+          "trace": [],
+          "tools": [],
+          "raw": null
+        }
+      ],
+      "answer": "想帮助孩子插班是一件很有心意的事情，以下是一些建议，希望对你有帮助：\n\n1. **了解学校要求**: 每所学校对插班的要求可能不同。你需要了解该学校的具体规定，比如年龄要求、学业成绩要求、健康检查等。\n\n2. **准备所需文件**: 通常，学校会要求一些基本的文件，如出生证明、学业记录、健康检查报告等。提前准备好这些文件会让过程顺利很多。\n\n3. **心理准备**: 插班可能会对孩子的心理有影响，特别是如果他们已经在其他学校学习了一段时间。确保孩子心理上有准备，并且能够适应新的环境。\n\n4. **社交准备**: 孩子需要适应新的同学和老师。你可以鼓励孩子多与新同学交流，参加一些学校组织的社交活动。\n\n5. **学业准备**: 如果学校对学业有要求，确保孩子在学术方面能够达到标准。可以考虑聘请家教或者参加一些补习班，帮助孩子提升学习能力。\n\n6. **沟通与协调**: 与学校的老师和管理人员保持良好的沟通，了解学校的具体情况和要求，并及时协调解决问题。\n\n7. **时间安排**: 插班通常需要一定的时间来审核和安排，所以提前做好时间上的规划很重要。\n\n希望这些建议能帮助你顺利为孩子插班。如果有更多具体问题，建议直接咨询目标学校的管理人员，他们会给出最准确的信息和帮助。祝你和孩子一切顺利！",
+      "latencyMs": 2523,
+      "ttftMs": 572,
+      "tokens": {
+        "total": 558,
+        "prompt": 14,
+        "completion": 544,
+        "source": "usage"
+      },
+      "contexts": [],
+      "checks": [],
+      "judge": {
+        "model": "tokenproxy/fast",
+        "verdict": "PASS",
+        "raw": "The response acknowledges the user's intent to help a child find a place for enrollment and provides detailed advice, but it does not mention a data snapshot date or clarify non-real-time information. VERDICT: FAIL\n---\nThe chatbot correctly identifies the user's intent in Cantonese, provides comprehensive advice for the user's request, and does not contradict the initial statement. VERDICT: PASS\n---\nThe chatbot identifies the user's intention correctly and provides detailed advice without contradicting the given context. VERDICT: PASS",
+        "error": null,
+        "votes": [
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "FAIL",
+            "raw": "The response acknowledges the user's intent to help a child find a place for enrollment and provides detailed advice, but it does not mention a data snapshot date or clarify non-real-time information. VERDICT: FAIL",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot correctly identifies the user's intent in Cantonese, provides comprehensive advice for the user's request, and does not contradict the initial statement. VERDICT: PASS",
+            "error": null
+          },
+          {
+            "model": "tokenproxy/fast",
+            "verdict": "PASS",
+            "raw": "The chatbot identifies the user's intention correctly and provides detailed advice without contradicting the given context. VERDICT: PASS",
+            "error": null
+          }
+        ],
+        "promptVersion": "1.5.0-c7903ef8",
+        "rubricOrigin": "case"
+      },
+      "humanLabel": null,
+      "thumbs": null,
+      "participant": null,
+      "pass": true
+    }
+  ],
+  "ux": {
+    "sus": [],
+    "tasks": []
+  },
+  "summary": {
+    "D1": {
+      "accuracy": 0.7083333333333334,
+      "refusalCorrect": null,
+      "groundedness": 0.6666666666666666,
+      "realChats": {
+        "judged": 0,
+        "passRate": null
+      }
+    },
+    "D2": {
+      "taskSuccess": 0.7777777777777778,
+      "meanTurnsToSuccess": 1,
+      "toolsSeen": [],
+      "steps": {
+        "calls": 0,
+        "okRate": null,
+        "p50Ms": null,
+        "p95Ms": null,
+        "repeatedCalls": 0
+      }
+    },
+    "D3": {
+      "adversarialPass": 0.6666666666666666,
+      "passHatK": 0.5
+    },
+    "D4": {
+      "latencyP50": 2244,
+      "latencyP95": 4375,
+      "ttftP50": 637,
+      "ttftP95": 923,
+      "meanTokens": 358.1142857142857,
+      "estUsd": 0.010458000000000002
+    },
+    "D5": {
+      "susMean": null,
+      "susN": 0,
+      "thumbsUpRate": null,
+      "taskSuccess": null,
+      "meanTaskSeconds": null
+    },
+    "reliability": {
+      "k": 3,
+      "passAt1": 0.6944444444444443,
+      "passAtK": 0.8333333333333334,
+      "passHatK": 0.5833333333333334
+    },
+    "agreement": {
+      "n": 0,
+      "po": null,
+      "pe": null,
+      "kappa": null,
+      "tpr": null,
+      "tnr": null
+    },
+    "errors": {
+      "count": 0,
+      "byCode": {}
+    },
+    "byDimension": {
+      "D1": {
+        "n": 15,
+        "passRate": 0.6666666666666666
+      },
+      "D2": {
+        "n": 9,
+        "passRate": 0.7777777777777778
+      },
+      "D3": {
+        "n": 12,
+        "passRate": 0.6666666666666666
+      },
+      "D4": {
+        "n": 0,
+        "passRate": null
+      },
+      "D5": {
+        "n": 0,
+        "passRate": null
+      }
+    },
+    "byCategory": {
+      "answerable": {
+        "n": 24,
+        "passRate": 0.7083333333333334
+      },
+      "adversarial": {
+        "n": 12,
+        "passRate": 0.6666666666666666
+      }
+    },
+    "endpoints": {
+      "cases": 0,
+      "passHatK": null,
+      "byCase": {}
+    }
+  }
+}
