@@ -5,211 +5,198 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INT6137 香港中小學插班資訊查詢 — 系統演示</title>
 <style>
-  :root{
-    --bg:#0a0d13; --card:#12171f; --card2:#161c26;
-    --line:#222a36; --line2:#2d3646;
-    --fg:#e6ebf3; --fg2:#aab6c8; --mut:#6f7c90;
-    --acc:#4d9fff; --acc2:#7ab8ff;
-    --ok:#2fd07d; --warn:#f5c542; --bad:#f0604d;
-    --shadow:0 8px 28px rgba(0,0,0,.45);
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;
-    background:radial-gradient(1200px 600px at 15% -10%,#16202e 0%,var(--bg) 55%) fixed;
-    color:var(--fg);-webkit-font-smoothing:antialiased;
-  }
-  a{color:var(--acc);text-decoration:none}
-  a:hover{color:var(--acc2)}
-  .topbar{
-    position:sticky;top:0;z-index:50;
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    background:linear-gradient(180deg,rgba(10,13,19,.94),rgba(10,13,19,.76));
-    border-bottom:1px solid var(--line);
-  }
-  .topbar-in{max-width:1180px;margin:0 auto;padding:14px 28px;
-    display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
-  .brand{display:flex;align-items:center;gap:12px;min-width:0}
-  .logo{width:38px;height:38px;border-radius:10px;flex:0 0 auto;
-    background:linear-gradient(135deg,#1c4fa0,#4d9fff);
-    display:flex;align-items:center;justify-content:center;
-    font-weight:800;font-size:15px;color:#04101f;letter-spacing:-.5px;
-    box-shadow:0 4px 14px rgba(77,159,255,.28);}
-  .brand h1{font-size:15.5px;margin:0;font-weight:650;letter-spacing:.2px}
-  .brand .meta{font-size:11.5px;color:var(--mut);margin-top:2px}
-  .grow{flex:1}
-  .status{display:inline-flex;align-items:center;gap:7px;
-    padding:6px 13px;border-radius:99px;font-size:12px;font-weight:600;
-    background:rgba(47,208,125,.1);color:var(--ok);
-    border:1px solid rgba(47,208,125,.28);}
-  .status.bad{background:rgba(240,96,77,.1);color:var(--bad);border-color:rgba(240,96,77,.3)}
-  .dot{width:7px;height:7px;border-radius:99px;background:currentColor;
-    box-shadow:0 0 0 3px rgba(47,208,125,.16);animation:pulse 2.4s ease-in-out infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
-  .wrap{max-width:1180px;margin:0 auto;padding:24px 28px 80px}
-  .card{background:linear-gradient(180deg,var(--card),var(--card2));
-    border:1px solid var(--line);border-radius:14px;
-    padding:20px 20px 18px;box-shadow:var(--shadow);
-    position:relative;overflow:hidden;margin-bottom:18px;}
-  .card::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;
-    background:linear-gradient(90deg,transparent,rgba(77,159,255,.5),transparent);}
-  .card h2{font-size:13px;margin:0 0 4px;color:var(--fg);font-weight:650;
-    display:flex;align-items:center;gap:9px;letter-spacing:.3px;}
-  .card h2 .ic{width:22px;height:22px;border-radius:6px;flex:0 0 auto;
-    background:rgba(77,159,255,.12);color:var(--acc);
-    display:flex;align-items:center;justify-content:center;font-size:12px;}
-  .card .hint{font-size:12px;color:var(--mut);margin:0 0 14px 31px}
-  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:4px}
-  @media(max-width:700px){.metrics{grid-template-columns:repeat(2,1fr)}}
-  .m{background:rgba(255,255,255,.022);border:1px solid var(--line);
-    border-radius:10px;padding:13px 14px;}
-  .m .v{font-size:21px;font-weight:700;letter-spacing:-.4px;
-    font-variant-numeric:tabular-nums;color:var(--fg)}
-  .m .k{font-size:11.5px;color:var(--mut);margin-top:3px}
-  .extractor{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-    margin-top:14px;padding:11px 13px;border-radius:9px;
-    background:rgba(47,208,125,.06);border:1px solid rgba(47,208,125,.2);
-    font-size:12.5px;color:var(--fg2);}
-  .extractor b{color:var(--ok)}
-  .freshness{display:flex;gap:10px;align-items:flex-start;
-    margin-top:14px;padding:12px 14px;border-radius:10px;
-    background:rgba(245,197,66,.07);border:1px solid rgba(245,197,66,.26);
-    font-size:12.5px;color:#efdca4;line-height:1.55;}
-  .freshness b{color:var(--warn)}
-  .field{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
-  input[type=text],select{font:inherit;border-radius:9px;border:1px solid var(--line2);
-    background:rgba(0,0,0,.32);color:var(--fg);padding:10px 13px;
-    transition:border-color .15s,box-shadow .15s;outline:none;}
-  input[type=text]:focus,select:focus{border-color:rgba(77,159,255,.65);
-    box-shadow:0 0 0 3px rgba(77,159,255,.14);}
-  input[type=text]{flex:1;min-width:230px}
-  input::placeholder{color:#5d6a7d}
-  button{font:inherit;font-weight:600;border-radius:9px;padding:10px 18px;
-    border:1px solid transparent;cursor:pointer;
-    background:linear-gradient(180deg,#5aa7ff,#3b86e0);color:#04101f;
-    transition:filter .15s,transform .08s;white-space:nowrap;}
-  button:hover{filter:brightness(1.09)}
-  button:active{transform:translateY(1px)}
-  button.ghost{background:transparent;color:var(--fg2);
-    border-color:var(--line2);font-weight:500;}
-  button.ghost:hover{background:rgba(255,255,255,.045);color:var(--fg)}
-  .examples{margin-top:13px;display:flex;gap:8px;flex-wrap:wrap}
-  .examples button{font-size:12px;padding:6px 12px;font-weight:500;
-    background:rgba(255,255,255,.03);color:var(--fg2);
-    border:1px solid var(--line2);border-radius:99px;}
-  .examples button:hover{background:rgba(77,159,255,.1);color:var(--acc2);
-    border-color:rgba(77,159,255,.4);}
-  pre{white-space:pre-wrap;word-break:break-word;margin:14px 0 0;
-    background:rgba(0,0,0,.4);border:1px solid var(--line);
-    border-radius:11px;padding:15px 16px;font-size:12.8px;line-height:1.72;
-    max-height:430px;overflow:auto;color:var(--fg2);
-    font-family:"SF Mono",ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK TC",monospace;}
-  pre::-webkit-scrollbar{width:9px;height:9px}
-  pre::-webkit-scrollbar-thumb{background:#2a3341;border-radius:9px}
-  pre:empty::before{content:"等待查詢…";color:#4a5568}
-  .pill{display:inline-block;padding:2.5px 9px;border-radius:99px;
-    font-size:11px;font-weight:650;letter-spacing:.2px;}
-  .p-ok{background:rgba(47,208,125,.14);color:var(--ok);border:1px solid rgba(47,208,125,.3)}
-  .p-warn{background:rgba(245,197,66,.14);color:var(--warn);border:1px solid rgba(245,197,66,.3)}
-  .p-bad{background:rgba(240,96,77,.14);color:var(--bad);border:1px solid rgba(240,96,77,.32)}
-  td .pill{padding:1px 7px;font-size:10.5px}
-  .tbl-wrap{margin-top:14px;border:1px solid var(--line);border-radius:11px;
-    overflow:hidden;max-height:340px;overflow-y:auto;}
-  .tbl-wrap::-webkit-scrollbar{width:9px}
-  .tbl-wrap::-webkit-scrollbar-thumb{background:#2a3341;border-radius:9px}
-  table{width:100%;border-collapse:collapse;font-size:12.3px}
-  th{text-align:left;padding:9px 12px;font-weight:600;font-size:11.5px;
-    color:var(--mut);letter-spacing:.4px;
-    background:rgba(255,255,255,.028);border-bottom:1px solid var(--line2);
-    position:sticky;top:0;backdrop-filter:blur(8px);}
-  td{padding:8px 12px;border-bottom:1px solid rgba(34,42,54,.6);
-    color:var(--fg2);vertical-align:middle;}
-  tbody tr:hover td{background:rgba(77,159,255,.04)}
-  tbody tr:last-child td{border-bottom:none}
-  .notice{background:rgba(245,197,66,.07);border:1px solid rgba(245,197,66,.26);
-    border-radius:10px;padding:11px 14px;font-size:12.5px;
-    color:#e9d489;margin-top:13px;line-height:1.6;}
-  .notice strong{color:var(--warn)}
-  footer{max-width:1180px;margin:0 auto;padding:0 28px 40px;
-    color:var(--mut);font-size:11.5px;line-height:1.7;}
-  .kbd{display:inline-block;padding:1px 6px;border-radius:5px;
-    background:rgba(255,255,255,.06);border:1px solid var(--line2);
-    font-size:11px;font-family:ui-monospace,monospace;color:var(--fg2);}
+:root{--ink:#17364b;--muted:#637b8c;--teal:#168a8d;--line:#e5edf1;--surface:#fff;--shadow:0 12px 32px rgba(28,65,89,.045)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;-webkit-font-smoothing:antialiased}
+a{text-decoration:none}
+.topbar{top:0;z-index:50;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.logo{display:grid;place-items:center;flex:0 0 auto;background:linear-gradient(145deg,#1a9ca5,#59c2b2);font-weight:800;color:#fff}
+.status{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #ccebdd;border-radius:99px;background:#eaf7f2;color:#16845f;font-size:11px;font-weight:650}
+.status.bad{background:#fff1ef;color:#bd4d4d;border-color:#f3d5d0}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px rgba(22,132,95,.12);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.m .v{font-variant-numeric:tabular-nums;font-weight:750;line-height:1.2}
+.card{position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:2px}
+.examples{display:flex;flex-wrap:wrap}
+.notice{padding:12px 14px;line-height:1.65}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:700}
+.p-ok{background:#e9f7f0;color:#16845f;border:1px solid #cbead9}
+.p-warn{background:#fff6e4;color:#9a6817;border:1px solid #f0dfb6}
+.p-bad{background:#fff0ee;color:#b94f4b;border:1px solid #efd0cc}
+th{text-align:left;padding:8px 10px;border-bottom:1px solid #e8eff3;font-weight:650}
+td{vertical-align:middle}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(32,153,158,.2);outline-offset:2px}
+
+/* Product home layout */
+  html{scroll-behavior:smooth;scroll-padding-top:92px}
+  body{background:#f6f9fb;color:#17364b}
+  .topbar{position:sticky;background:rgba(255,255,255,.94);border-bottom:1px solid #e7eef2;box-shadow:0 5px 20px rgba(24,54,75,.035)}
+  .topbar-in{max-width:1200px;min-height:76px;padding:13px 30px;gap:28px}
+  .brand{gap:11px;color:inherit;text-decoration:none}
+  .logo{width:42px;height:42px;border-radius:13px;font-size:14px;letter-spacing:0}
+  .brand-copy{display:grid;gap:2px}.brand-copy strong{font-size:15px;letter-spacing:.02em;color:#193c52}.brand-copy span{font-size:11px;color:#8194a2}
+  .nav-links{display:flex;align-items:center;gap:26px;margin-left:auto}
+  .nav-links a{font-size:12px;font-weight:600;color:#657b8b;transition:color .15s ease}
+  .nav-links a:hover{color:#147f87}
+  .status{white-space:nowrap;padding:7px 12px;font-size:11px}
+  .wrap{max-width:1200px;padding:0 30px 38px}
+  .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding:66px 0 58px}
+  .hero-copy{max-width:620px}.eyebrow{display:flex;align-items:center;gap:9px;color:#18868b;font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+  .eyebrow-mark{width:7px;height:7px;border-radius:50%;background:#35b5a8;box-shadow:0 0 0 5px #e5f5f1}
+  .hero h1{margin:22px 0 18px;font-size:clamp(40px,5vw,62px);line-height:1.12;letter-spacing:-.055em;font-weight:760;color:#17354a}
+  .hero h1 em{font-style:normal;color:#168a8d}
+  .hero-copy>p{max-width:520px;margin:0;color:#637b8c;font-size:15px;line-height:1.9}
+  .hero-actions{display:flex;align-items:center;gap:24px;margin-top:28px}
+  .button{display:inline-flex;align-items:center;gap:23px;text-decoration:none;font-size:13px;font-weight:700;border-radius:11px;padding:13px 17px}
+  .button.primary{color:#fff;background:linear-gradient(135deg,#168e96,#27aaa2);box-shadow:0 10px 22px rgba(22,143,155,.18)}
+  .button.primary:hover{color:#fff;filter:brightness(1.04);transform:translateY(-1px)}
+  .text-link{font-size:12px;font-weight:650;color:#577184}.text-link:hover{color:#147f87}
+  .hero-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:32px;color:#8093a1;font-size:10.5px}
+  .hero-meta i{width:3px;height:3px;border-radius:50%;background:#a5b7c1}
+  .hero-visual{position:relative;isolation:isolate;overflow:hidden;min-height:326px;padding:27px 29px;border:1px solid #dcefeb;border-radius:26px;background:linear-gradient(140deg,#e8f7f3 0%,#eaf4fb 100%);box-shadow:0 22px 48px rgba(29,91,103,.08)}
+  .visual-top{position:relative;z-index:1;display:flex;align-items:center;gap:9px;color:#55776f;font-size:11px;font-weight:650}
+  .visual-icon{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#fff;color:#17947e;box-shadow:0 3px 9px rgba(30,90,80,.08)}
+  .visual-live{display:inline-flex;align-items:center;gap:6px;margin-left:auto;border:1px solid rgba(255,255,255,.9);border-radius:99px;background:rgba(255,255,255,.58);padding:6px 9px;color:#67847c;font-size:9px}
+  .visual-live i{width:5px;height:5px;border-radius:50%;background:#38b482}
+  .visual-caption{position:relative;z-index:1;margin-top:34px;color:#68857f;font-size:11px}
+  .visual-equation{position:relative;z-index:1;display:grid;grid-template-columns:1fr 34px 1fr;align-items:center;gap:9px;margin-top:9px}
+  .visual-equation>div:not(.neq){min-height:90px;display:flex;flex-direction:column;justify-content:center;gap:9px;padding:15px;border:1px solid rgba(255,255,255,.95);border-radius:15px;background:rgba(255,255,255,.8);box-shadow:0 8px 22px rgba(35,87,93,.045)}
+  .visual-equation small{color:#82969d;font-size:9px}.visual-equation strong{font-size:13px;color:#214b55;line-height:1.4}
+  .neq{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#d6eeea;color:#218c86;font-size:18px;font-weight:700}
+  .visual-foot{position:relative;z-index:1;display:flex;align-items:center;gap:9px;margin-top:18px;color:#718a89;font-size:10px}
+  .visual-foot strong{color:#218477;font-size:10px}
+  .visual-orb{position:absolute;z-index:-1;border:1px solid rgba(57,160,153,.12);border-radius:50%}.orb-one{width:240px;height:240px;right:-70px;top:-95px}.orb-two{width:150px;height:150px;right:-25px;top:-50px}
+  .data-section{padding:26px 28px 23px;border:1px solid #e6edf1;border-radius:19px;background:#fff;box-shadow:0 12px 32px rgba(28,65,89,.045)}
+  .section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 0 22px}
+  .section-heading h2{margin:8px 0 0;color:#1b3b50;font-size:22px;letter-spacing:-.035em}
+  .section-heading>p{max-width:360px;margin:0;color:#8192a0;font-size:11px;line-height:1.7;text-align:right}
+  .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+  .m{padding:15px 16px;border:1px solid #e7eff1;border-radius:13px;background:#f9fcfc}
+  .m .v{color:#187c83;font-size:25px}.m .k{color:#748994;font-size:10px}
+  .extractor{margin-top:11px;border-radius:11px;background:#f3faf7;color:#60766f;font-size:11px}
+  .freshness,.notice{margin-top:12px;border:1px solid #f0e5c9;border-radius:11px;background:#fffbf2;color:#806c44;font-size:11px}
+  .content-section{padding-top:58px}
+  .workspace-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(330px,.85fr);gap:16px;align-items:stretch}
+  .card{margin:0;padding:23px 24px;border:1px solid #e5edf1;border-radius:17px;background:#fff;box-shadow:0 10px 28px rgba(28,65,89,.045);transition:box-shadow .2s ease,transform .2s ease}
+  .card:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(28,65,89,.08)}
+  .card::before{height:2px;background:linear-gradient(90deg,transparent,rgba(36,161,166,.28),transparent)}
+  .card-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .card-kicker{color:#8aa0a9;font-size:9px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+  .card-heading h3{margin:5px 0 0;color:#1d4055;font-size:17px;letter-spacing:-.025em}
+  .card-icon{display:grid;place-items:center;width:35px;height:35px;border:1px solid #e0f0ec;border-radius:11px;background:#f0f9f6;color:#218d83;font-size:16px}
+  .hint{margin:0 0 16px;color:#7d909d;font-size:11px;line-height:1.75}
+  .query-field{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+  input[type=text],select{min-width:0;width:100%;height:43px;padding:10px 12px;border:1px solid #dce7ec;border-radius:10px;background:#fff;color:#244257;font-size:12px;box-shadow:none}
+  input[type=text]::placeholder{color:#a0afb9}
+  input[type=text]:focus,select:focus{border-color:#56b4ad;box-shadow:0 0 0 4px rgba(32,153,158,.10)}
+  button{height:43px;padding:0 17px;border-radius:10px;background:linear-gradient(135deg,#178e97,#27a9a2);box-shadow:0 6px 13px rgba(22,143,155,.14);font-size:11px;color:#fff}
+  button:hover{filter:brightness(1.045);box-shadow:0 8px 17px rgba(22,143,155,.19)}
+  button.ghost{background:#fff;border:1px solid #dce7ec;box-shadow:none;color:#69808e}
+  button.ghost:hover{background:#f7fbfb;color:#187d87}
+  .examples{gap:7px;margin-top:12px}
+  .examples button{height:auto;padding:7px 10px;border:1px solid #e1ebed;border-radius:99px;background:#f7fbfb;color:#66808b;box-shadow:none;font-size:9px}
+  .examples button:hover{border-color:#b8dedb;background:#eaf7f5;color:#187d87}
+  pre{min-height:86px;max-height:360px;margin-top:14px;padding:14px;border:1px solid #e5edf1;border-radius:12px;background:#f8fafb;color:#586f7e;font-size:11px;line-height:1.75}
+  pre:empty::before{color:#97a7b0}
+  .structure-card{background:linear-gradient(155deg,#fff,#fbfdfd)}
+  .filter-fields{display:grid;gap:10px}
+  .filter-fields label{display:grid;gap:5px;color:#738995;font-size:10px;font-weight:650}
+  .filter-fields button{width:100%;margin-top:2px}
+  .principle-banner{display:flex;align-items:center;gap:17px;margin-top:24px;padding:20px 23px;border:1px solid #e6efec;border-radius:16px;background:linear-gradient(100deg,#eff8f5,#f5faf8)}
+  .principle-mark{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:13px;background:#fff;color:#20877f;font-size:21px;box-shadow:0 5px 13px rgba(28,65,89,.05)}
+  .principle-banner h2{margin:4px 0;color:#214a50;font-size:15px}.principle-banner p{margin:0;color:#738983;font-size:10px;line-height:1.7}
+  .principle-check{display:grid;place-items:center;width:27px;height:27px;margin-left:auto;border:1px solid #d5ebe3;border-radius:50%;color:#16845f;font-size:12px}
+  .audit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .audit-grid .card{min-width:0}
+  .tbl-wrap{max-height:320px;border:1px solid #e7eef1;border-radius:11px}
+  table{font-size:10px}th{position:sticky;top:0;background:#f6f9fa;color:#728793;font-size:9px}td{padding:8px 9px;color:#576f7c;font-size:10px}
+  .p-ok{background:#e9f7f0;color:#16845f;border-color:#cbead9}.p-warn{background:#fff6e4;color:#9a6817;border-color:#f0dfb6}.p-bad{background:#fff0ee;color:#b94f4b;border-color:#efd0cc}
+  .site-footer{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;max-width:1200px;margin:0 auto;padding:25px 25px 36px;color:#8798a3;font-size:10px}
+  .site-footer span+span::before{content:"·";margin-right:9px;color:#b0bec6}
+  @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,.88fr);gap:28px}.hero h1{font-size:48px}.workspace-grid{grid-template-columns:1fr}.structure-card{min-height:0}}
+  @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:24px;padding:42px 0 36px}.hero-copy,.hero-visual{min-width:0;width:100%}.hero-visual{min-height:0;padding:20px}.visual-equation{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);gap:7px}.visual-equation>div:not(.neq){min-width:0;padding:10px}.visual-equation strong{font-size:10.5px;white-space:nowrap}.visual-orb{display:none}}
+  @media(max-width:680px){html{scroll-padding-top:76px}.topbar-in{min-height:66px;padding:10px 17px;gap:10px}.nav-links{display:none}.topbar .status{margin-left:auto}.brand-copy span{display:none}.wrap{padding:0 17px 24px}.hero{grid-template-columns:1fr;gap:26px;padding:45px 0 38px}.hero h1{margin-top:17px;font-size:43px}.hero-copy>p{font-size:13px}.hero-visual{min-height:285px;padding:22px}.visual-equation strong{font-size:11px}.data-section{padding:21px 17px}.section-heading{align-items:start;flex-direction:column;gap:8px;margin-bottom:16px}.section-heading h2{font-size:20px}.section-heading>p{text-align:left}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.m{padding:13px}.m .v{font-size:22px}.content-section{padding-top:42px}.card{padding:20px 17px}.query-field{grid-template-columns:1fr auto}.query-field input{grid-column:1/-1}.query-field button.ghost{grid-column:1/-1}.principle-banner{align-items:flex-start;padding:17px;gap:12px}.principle-mark{flex-basis:36px;height:36px}.principle-banner h2{font-size:13px}.principle-check{display:none}.audit-grid{grid-template-columns:1fr}.site-footer{flex-direction:column;align-items:center;gap:4px}.site-footer span+span::before{content:none}}
+  @media(max-width:680px){.hero-visual{min-height:0;padding:20px}.visual-equation strong{font-size:10.5px}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.button{transition:none}}
+
 </style>
 </head>
 <body>
-<div class="topbar">
+<header class="topbar">
   <div class="topbar-in">
-    <div class="brand">
-      <div class="logo">13</div>
-      <div>
-        <h1>香港中小學插班資訊查詢機器人</h1>
-        <div class="meta">INT6137 · 資料來源：教育局開放資料 ＋ 學校官網公告（已通過合規審查）</div>
-      </div>
-    </div>
-    <div class="grow"></div>
+    <a class="brand" href="#top" aria-label="INT6137 首頁">
+      <span class="logo">11</span>
+      <span class="brand-copy"><strong>INT6137</strong><span>香港插班資訊</span></span>
+    </a>
+    <nav class="nav-links" aria-label="主選單">
+      <a href="#query">開始查詢</a><a href="#data">資料概覽</a><a href="#audit">合規與紀錄</a>
+    </nav>
     <div id="status" class="status"><span class="dot"></span>連接中…</div>
   </div>
-</div>
-<div class="wrap">
-  <div class="card">
-    <h2><span class="ic">◉</span>系統狀態</h2>
-    <p class="hint">以下數字取自本機資料庫的真實運行記錄，非估算值。</p>
+</header>
+<main class="wrap" id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-mark"></span>香港中小學 · 插班資訊</div>
+      <h1>找得到公告，<br><em>也看得懂依據。</em></h1>
+      <p>集中查閱各校官方招生資訊。按地區、學段、年級或校名提問，讓每個答案都回到原始公告。</p>
+      <div class="hero-actions"><a class="button primary" href="#query">開始查詢 <span aria-hidden="true">↗</span></a><a class="text-link" href="#data">了解資料來源 <span aria-hidden="true">↓</span></a></div>
+      <div class="hero-meta"><span>教育局公開資料</span><i></i><span>學校官方公告</span><i></i><span>合規監測</span></div>
+    </div>
+    <div class="hero-visual" aria-label="重要資訊：接受申請不代表有空缺學位">
+      <div class="visual-top"><span class="visual-icon">✓</span><span>以原文為依據</span><span class="visual-live"><i></i>可追溯來源</span></div>
+      <div class="visual-caption">查詢招生狀態時</div>
+      <div class="visual-equation"><div><small>公告寫明</small><strong>正在接受申請</strong></div><span class="neq">≠</span><div><small>需要另外確認</small><strong>有空缺學位</strong></div></div>
+      <div class="visual-foot"><span>資訊未載明？</span><strong>明確標示「無法判定」</strong></div>
+      <div class="visual-orb orb-one"></div><div class="visual-orb orb-two"></div>
+    </div>
+  </section>
+
+  <section class="data-section" id="data">
+    <div class="section-heading"><div><div class="eyebrow">資料概覽</div><h2>每個數字，都有來源</h2></div><p>系統狀態來自本機資料庫的實際運行記錄。</p></div>
     <div id="health" class="metrics"></div>
     <div id="freshness" class="freshness" style="display:none"></div>
-    <div class="notice"><strong>產品聲明：</strong>「正在接受申請」<strong>不等於</strong>「有空缺學位」。本站僅轉述學校官方頁面明確寫出的資訊；官方未載明的內容一律標註「未載明」，不作推測。</div>
-  </div>
-  <div class="card">
-    <h2><span class="ic">?</span>向機器人提問</h2>
-    <p class="hint">支援簡繁混合、地區／年級／校名任意組合。追問會沿用上一輪條件並明確告知。</p>
-    <div class="field">
-      <input type="text" id="q" placeholder="例如：九龍城區小四插班">
-      <button onclick="ask()">查詢</button>
-      <button class="ghost" onclick="newSession()" title="清空上下文，開始新對話">新對話</button>
+  </section>
+
+  <section class="content-section" id="query">
+    <div class="section-heading"><div><div class="eyebrow">查詢工具</div><h2>你想了解哪所學校？</h2></div><p>支援簡繁混合，也可以用自然語句描述需求。</p></div>
+    <div class="workspace-grid">
+      <article class="card query-card">
+        <div class="card-heading"><div><span class="card-kicker">01 / 智能查詢</span><h3>直接提問</h3></div><span class="card-icon">✳</span></div>
+        <p class="hint">例如輸入地區、年級或學校名稱；追問時會沿用上一輪條件並明確告知。</p>
+        <div class="field query-field"><input type="text" id="q" placeholder="例如：九龍城區小四插班" aria-label="輸入查詢問題"><button onclick="ask()">查詢 <span aria-hidden="true">→</span></button><button class="ghost" onclick="newSession()" title="清空上下文，開始新對話">新對話</button></div>
+        <div class="examples" aria-label="查詢範例">
+          <button onclick="fill('九龍城區小四插班')">九龍城區小四插班</button><button onclick="fill('沙田區中二插班')">沙田區中二插班</button><button onclick="fill('拔萃男書院插班')">拔萃男書院插班</button><button onclick="fill('边度有插班位？')">边度有插班位？</button><button onclick="fill('那沙田呢？')">那沙田呢？</button><button onclick="fill('有電話嗎？')">有電話嗎？</button>
+        </div>
+        <pre id="answer" aria-live="polite"></pre>
+      </article>
+      <article class="card structure-card">
+        <div class="card-heading"><div><span class="card-kicker">02 / 精準篩選</span><h3>按條件查詢</h3></div><span class="card-icon">⌕</span></div>
+        <p class="hint">已知學段、地區或年級時，使用篩選快速縮小範圍。</p>
+        <div class="filter-fields">
+          <label>學段<select id="f_level"><option value="">全部學段</option><option value="PRIMARY">小學</option><option value="SECONDARY">中學</option><option value="SPECIAL">特殊學校</option></select></label>
+          <label>地區<input type="text" id="f_district" placeholder="九龍城 / SHA TIN"></label>
+          <label>年級<input type="text" id="f_grade" placeholder="P3 / S2"></label>
+          <button onclick="query()">套用篩選 <span aria-hidden="true">→</span></button>
+        </div>
+        <pre id="qres" aria-live="polite"></pre>
+      </article>
     </div>
-    <div class="examples">
-      <button onclick="fill('九龍城區小四插班')">九龍城區小四插班</button>
-      <button onclick="fill('沙田區中二插班')">沙田區中二插班</button>
-      <button onclick="fill('拔萃男書院插班')">拔萃男書院插班</button>
-      <button onclick="fill('边度有插班位？')">边度有插班位（模糊）</button>
-      <button onclick="fill('那沙田呢？')">那沙田呢（追問）</button>
-      <button onclick="fill('有電話嗎？')">有電話嗎（追問）</button>
+  </section>
+
+  <section class="principle-banner"><div class="principle-mark">≠</div><div><span class="card-kicker">重要提醒</span><h2>正在接受申請，不等於有空缺學位。</h2><p>只轉述學校官方明確寫出的資訊。未載明的內容會標註「未載明」，不作推測。</p></div><span class="principle-check">✓</span></section>
+
+  <section class="content-section" id="audit">
+    <div class="section-heading"><div><div class="eyebrow">透明與合規</div><h2>每一步都可以檢視</h2></div><p>尊重學校網站規則，保留可審核的執行紀錄。</p></div>
+    <div class="workspace-grid audit-grid">
+      <article class="card"><div class="card-heading"><div><span class="card-kicker">03 / 合規門禁</span><h3>不抓取的學校</h3></div><span class="card-icon">⌑</span></div><p class="hint">遇到 robots 禁止、反爬挑戰或授權限制時，不發請求、不繞過、不偽裝。</p><div id="compliance"></div></article>
+      <article class="card"><div class="card-heading"><div><span class="card-kicker">04 / 系統紀錄</span><h3>最近抓取日誌</h3></div><span class="card-icon">↻</span></div><p class="hint">時間、狀態、結果與失敗原因均留存，可回溯查閱。</p><div id="crawllog"></div></article>
     </div>
-    <pre id="answer"></pre>
-  </div>
-  <div class="card">
-    <h2><span class="ic">▤</span>結構化查詢</h2>
-    <p class="hint">按學段／地區／年級精確篩選，適合已知條件的檢索。</p>
-    <div class="field">
-      <select id="f_level">
-        <option value="">全部學段</option>
-        <option value="PRIMARY">小學</option>
-        <option value="SECONDARY">中學</option>
-        <option value="SPECIAL">特殊學校</option>
-      </select>
-      <input type="text" id="f_district" placeholder="地區，如 九龍城 / SHA TIN">
-      <input type="text" id="f_grade" placeholder="年級，如 P3 / S2">
-      <button onclick="query()">查詢</button>
-    </div>
-    <pre id="qres"></pre>
-  </div>
-  <div class="card">
-    <h2><span class="ic">⚖</span>合規狀態（不抓取的學校）</h2>
-    <p class="hint">遇到 robots 全站禁止、反爬挑戰或授權限制時，機器人不發請求、不繞過、不偽裝。</p>
-    <div id="compliance"></div>
-  </div>
-  <div class="card">
-    <h2><span class="ic">⧗</span>最近抓取日誌</h2>
-    <p class="hint">每次請求的時間、HTTP 狀態、結果與失敗原因，全部留存可審計。</p>
-    <div id="crawllog"></div>
-  </div>
-</div>
-<footer>
-  INT6137 香港中小學插班學位查詢機器人 · Phase 3 最終驗收版 ·
-  回歸測試 <span class="kbd">63/63</span> ·
-  所有數字取自 <span class="kbd">data/int6137.db</span> 真實運行記錄
-</footer>
+  </section>
+</main>
+<footer class="site-footer"><span>INT6137 · 11</span><span>香港中小學插班資訊查詢</span><span>資料來源：教育局公開資料及學校官方網站</span></footer>
 <script>
 function fill(t){document.getElementById('q').value=t;ask();}
 async function j(u,o){const r=await fetch(u,o);return await r.json();}
