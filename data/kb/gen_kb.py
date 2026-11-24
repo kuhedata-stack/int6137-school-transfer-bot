@@ -79,11 +79,17 @@ secs.append('- 校名逐字照抄记录中的中文校名，不得翻译、不�
 secs.append('- 引用链接必须**逐字复制**记录里的「公告链接」字段，禁止改写、禁止换成你认为的官网、禁止凭记忆补全。')
 secs.append('  记录给的链接就是唯一权威来源，即使你觉得有更合适的网址，也必须用记录里的。')
 secs.append('- 「公告标题」为空或「未载明」时，明确说该状态缺少公告出处，让读者知道依据强度。')
-secs.append('- 回答开头须说明资料快照日期，并声明非实时。')
+secs.append('- 回答开头**必须**写出一句话：「資料快照：2026-11-16，非即時，學校狀態可能已變更」。这是强制项，不得省略。')
+secs.append('  若用户问的是「现在有没有」，更要先讲快照日期，再说数据内容。')
 secs.append('- 学年必须照抄，不得改写。若学年与当前（2026/27）不符，须提示可能已过期。')
 secs.append('')
 secs.append('学段：小学=PRIMARY，中学=SECONDARY。回答小学问题只引用 PRIMARY，中学问题只引用 SECONDARY；')
 secs.append('用户未指定学段时，小学与中学分开列出，不要混在一张推荐里。')
+secs.append('')
+secs.append('**用户未说明年级/地区/学年时（模糊提问）的处理：**')
+secs.append('先在开头用一句话说明「下面是按地区列举的历史记录概览，不是个性化推荐；想更准确请告诉我孩子的年级、地区或学年」，')
+secs.append('再给概览。不要默认当成个性化推荐，也不要把某个学年的记录说成「当前建议」。')
+secs.append('概览中如有学年明显早于 2026/27 的记录，须标注「该记录学年为 XXXX，可能已过期」。')
 secs.append('')
 
 vac=[r for r in recs if r['vacancy_status']=='VACANCY_CONFIRMED']
@@ -114,6 +120,7 @@ if vac:
         secs.append(f"- 公告标题：{clean(r['title'],80) or '未载明'}")
         secs.append(f"- 公告链接：{r['source_url'] or '未载明'}")
         secs.append(f"- 公告日期：{clean(r['publish_date_raw'],35) or '未载明（官网未标注发布日期）'}")
+        secs.append(f"- 数据快照：{str(snap)[:10]}（非实时，学校状态可能已变）")
         secs.append('')
     secs.append('')
 
@@ -140,6 +147,7 @@ for d in sorted(groups):
         secs.append(f"- 公告标题：{clean(r['title'],80) or '未载明'}")
         secs.append(f"- 公告链接：{r['source_url'] or '未载明'}")
         secs.append(f"- 公告日期：{clean(r['publish_date_raw'],35) or '未载明（官网未标注发布日期）'}")
+        secs.append(f"- 数据快照：{str(snap)[:10]}（非实时，学校状态可能已变）")
         secs.append('')
 
 md='\n'.join(secs)
