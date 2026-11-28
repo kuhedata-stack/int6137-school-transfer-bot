@@ -1,8 +1,11 @@
 # ── 数据与证据（体积大、可由代码重抓，不入库）──
 data/raw_snapshots/
-data/*.db
-data/*.db-wal
-data/*.db-shm
+# 数据库约 16MB，为让他人 clone 后能直接复现 PPT 数字，已纳入版本库
+# data/*.db
+# 数据库约 16MB，为让他人 clone 后能直接复现 PPT 数字，已纳入版本库
+# data/*.db-wal
+# 数据库约 16MB，为让他人 clone 后能直接复现 PPT 数字，已纳入版本库
+# data/*.db-shm
 data/*.bak-*
 data/logs/
 data/test_evidence/

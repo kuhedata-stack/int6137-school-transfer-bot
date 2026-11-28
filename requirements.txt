@@ -1,0 +1,24 @@
+# INT6137 香港中小学插班学位查询机器人
+# 从 app/ 下源码的实际 import 反推得出，非估算。
+#
+# 安装：pip install -r requirements.txt
+
+# --- 抓取与解析 ---
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=5.0.0
+
+# --- 本地接口服务 ---
+fastapi>=0.110.0
+pydantic>=2.6.0
+uvicorn>=0.27.0
+
+# --- PDF 处理（部分学校公告为 PDF）---
+pypdf>=4.0.0
+
+# --- 注意 ---
+# 数据库 data/int6137.db（约 16MB）已纳入版本库，
+# clone 后即可直接复现 PPT 中的统计数字
+# （1,169 所学校 / 3,108 条公告 / 21,756 条字段记录）。
+#
+# 如需从零重建：python -m app.ingest.edb_import

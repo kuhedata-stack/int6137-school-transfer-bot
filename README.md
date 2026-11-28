@@ -39,6 +39,9 @@ python -m app.tests.suite
 python data/kb/gen_kb.py
 ```
 
+仓库已包含 `data/int6137.db` 快照（1,169 所学校 / 3,108 条公告），
+clone 后无需重新抓取即可复现 PPT 中的全部统计数字。
+
 ---
 
 ## 它解决什么问题
