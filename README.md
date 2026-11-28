@@ -16,7 +16,6 @@
 | 合规拦截 | 125 所停止自动采集（robots / 反爬 / 授权限制） |
 | 回归测试 | 71/71 PASS |
 | 黄金测试集 | 12 用例 / 36 试次，pass@1 69.4%、pass@k 83.3% |
-| 线上地址 | https://project-cmi-11.aidcec-ai-agent.com/ |
 | 开源仓库 | https://github.com/kuhedata-stack/int6137-school-transfer-bot |
 
 > 数据快照 2026-11-16T02:17:41+08:00，非实时。学校状态可能已变更，请以官网为准。
@@ -39,11 +38,6 @@ python -m app.tests.suite
 # 生成知识库
 python data/kb/gen_kb.py
 ```
-
-线上问答工具：<https://project-cmi-11.aidcec-ai-agent.com/>
-
-评估页（黄金测试集）：
-<https://project-cmi-11.aidcec-ai-agent.com/_eval/?lang=zh-CN>
 
 ---
 
