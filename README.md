@@ -8,12 +8,42 @@
 
 ## 项目状态
 
-| 项 | 状态 |
+| 项 | 值 |
 |---|---|
-阶段 | Phase 3 最终验收完成 |
-监测规模 | 101 所（合规审查通过） |
-回归测试 | 53/53 PASS |
-交付物 | 系统测试报告、汇报 PPT、Demo 脚本、答辩材料、个人贡献说明 |
+| 阶段 | Phase 3 最终验收完成 |
+| 学校主数据 | 1,169 所（教育局公开数据导入） |
+| 已抓取公告 | 3,108 条原始记录 / 1,014 条招生公告 |
+| 合规拦截 | 125 所停止自动采集（robots / 反爬 / 授权限制） |
+| 回归测试 | 71/71 PASS |
+| 黄金测试集 | 12 用例 / 36 试次，pass@1 69.4%、pass@k 83.3% |
+| 线上地址 | https://project-cmi-11.aidcec-ai-agent.com/ |
+| 开源仓库 | https://github.com/kuhedata-stack/int6137-school-transfer-bot |
+
+> 数据快照 2026-11-16T02:17:41+08:00，非实时。学校状态可能已变更，请以官网为准。
+
+---
+
+## 快速开始
+
+```bash
+git clone https://github.com/kuhedata-stack/int6137-school-transfer-bot.git
+cd int6137-school-transfer-bot
+pip install -r requirements.txt
+
+# 导入教育局学校主数据
+python -m app.ingest.edb_import
+
+# 跑回归测试（71 项）
+python -m app.tests.suite
+
+# 生成知识库
+python data/kb/gen_kb.py
+```
+
+线上问答工具：<https://project-cmi-11.aidcec-ai-agent.com/>
+
+评估页（黄金测试集）：
+<https://project-cmi-11.aidcec-ai-agent.com/_eval/?lang=zh-CN>
 
 ---
 
