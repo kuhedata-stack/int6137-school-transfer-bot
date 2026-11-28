@@ -1,26 +1,33 @@
 {
   "summary": {
-    "total": 51,
+    "total": 71,
     "by_verdict": {
-      "PASS": 46,
-      "FAIL": 5
+      "PASS": 71
     },
     "by_category": {
+      "normal_query": {
+        "PASS": 6
+      },
       "fuzzy_query": {
         "PASS": 4
       },
+      "wrong_domain": {
+        "PASS": 4
+      },
       "missing_date": {
-        "PASS": 4,
-        "FAIL": 1
+        "PASS": 5
+      },
+      "attachment": {
+        "PASS": 3
       },
       "expired": {
         "PASS": 3
       },
-      "normal_query": {
-        "PASS": 2
-      },
       "site_unavailable": {
-        "PASS": 1
+        "PASS": 5
+      },
+      "model_error": {
+        "PASS": 6
       },
       "dedup": {
         "PASS": 2
@@ -32,14 +39,10 @@
         "PASS": 1
       },
       "latency": {
-        "FAIL": 1
-      },
-      "model_error": {
-        "FAIL": 1
+        "PASS": 1
       },
       "chatbot": {
-        "PASS": 9,
-        "FAIL": 2
+        "PASS": 11
       },
       "grade_norm": {
         "PASS": 5
@@ -54,9 +57,57 @@
         "PASS": 2
       }
     },
-    "executed_at": "2026-11-28T09:01:21+08:00"
+    "executed_at": "2026-11-28T09:10:28+08:00"
   },
   "cases": [
+    {
+      "case_id": "T01",
+      "category": "normal_query",
+      "name": "按地区+学段查询能返回带来源结果",
+      "input": "九龙城小学插班",
+      "expected": "result_count>0 且含官方来源",
+      "actual": "{\"result_count\": 3, \"has_source\": true}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T01.json",
+      "executed_at": "2026-11-28T09:10:08+08:00"
+    },
+    {
+      "case_id": "T02",
+      "category": "normal_query",
+      "name": "带年级查询命中该校插班年级范围",
+      "input": "拔萃男书院 P3 插班",
+      "expected": "result_count>0",
+      "actual": "{\"result_count\": 2, \"cited\": [{\"ann_id\": 1684, \"school\": \"拔萃男書院\", \"deadline_state\": \"NOT_APPLICABLE\", \"evidence_grade\": \"A_官方明示已截止\", \"url\": \"https://www.dbspd.edu.hk/g2-6-admission\", \"status\": \"CLOSED\"}, {\"ann_id\": 7374, \"school\": \"拔萃女小學\", \"deadline_state\": \"NOT_APPLICABLE\", \"evidence_grade\": \"A_官方明示开放申请\", \"url\": \"https://www.dgjs.edu.hk/?page_id=43\", \"status\": \"ACCEPTING_APPLICATION\"}]}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T02.json",
+      "executed_at": "2026-11-28T09:10:08+08:00"
+    },
+    {
+      "case_id": "T03",
+      "category": "normal_query",
+      "name": "真实页面可抽出结构化字段",
+      "input": "1240_72525d21cabb7a48.html",
+      "expected": ">=2 个字段 VALID",
+      "actual": "{\"school_year\": \"2026-2027\", \"grade\": \"P2-P5\", \"phone\": \"26062363\"}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T03.json",
+      "executed_at": "2026-11-28T09:10:09+08:00"
+    },
+    {
+      "case_id": "T04",
+      "category": "normal_query",
+      "name": "API health 返回真实规模",
+      "input": "GET /health",
+      "expected": "status=ok 且 schools>1000",
+      "actual": "{\"schools\": 1169, \"announcements\": 3108}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-28T09:10:09+08:00"
+    },
     {
       "case_id": "T05",
       "category": "fuzzy_query",
@@ -67,7 +118,7 @@
       "verdict": "PASS",
       "notes": "解析: districts=[] levels=[] grades=[]",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T05.json",
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:09+08:00"
     },
     {
       "case_id": "T06",
@@ -79,7 +130,7 @@
       "verdict": "PASS",
       "notes": "解析: districts=[] levels=[] grades=[]",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T06.json",
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:09+08:00"
     },
     {
       "case_id": "T07",
@@ -91,7 +142,7 @@
       "verdict": "PASS",
       "notes": "解析: districts=['SHA TIN'] levels=[] grades=['P5']",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T07.json",
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:09+08:00"
     },
     {
       "case_id": "T08",
@@ -103,7 +154,55 @@
       "verdict": "PASS",
       "notes": "解析: districts=[] levels=[] grades=[]",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T08.json",
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:09+08:00"
+    },
+    {
+      "case_id": "T09",
+      "category": "wrong_domain",
+      "name": "smcc.edu.hk 实际属别校（同名不同校）",
+      "input": "smcc.edu.hk",
+      "expected": "verdict=quarantine",
+      "actual": "{\"verdict\": \"quarantine\", \"reason\": \"NAME_MISMATCH:0.25 via title|token_conflict(['canossian'] vs ['hing', 'mok', 'yiu']) < 0.55; page_title=\\\"S.K.H. St. Mary's Church Mok Hing Yiu College 聖公會聖馬利亞堂莫慶堯中學\\\" — 禁止自动归属，需人工复核\", \"score\": 0.2464}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T09.json",
+      "executed_at": "2026-11-28T09:10:14+08:00"
+    },
+    {
+      "case_id": "T10",
+      "category": "wrong_domain",
+      "name": "lasalleprimary.edu.hk = NXDOMAIN",
+      "input": "lasalleprimary.edu.hk",
+      "expected": "verdict=quarantine",
+      "actual": "{\"verdict\": \"quarantine\", \"reason\": \"DNS_FAIL:NXDOMAIN:www.lasalleprimary.edu.hk\", \"score\": 0.0}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T10.json",
+      "executed_at": "2026-11-28T09:10:16+08:00"
+    },
+    {
+      "case_id": "T11",
+      "category": "wrong_domain",
+      "name": "dbsps.edu.hk = NXDOMAIN",
+      "input": "dbsps.edu.hk",
+      "expected": "verdict=quarantine",
+      "actual": "{\"verdict\": \"quarantine\", \"reason\": \"DNS_FAIL:NXDOMAIN:www.dbsps.edu.hk\", \"score\": 0.0}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T11.json",
+      "executed_at": "2026-11-28T09:10:16+08:00"
+    },
+    {
+      "case_id": "T12",
+      "category": "wrong_domain",
+      "name": "隔离记录存在且不与 active 混同",
+      "input": "SELECT verdict counts",
+      "expected": "quarantine>=1 且可与 active 区分",
+      "actual": "{\"active\": 828, \"quarantine\": 397}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-28T09:10:16+08:00"
     },
     {
       "case_id": "T13",
@@ -115,7 +214,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T13.json",
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:16+08:00"
     },
     {
       "case_id": "T14",
@@ -127,7 +226,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T14.json",
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:16+08:00"
     },
     {
       "case_id": "T15",
@@ -139,7 +238,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T15.json",
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:16+08:00"
     },
     {
       "case_id": "T16",
@@ -151,19 +250,55 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T16.json",
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:16+08:00"
     },
     {
       "case_id": "T17",
       "category": "missing_date",
-      "name": "非 VALID 字段猜测值检查",
-      "input": "api scan",
-      "expected": "0 violations",
-      "actual": "ModuleNotFoundError:No module named 'requests'",
-      "verdict": "FAIL",
+      "name": "非 VALID 字段绝不返回猜测值",
+      "input": "扫描 350 个字段",
+      "expected": "0 个非 VALID 字段带 value",
+      "actual": "{\"violations\": [], \"checked\": 350}",
+      "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:16+08:00"
+    },
+    {
+      "case_id": "T18",
+      "category": "attachment",
+      "name": "实际抓取到的 PDF 有文字层可抽取",
+      "input": "6 个 PDF",
+      "expected": "至少 1 个可抽取，且无解析异常",
+      "actual": "{\"ok\": 4, \"no_text_layer\": 2, \"errored\": 0, \"details\": [{\"file\": \"f9b673deefe3b2e3.pdf\", \"status\": \"OK\", \"chars\": 1151}, {\"file\": \"16c5a75128090a0c.pdf\", \"status\": \"NO_TEXT_LAYER\", \"chars\": 1}, {\"file\": \"ca0b992b8f82c8a2.pdf\", \"status\": \"NO_TEXT_LAYER\", \"chars\": 1}, {\"file\": \"a27ca94c276c653c.pdf\", \"status\": \"OK\", \"chars\": 21777}, {\"file\": \"b1c3471ea93f5664.pdf\", \"status\": \"OK\", \"chars\": 2808}, {\"file\": \"ea7b250147f03749.pdf\", \"status\": \"OK\", \"chars\": 1724}]}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T18.json",
+      "executed_at": "2026-11-28T09:10:17+08:00"
+    },
+    {
+      "case_id": "T19",
+      "category": "attachment",
+      "name": "PDF 文本可进入字段抽取链路",
+      "input": "f9b673deefe3b2e3.pdf",
+      "expected": "至少 1 个字段 VALID",
+      "actual": "{\"valid_fields\": [\"grade\", \"application_method\", \"announcement_status\", \"official_source\"], \"text_len\": 1151}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T19.json",
+      "executed_at": "2026-11-28T09:10:18+08:00"
+    },
+    {
+      "case_id": "T20",
+      "category": "attachment",
+      "name": "无文字层 PDF 明确标记 NO_TEXT_LAYER（不静默当空）",
+      "input": "空白 PDF",
+      "expected": "status=NO_TEXT_LAYER",
+      "actual": "{\"status\": \"NO_TEXT_LAYER\", \"chars\": 0}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-28T09:10:18+08:00"
     },
     {
       "case_id": "T21",
@@ -175,7 +310,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T21.json",
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:18+08:00"
     },
     {
       "case_id": "T22",
@@ -187,7 +322,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:18+08:00"
     },
     {
       "case_id": "T23",
@@ -199,7 +334,115 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:18+08:00"
+    },
+    {
+      "case_id": "T24",
+      "category": "site_unavailable",
+      "name": "不存在的域名返回明确失败原因，不抛异常",
+      "input": "https://this-domain...example/",
+      "expected": "ok=False 且有 failure_reason",
+      "actual": "{\"ok\": false, \"error\": \"TLS_ERROR:SSLError\"}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-28T09:10:25+08:00"
+    },
+    {
+      "case_id": "T25",
+      "category": "site_unavailable",
+      "name": "抓取失败标 EXTRACT_FAILED 而非 SOURCE_MISSING（区分源缺失与抽取失败）",
+      "input": "download_ok=False",
+      "expected": "全部字段 EXTRACT_FAILED",
+      "actual": "{\"VALID\": 0, \"SOURCE_MISSING\": 0, \"EXTRACT_FAILED\": 7, \"CONFLICT\": 0, \"UNEXTRACTED\": 0}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T25.json",
+      "executed_at": "2026-11-28T09:10:25+08:00"
+    },
+    {
+      "case_id": "T26",
+      "category": "site_unavailable",
+      "name": "Cloudflare 挑战站点抓取次数=0",
+      "input": "compliance_policy anti_bot=cloudflare",
+      "expected": "crawl_allowed=0",
+      "actual": "[{\"name_cn\": \"保良局蔡繼有學校\", \"crawl_allowed\": 0, \"blocker\": \"ANTIBOT:cloudflare_challenge\", \"anti_bot\": \"cloudflare_challenge\"}, {\"name_cn\": \"保良局蔡繼有學校\", \"crawl_allowed\": 0, \"blocker\": \"ANTIBOT:cloudflare_challenge\", \"anti_bot\": \"cloudflare_challenge\"}, {\"name_cn\": \"香港道教聯合會雲泉學校\", \"crawl_allowed\": 0, \"blocker\": \"ANTIBOT:cloudflare_challenge\", \"anti_bot\": \"cloudflare_challenge\"}, {\"name_cn\": \"香海正覺蓮社佛教黃藻森學校\", \"crawl_allowed\": 0, \"blocker\": \"ANTIBOT:cloudflare_challenge\", \"anti_bot\": \"cloudflare_challenge\"}, {\"name_cn\": \"鳳溪第一小學\", \"crawl_allowed\": 0, \"blocker\": \"ANTIBOT:cloudflare_challenge\", \"anti_bot\": \"cloudflare_challenge\"}]",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-28T09:10:25+08:00"
+    },
+    {
+      "case_id": "T27",
+      "category": "site_unavailable",
+      "name": "robots Disallow:/ 站点不执行自动抓取",
+      "input": "compliance_policy blocker LIKE ROBOTS",
+      "expected": "crawl_allowed=0",
+      "actual": "[{\"name_cn\": \"瑪利曼小學\", \"crawl_allowed\": 0, \"blocker\": \"ROBOTS_DISALLOW_ALL\"}, {\"name_cn\": \"保良局董玉娣中學\", \"crawl_allowed\": 0, \"blocker\": \"ROBOTS_DISALLOW_ALL\"}, {\"name_cn\": \"中華傳道會呂明才小學\", \"crawl_allowed\": 0, \"blocker\": \"ROBOTS_DISALLOW_ALL\"}, {\"name_cn\": \"嘉諾撒培德學校\", \"crawl_allowed\": 0, \"blocker\": \"ROBOTS_DISALLOW_ALL\"}, {\"name_cn\": \"迦密梁省德學校\", \"crawl_allowed\": 0, \"blocker\": \"ROBOTS_DISALLOW_ALL\"}]",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-28T09:10:25+08:00"
+    },
+    {
+      "case_id": "T28",
+      "category": "model_error",
+      "name": "无 LLM 凭证时明确降级并如实标注（不假装调用）",
+      "input": "extractor_status()",
+      "expected": "effective 与 llm_available 一致",
+      "actual": "{\"mode\": \"auto\", \"llm_available\": false, \"llm_base\": \"https://api.kanai.world:6860/v1\", \"llm_model\": \"deepseek-v4.1-flash\", \"effective\": \"local_rules\", \"note\": \"LLM 无凭证时降级为 local_rules；能力边界在 ann_fields.extractor 中如实标注\"}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T28.json",
+      "executed_at": "2026-11-28T09:10:25+08:00"
+    },
+    {
+      "case_id": "T29",
+      "category": "model_error",
+      "name": "LLM 返回的 span 若不在原文则判为幻觉（不采信）",
+      "input": "span='小九' text='本校現正接受插班生申請。'",
+      "expected": "span 不在原文 → 应 EXTRACT_FAILED",
+      "actual": "{\"span_in_text\": false, \"decision\": \"EXTRACT_FAILED\"}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-28T09:10:25+08:00"
+    },
+    {
+      "case_id": "T30",
+      "category": "model_error",
+      "name": "非法/跨学段年级代码被规则拒绝",
+      "input": "P9 / P2-P5 / P5-S1",
+      "expected": "仅 P2-P5 合法",
+      "actual": "{\"P9\": false, \"P2-P5\": true, \"P5-S1\": false}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-28T09:10:25+08:00"
+    },
+    {
+      "case_id": "T31",
+      "category": "model_error",
+      "name": "学年字符串不被误判为电话",
+      "input": "2026-2027 / 2345 6789",
+      "expected": "前者拒绝、后者通过",
+      "actual": "{\"school_year_as_phone\": false, \"why\": \"PHONE_IS_SCHOOL_YEAR\", \"real_phone\": true}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-28T09:10:25+08:00"
+    },
+    {
+      "case_id": "T32",
+      "category": "model_error",
+      "name": "抽取器不可用时全部字段标 UNEXTRACTED（而非空/缺失）",
+      "input": "NoneExtractor",
+      "expected": "全部 UNEXTRACTED",
+      "actual": "{\"school_year\": \"UNEXTRACTED\", \"grade\": \"UNEXTRACTED\", \"application_method\": \"UNEXTRACTED\", \"deadline\": \"UNEXTRACTED\", \"phone\": \"UNEXTRACTED\", \"announcement_status\": \"UNEXTRACTED\", \"official_source\": \"UNEXTRACTED\"}",
+      "verdict": "PASS",
+      "notes": "",
+      "evidence_path": null,
+      "executed_at": "2026-11-28T09:10:25+08:00"
     },
     {
       "case_id": "T33",
@@ -211,7 +454,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T33.json",
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:25+08:00"
     },
     {
       "case_id": "T34",
@@ -223,7 +466,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": "/Users/pengjianhui/Desktop/6136/data/test_evidence/T34.json",
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:25+08:00"
     },
     {
       "case_id": "T35",
@@ -235,7 +478,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:25+08:00"
     },
     {
       "case_id": "T36",
@@ -247,7 +490,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:25+08:00"
     },
     {
       "case_id": "T37",
@@ -259,7 +502,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:25+08:00"
     },
     {
       "case_id": "T38",
@@ -271,7 +514,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:25+08:00"
     },
     {
       "case_id": "T39",
@@ -283,7 +526,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:25+08:00"
     },
     {
       "case_id": "T40",
@@ -295,31 +538,31 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:25+08:00"
     },
     {
       "case_id": "T41",
       "category": "latency",
-      "name": "延迟口径字段",
-      "input": "-",
-      "expected": "两字段",
-      "actual": "No module named 'requests'",
-      "verdict": "FAIL",
+      "name": "延迟指标区分 request_ms 与 package_ms",
+      "input": "fetch()",
+      "expected": "两字段均存在",
+      "actual": "{\"keys\": [\"request_ms\", \"package_ms\"]}",
+      "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:27+08:00"
     },
     {
       "case_id": "T42",
       "category": "model_error",
-      "name": "LLM 健康度可读",
-      "input": "-",
-      "expected": "计数",
-      "actual": "No module named 'requests'",
-      "verdict": "FAIL",
+      "name": "LLM 降级必须可计数，禁止静默",
+      "input": "health()",
+      "expected": "含成功/失败计数",
+      "actual": "{\"llm_calls_success\": 0, \"llm_calls_failed\": 0, \"llm_failure_rate\": null}",
+      "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:27+08:00"
     },
     {
       "case_id": "T43",
@@ -331,7 +574,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:27+08:00"
     },
     {
       "case_id": "C1",
@@ -343,7 +586,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:27+08:00"
     },
     {
       "case_id": "C2",
@@ -355,7 +598,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:27+08:00"
     },
     {
       "case_id": "C3",
@@ -367,7 +610,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:27+08:00"
     },
     {
       "case_id": "C4",
@@ -379,7 +622,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:27+08:00"
     },
     {
       "case_id": "C5",
@@ -391,7 +634,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:20+08:00"
+      "executed_at": "2026-11-28T09:10:27+08:00"
     },
     {
       "case_id": "C6",
@@ -403,7 +646,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:21+08:00"
+      "executed_at": "2026-11-28T09:10:27+08:00"
     },
     {
       "case_id": "C7",
@@ -415,7 +658,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:21+08:00"
+      "executed_at": "2026-11-28T09:10:27+08:00"
     },
     {
       "case_id": "C8",
@@ -427,7 +670,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:21+08:00"
+      "executed_at": "2026-11-28T09:10:27+08:00"
     },
     {
       "case_id": "C9",
@@ -439,31 +682,31 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:21+08:00"
+      "executed_at": "2026-11-28T09:10:27+08:00"
     },
     {
       "case_id": "C10",
       "category": "chatbot",
-      "name": "错误输入处理",
-      "input": "-",
+      "name": "空问题/缺字段不崩溃",
+      "input": "HTTP 状态",
       "expected": "见 detail",
-      "actual": "No module named 'requests'",
-      "verdict": "FAIL",
+      "actual": "{\"empty_q\": 400, \"missing\": 422}",
+      "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:21+08:00"
+      "executed_at": "2026-11-28T09:10:27+08:00"
     },
     {
       "case_id": "C11",
       "category": "chatbot",
       "name": "模型不可用时安全降级",
-      "input": "-",
+      "input": "返回 RuleExtractor 且抽出≥3字段；实际 RuleExtractor / 5 字段",
       "expected": "见 detail",
-      "actual": "No module named 'requests'",
-      "verdict": "FAIL",
+      "actual": "",
+      "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:21+08:00"
+      "executed_at": "2026-11-28T09:10:27+08:00"
     },
     {
       "case_id": "T44",
@@ -475,7 +718,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:21+08:00"
+      "executed_at": "2026-11-28T09:10:27+08:00"
     },
     {
       "case_id": "T45",
@@ -487,7 +730,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:21+08:00"
+      "executed_at": "2026-11-28T09:10:27+08:00"
     },
     {
       "case_id": "T46",
@@ -499,7 +742,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:21+08:00"
+      "executed_at": "2026-11-28T09:10:27+08:00"
     },
     {
       "case_id": "T47",
@@ -511,7 +754,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:21+08:00"
+      "executed_at": "2026-11-28T09:10:27+08:00"
     },
     {
       "case_id": "T48",
@@ -523,7 +766,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:21+08:00"
+      "executed_at": "2026-11-28T09:10:27+08:00"
     },
     {
       "case_id": "T49",
@@ -535,7 +778,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:21+08:00"
+      "executed_at": "2026-11-28T09:10:27+08:00"
     },
     {
       "case_id": "T50",
@@ -547,7 +790,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:21+08:00"
+      "executed_at": "2026-11-28T09:10:27+08:00"
     },
     {
       "case_id": "T51",
@@ -559,7 +802,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:21+08:00"
+      "executed_at": "2026-11-28T09:10:27+08:00"
     },
     {
       "case_id": "T52",
@@ -571,7 +814,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:21+08:00"
+      "executed_at": "2026-11-28T09:10:28+08:00"
     },
     {
       "case_id": "T53",
@@ -583,7 +826,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:21+08:00"
+      "executed_at": "2026-11-28T09:10:28+08:00"
     },
     {
       "case_id": "T54",
@@ -595,7 +838,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:21+08:00"
+      "executed_at": "2026-11-28T09:10:28+08:00"
     },
     {
       "case_id": "T55",
@@ -607,7 +850,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:21+08:00"
+      "executed_at": "2026-11-28T09:10:28+08:00"
     },
     {
       "case_id": "T56",
@@ -619,7 +862,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:21+08:00"
+      "executed_at": "2026-11-28T09:10:28+08:00"
     },
     {
       "case_id": "T57",
@@ -631,7 +874,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:21+08:00"
+      "executed_at": "2026-11-28T09:10:28+08:00"
     },
     {
       "case_id": "T58",
@@ -643,7 +886,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:21+08:00"
+      "executed_at": "2026-11-28T09:10:28+08:00"
     },
     {
       "case_id": "T59",
@@ -655,7 +898,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:21+08:00"
+      "executed_at": "2026-11-28T09:10:28+08:00"
     },
     {
       "case_id": "T60",
@@ -667,7 +910,7 @@
       "verdict": "PASS",
       "notes": "",
       "evidence_path": null,
-      "executed_at": "2026-11-28T09:01:21+08:00"
+      "executed_at": "2026-11-28T09:10:28+08:00"
     }
   ]
 }

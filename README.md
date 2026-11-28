@@ -32,6 +32,9 @@ pip install -r requirements.txt
 # 导入教育局学校主数据
 python -m app.ingest.edb_import
 
+# 先起本地服务（测试 T04/C10 会请求 127.0.0.1:8137，端口须一致）
+python -m uvicorn app.api.server:app --port 8137 &
+
 # 跑回归测试（71 项）
 python -m app.tests.suite
 
