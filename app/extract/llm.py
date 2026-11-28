@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 import time
 import re
 
@@ -70,7 +71,12 @@ class LLMExtractor(BaseExtractor):
 
     # 私有 CA 路径：网关使用「Kanai Local API CA」自签，需显式信任该 CA。
     # 只固定信任这一个 CA 文件，不做 verify=False（保留完整校验）。
-    CA_PATH = os.environ.get("INT6137_LLM_CA", "/Users/pengjianhui/Documents/kanai-local-api-ca.crt")
+    # CA 路径优先取环境变量；未设置时退回家目录下的约定位置，
+    # 避免写死个人绝对路径导致他人在自己机器上无法运行。
+    CA_PATH = os.environ.get(
+        "INT6137_LLM_CA",
+        str(Path.home() / "Documents" / "kanai-local-api-ca.crt"),
+    )
 
     def __init__(self, base_url: str | None = None, api_key: str | None = None,
                  model: str | None = None):
